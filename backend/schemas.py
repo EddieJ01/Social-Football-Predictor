@@ -33,4 +33,20 @@ class TeamResponse(BaseModel):
     name: str
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class PredictionCreate(BaseModel):
+    fixture_id: int
+    home_score_prediction: int
+    away_score_prediction: int
+
+# What your API returns back as a confirmation
+class PredictionResponse(BaseModel):
+    id: int
+    fixture_id: int
+    user_id: int
+    home_score_prediction: int
+    away_score_prediction: int
+
+    model_config = {"from_attributes": True}
     

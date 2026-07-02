@@ -12,4 +12,7 @@ def get_my_predictions(current_user: User = Depends(get_current_user)):
     # FastAPI automatically rejects requests without a valid token before this code ever runs.
     return {"message": f"Hello {current_user.email}, here are your predictions."}
 
-# @router.post("/")
+@router.post("/create")
+def create_new_prediction(current_user: User = Depends(get_current_user),
+                          ):
+    pass

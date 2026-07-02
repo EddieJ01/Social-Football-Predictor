@@ -20,6 +20,7 @@ class User(Base):
 
     predictions: Mapped[Optional[List["Prediction"]]] = relationship(back_populates="user")
 
+
 class Fixture(Base):
     __tablename__ = "fixtures"
 
@@ -44,10 +45,12 @@ class Prediction(Base):
     __tablename__ = "predictions"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    fixture_id: Mapped[int] = mapped_column(ForeignKey("fixtures.id"))
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     home_score_prediction: Mapped[Optional[int]] = mapped_column(default=None)
     away_score_prediction: Mapped[Optional[int]] = mapped_column(default=None)
 
     user: Mapped["User"] = relationship(back_populates="predictions")
+    fixture: Mapped["Fixture"] = relationship()
 
 
