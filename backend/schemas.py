@@ -1,7 +1,16 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, EmailStr
 
-class User(BaseModel):
+class UserCreate(BaseModel):
+    email: EmailStr
     name: str = Field(min_length=1, max_length=30)
+    password: str
+
+class UserResponse(BaseModel):
+    id: int
+    email: EmailStr
+    name: str
+
+    model_config = ConfigDict(from_attributes=True)
 
 class Fixture(BaseModel):
     pass
@@ -19,5 +28,5 @@ class TeamResponse(BaseModel):
     id: int
     name: str
 
-    class config: 
-        from_attributes = True # Tells pydantic to read SQLAlchemy ORM objects
+    model_config = ConfigDict(from_attributes=True)
+    

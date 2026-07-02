@@ -10,7 +10,10 @@ class User(Base):
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(50))
     name: Mapped[str] = mapped_column(String(30))
+    
+    hashed_password: Mapped[str] = mapped_column(String(255), unique=True, index=True)
 
     predictions: Mapped[Optional[List["Prediction"]]] = relationship(back_populates="user")
 
