@@ -11,3 +11,13 @@ class FixtureResponse(Fixture):
 
     id: int
     date_posted: str
+
+class TeamCreate(BaseModel):
+    name: str
+
+class TeamResponse(BaseModel):
+    id: int
+    name: str
+
+    class config: 
+        from_attributes = True # Tells pydantic to read SQLAlchemy ORM objects
