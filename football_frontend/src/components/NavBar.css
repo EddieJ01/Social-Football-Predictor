@@ -1,0 +1,22 @@
+.navigation-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    background-color: rgb(57, 72, 77);
+}
+
+.navigation-bar a {
+    color: #F0F0F0;
+    text-decoration: none;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-left: 10px;
+    margin-right: 10px;
+
+    font-size: 18px;
+}
+
+.navigation-bar a:hover{
+    color: rgba(255, 255, 255, 0.5);
+}
