@@ -8,7 +8,7 @@ from security import verify_password, create_access_token
 from database import get_db
 from db_operations import get_user_by_email, create_user
 
-router = APIRouter(prefix="/users", tags=['Users'])
+router = APIRouter(prefix="/api/users", tags=['Users'])
 
 @router.post(
     "/", 

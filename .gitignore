@@ -1,2 +1,28 @@
 *.pyc
 app.db
+
+
+# Logs
+football_frontend/logs
+football_frontend/*.log
+football_frontend/npm-debug.log*
+football_frontend/yarn-debug.log*
+football_frontend/yarn-error.log*
+football_frontend/pnpm-debug.log*
+football_frontend/lerna-debug.log*
+
+football_frontend/node_modules
+football_frontend/dist
+football_frontend/dist-ssr
+football_frontend/*.local
+
+# Editor directories and files
+football_frontend/.vscode/*
+football_frontend/!.vscode/extensions.json
+football_frontend/.idea
+football_frontend/.DS_Store
+football_frontend/*.suo
+football_frontend/*.ntvs*
+football_frontend/*.njsproj
+football_frontend/*.sln
+football_frontend/*.sw?

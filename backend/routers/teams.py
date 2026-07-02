@@ -6,7 +6,7 @@ from models import Team
 from schemas import TeamResponse
 from database import get_db
 
-router = APIRouter(prefix="/teams", tags=['Teams'])
+router = APIRouter(prefix="/api/teams", tags=['Teams'])
 
 
 @router.get("/teams", response_model=List[TeamResponse])

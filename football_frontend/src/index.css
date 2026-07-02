@@ -1,0 +1,22 @@
+/* 1. Import a clean, modern font from Google Fonts (e.g., Inter) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* 2. Apply a CSS Reset so all browsers look identical */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8fafc; /* Light modern gray background */
+  color: #0f172a;            /* Dark slate for readable text */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 4. Ensure inputs and buttons inherit your global font automatically */
+input, button, textarea, select {
+  font-family: inherit;
+}

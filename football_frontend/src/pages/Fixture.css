@@ -1,0 +1,53 @@
+.fixture-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.prediction-container {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 8px;
+}
+
+.team_image {
+    width: 64px;
+    height: 64px;
+}
+
+.team-name {
+    margin-right: 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.prediction-container input {
+
+    width: 64px;               /* Explicitly match width and height */
+    height: 64px;
+    
+    font-size: 2rem;           /* Make the text large and readable */
+    font-weight: bold;
+    text-align: center;        /* Vertically and horizontally center the text */
+    
+    border: 2px solid #cacbcc; /* Subtle modern border (Tailwind slate-300) */
+    border-radius: 8px;        /* Slightly rounded corners look cleaner than sharp squares */
+    background-color: #dcdcdd;
+    
+    outline: none;             /* Remove default browser ring */
+    transition: all 0.2s ease;
+
+    margin-left: 40px;
+    margin-right: 40px;
+}
+
+.submit-prediction-button {
+    padding: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+
+}
