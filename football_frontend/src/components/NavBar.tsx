@@ -1,18 +1,19 @@
 import './NavBar.css'
+import { Link } from 'react-router';
 
 function NavBar() {
     return (
         <>
         <nav className="navigation-bar">
             <div className="nav-container">
-                <a href="">Home</a>
-                <a href="">Predict</a>
-                <a href="">Leaderboard</a>
-                <a href="">Profile</a>
+                <Link to="">Home</Link>
+                <Link to="/predict">Predict</Link>
+                <Link to="">Leaderboard</Link>
+                <Link to="">Profile</Link>
             </div>
             <div className="account-container">
-                <a href="">Login</a>
-                <a href="">Create Account</a>
+                <Link to="">Login</Link>
+                <Link to="">Create Account</Link>
             </div>
         </nav>
         </>

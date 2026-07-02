@@ -2,6 +2,8 @@ import './Fixture.css'
 import { useState } from 'react';
 import axios from 'axios';
 
+import NavBar from '../components/NavBar';
+import { TestLogin } from './TestLogin';
 
 interface FixtureProps {
     fixtureId: number, 
@@ -61,40 +63,46 @@ function Fixture({
 
     return (
 
-        <div className="fixture-container">
-             <div className="prediction-container">
-                <div className='team-name'>Arsenal</div>
-                <img className="home team_image" src="arsenal.svg"  />             
-                <input 
-                type="number" 
-                className="prediction-input home-prediction"
-                value={homePrediction}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                    const val = e.target.value === "" ? "" : parseInt(e.target.value, 10)
-                    setHomePrediction(val);
-                }}
-                />   
-            </div>
-            <div className="prediction-container">
-                <div className='team-name'>Chelsea</div>
-                <img className="away team_image" src="chelsea.svg"  />
+        <>
+    
+            <NavBar />
+            <TestLogin />
 
-                <input 
-                type="number" 
-                className="prediction-input away-prediction"
-                value={awayPrediction}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                    const val = e.target.value === "" ? "" : parseInt(e.target.value, 10)
-                    setAwayPrediction(val);
-                }}
-                />   
-            </div>
+            <div className="fixture-container">
+                <div className="prediction-container">
+                    <div className='team-name'>Arsenal</div>
+                    <img className="home team_image" src="arsenal.svg"  />             
+                    <input 
+                    type="number" 
+                    className="prediction-input home-prediction"
+                    value={homePrediction}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        const val = e.target.value === "" ? "" : parseInt(e.target.value, 10)
+                        setHomePrediction(val);
+                    }}
+                    />   
+                </div>
+                <div className="prediction-container">
+                    <div className='team-name'>Chelsea</div>
+                    <img className="away team_image" src="chelsea.svg"  />
 
-            <button 
-            className='submit-prediction-button'
-            onClick={handleSubmitPrediction}
-            >Submit Prediction!</button>
-        </div>
+                    <input 
+                    type="number" 
+                    className="prediction-input away-prediction"
+                    value={awayPrediction}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        const val = e.target.value === "" ? "" : parseInt(e.target.value, 10)
+                        setAwayPrediction(val);
+                    }}
+                    />   
+                </div>
+
+                <button 
+                className='submit-prediction-button'
+                onClick={handleSubmitPrediction}
+                >Submit Prediction!</button>
+            </div>
+        </>
     )
 }
 

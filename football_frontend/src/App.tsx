@@ -1,16 +1,15 @@
-import Fixture from "./pages/Fixture"
-import NavBar from "./components/NavBar"
-import { TestLogin } from "./pages/TestLogin"
+import { Routes, Route } from "react-router"
 
+import Fixture from "./pages/Fixture"
+import HomePage from "./pages/HomePage"
 
 function App() {
 
   return (
-    <>
-      <NavBar />
-      <TestLogin />
-      <Fixture fixtureId={1} />
-    </>
+    <Routes>
+      <Route path="/" element={<HomePage />}></Route>
+      <Route path="/predict" element={<Fixture fixtureId={1} />}></Route>
+    </Routes>
   )
 }
 
