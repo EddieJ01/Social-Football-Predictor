@@ -47,7 +47,7 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
         "token_type": "bearer"
     }
 
-@router.get("/user/{user_email}", response_model=UserResponse)
+@router.get("{user_email}", response_model=UserResponse)
 def get_user(user_email: str, db: Session = Depends(get_db)):
     existing_user = get_user_by_email(db, email=user_email)
     if existing_user is None:
