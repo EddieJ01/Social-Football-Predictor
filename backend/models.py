@@ -1,0 +1,43 @@
+from sqlalchemy import String, ForeignKey
+from sqlalchemy.orm import DeclarativeBase, Mapped, relationship, mapped_column
+from typing import List, Optional
+
+from database import Base
+
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(30))
+
+    predictions: Mapped[Optional[List["Prediction"]]] = relationship(back_populates="user")
+
+class Fixture(Base):
+    __tablename__ = "fixtures"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    home_team_id: Mapped[int] = mapped_column(ForeignKey("teams.id"))
+    away_team_id: Mapped[int] = mapped_column(ForeignKey("teams.id"))
+
+    # 2. Scores (Optional because the match might not have been played yet)
+    home_score: Mapped[Optional[int]] = mapped_column(default=None)
+    away_score: Mapped[Optional[int]] = mapped_column(default=None)
+
+    home_team: Mapped["Team"] = relationship("Team", foreign_keys=[home_team_id])
+    away_team: Mapped["Team"] = relationship("Team", foreign_keys=[away_team_id])
+
+class Team(Base):
+    __tablename__ = "teams"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(30))
+
+class Prediction(Base):
+    __tablename__ = "predictions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user: Mapped["User"] = relationship(back_populates="predictions")
+
+
