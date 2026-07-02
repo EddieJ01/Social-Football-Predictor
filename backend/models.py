@@ -4,7 +4,10 @@ from typing import List, Optional
 
 from database import Base
 
-
+"""
+File is for Strictly defining SCLAlchemy ORM models.
+Defines structure and the schema of the database
+"""
 
 class User(Base):
     __tablename__ = "users"

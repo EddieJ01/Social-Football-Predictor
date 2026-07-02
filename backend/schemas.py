@@ -1,5 +1,9 @@
 from pydantic import BaseModel, ConfigDict, Field, EmailStr
 
+"""
+Pydantic validation layer. Strictly only for verifying and validating json data.
+"""
+
 class UserCreate(BaseModel):
     email: EmailStr
     name: str = Field(min_length=1, max_length=30)
