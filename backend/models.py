@@ -39,6 +39,8 @@ class Prediction(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    home_score_prediction: Mapped[Optional[int]] = mapped_column(default=None)
+    away_score_prediction: Mapped[Optional[int]] = mapped_column(default=None)
 
     user: Mapped["User"] = relationship(back_populates="predictions")
 
