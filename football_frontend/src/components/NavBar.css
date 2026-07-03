@@ -2,21 +2,40 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 60px;
-    background-color: rgb(57, 72, 77);
+    height: 64px;
+    background-color: #2b2b2b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0 32px;
+}
+
+.nav-container,
+.account-container {
+    display: flex;
+    align-items: center;
+    gap: 24px;
 }
 
 .navigation-bar a {
     color: #F0F0F0;
     text-decoration: none;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    margin-left: 10px;
-    margin-right: 10px;
-
-    font-size: 18px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.15s ease-in-out;
 }
 
-.navigation-bar a:hover{
-    color: rgba(255, 255, 255, 0.5);
+.navigation-bar a:hover {
+    color: rgb(255, 208, 0);
+}
+
+.account-container a:last-child {
+    background-color: rgb(255, 208, 0);
+    color: #1e1e1e;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.account-container a:last-child:hover {
+    background-color: rgb(250, 212, 43);
+    color: #1e1e1e;
 }
