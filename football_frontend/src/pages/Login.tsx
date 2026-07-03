@@ -4,6 +4,7 @@ import {Eye, EyeOff} from 'lucide-react';
 import './Login.css'
 
 import NavBar from '../components/NavBar'
+import { Link } from 'react-router';
 
 function Login() {
 
@@ -50,7 +51,7 @@ function Login() {
 
                     <button className="submit-login">Continue</button>
 
-                    <h6 className='new-user-prompt'>New User? <span><a className='register-link' href="">Register</a> </span></h6>
+                    <h6 className='new-user-prompt'>New User? <span><Link className='register-link' to="/register">Register</Link> </span></h6>
             
                 </div>
             </div>

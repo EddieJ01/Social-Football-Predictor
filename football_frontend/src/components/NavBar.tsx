@@ -13,7 +13,7 @@ function NavBar() {
             </div>
             <div className="account-container">
                 <Link to="/login">Login</Link>
-                <Link to="">Create Account</Link>
+                <Link to="/register">Create Account</Link>
             </div>
         </nav>
         </>
