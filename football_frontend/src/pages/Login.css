@@ -1,0 +1,83 @@
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.login-box-container {
+    background-color: #414141;
+    width: 50%;
+    height: 60%;
+    border: solid white;
+    border-width: 2px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px 0 rgba(255, 255, 255, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.prompt-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    height: 10%;
+    margin-left: 45px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 90%;
+    
+}
+
+.login-form input {
+    width: 80%;
+    height: 260px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    padding-left: 5px;
+}
+
+.forgot-pword {
+    align-self: flex-start;
+    color: white;
+    text-decoration: none;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    height: 100px;
+    margin-left: 45px;
+}
+
+.submit-login {
+    width: 80%;
+    height: 260px;
+    background-color: rgb(255, 208, 0);
+    cursor: pointer;
+    transition: transform 0.05s ease-in-out;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 0 12px 0 rgba(255, 255, 255, 0.3), 0 6px 20px 0 rgba(0, 0, 0, 0.12);
+
+}
+.submit-login:hover {
+    transform: translateY(-4px);
+    background-color: rgb(250, 212, 43);
+    
+}
+
+.new-user-prompt {
+    font-size: 18px;
+    margin-top: 20px;
+    font-weight: lighter;
+}
+
+.register-link {
+    font-weight: bolder;
+    color: rgb(250, 212, 43);
+    text-decoration: none;
+    font-size: 18px;
+}
