@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {Eye, EyeOff} from 'lucide-react';
+import axios from 'axios';
 
 import './Login.css'
 
@@ -9,15 +10,44 @@ import { Link } from 'react-router';
 function Login() {
 
     const [showPassword, setShowPassword] = useState(false);
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [tokenStatus, setTokenStatus] = useState(false); // not logged in
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
     }
+    
+    const handleLoginAttempt = async (e: React.FormEvent<HTMLInputElement>) => {
+        e.preventDefault();
+        try {
+            const formData = new URLSearchParams();
+            formData.append("username", email);
+            formData.append("password", password);
+
+            const response = await axios.post(
+                "api/users/token", // Match your exact backend route prefix!
+                formData,
+                { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
+            );
+
+            // Save the JWT token securely in the browser
+            const token = response.data.access_token;
+            localStorage.setItem("token", token);
+
+            setTokenStatus(true);
+            
+        } catch (error: any) {
+            console.error(error);
+            const errorMsg = error.response?.data?.detail || "Invalid credentials";
+            setTokenStatus(false);
+        }
+    };
 
     return (
 
         <>
-        <NavBar />
+        <NavBar loggedIn={tokenStatus}/>
         
         <div className="login-page">
             <div className="login-box-container">
@@ -25,8 +55,10 @@ function Login() {
                     <h3 className='login-prompt'>Login</h3>
                     <h4 className='to-get-started'>to get started</h4>
                 </div>
-                <div className="login-form">
-                    <input className="email-input" type="text" placeholder="name@email.com" />
+                <form className="login-form" onSubmit={handleLoginAttempt}>
+                    <input className="email-input" type="text" placeholder="name@email.com" onChange={(e) => {
+                        setEmail(e.target.value);                       
+                    }} />
                     <div className="password-wrapper">
                         <input 
                         className="form-input password-input" 
@@ -34,6 +66,9 @@ function Login() {
                         type={showPassword ? "text" : "password"} 
                         placeholder="Password" 
                         required 
+                        onChange={(e) => {
+                            setPassword(e.target.value);
+                        }}
                         />
                         <button 
                         type="button" /* Crucial: stops button from submitting the form */
@@ -53,7 +88,7 @@ function Login() {
 
                     <h6 className='new-user-prompt'>New User? <span><Link className='register-link' to="/register">Register</Link> </span></h6>
             
-                </div>
+                </form>
             </div>
         </div>
         </>
