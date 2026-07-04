@@ -2,8 +2,7 @@ import './Fixture.css'
 import { useState } from 'react';
 import axios from 'axios';
 
-import NavBar from '../components/NavBar';
-import { TestLogin } from './TestLogin';
+
 
 interface FixtureProps {
     fixtureId: number, 

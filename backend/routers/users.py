@@ -1,14 +1,18 @@
 from fastapi import APIRouter, Depends, status, HTTPException
-from fastapi.security import OAuth2PasswordRequestForm
+from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy.orm import Session
+import jwt
 
 from schemas import UserCreate, UserResponse
 from models import User
-from security import verify_password, create_access_token
+from security import verify_password, create_access_token, SECRET_KEY, ALGORITHM
 from database import get_db
 from db_operations import get_user_by_email, create_user
 
 router = APIRouter(prefix="/api/users", tags=['Users'])
+
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="users/token")
 
 @router.post(
     "/", 
@@ -47,14 +51,27 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
         "token_type": "bearer"
     }
 
-@router.get("{user_email}", response_model=UserResponse)
-def get_user(user_email: str, db: Session = Depends(get_db)):
-    existing_user = get_user_by_email(db, email=user_email)
-    if existing_user is None:
-        raise HTTPException(
-            status_code=404, 
-            detail="Account Not Found"
-        )
+@router.get("/me", response_model=UserResponse)
+# This tells FastAPI where to redirect the Swagger UI authorization padlock button
+def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Could not validate credentials",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
     
-    # 2. Create and return the user
-    return existing_user
+    try:
+        # Decode the token
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        user_id: str = payload.get("sub")
+        if user_id is None:
+            raise credentials_exception
+    except jwt.PyJWTError:
+        raise credentials_exception
+        
+    # Fetch the user from database
+    user = db.query(User).filter(User.id == int(user_id)).first()
+    if user is None:
+        raise credentials_exception
+        
+    return user
