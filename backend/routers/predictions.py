@@ -35,9 +35,7 @@ def create_new_prediction(
             detail="The specified football fixture does not exist."
         )
     
-    print("--- DEBUGGING THE GHOST OBJECT ---")
-    print(f"Incoming fixture_id: {prediction.fixture_id} (Type: {type(prediction.fixture_id)})")
-    print(f"Current user_id: {current_user.id} (Type: {type(current_user.id)})")
+
 
     # Check if this user has already predicted this specific fixture
     existing_prediction = db.query(Prediction).filter(
@@ -45,14 +43,7 @@ def create_new_prediction(
         Prediction.user_id == current_user.id
     ).first()
 
-
-
-
     if existing_prediction:
-        print(f"FOUND AN OBJECT! Type: {type(existing_prediction)}")
-        print(f"Object details -> ID: {getattr(existing_prediction, 'id', 'None')}, "
-          f"Fixture ID: {getattr(existing_prediction, 'fixture_id', 'None')}, "
-          f"User ID: {getattr(existing_prediction, 'user_id', 'None')}")
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="You have already submitted a prediction for this match."

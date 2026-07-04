@@ -25,7 +25,7 @@ function FixtureCard( { fixture }  :  FixtureProps ) {
 
         try {
             const payload = {
-                fixture_id: fixtureId,
+                fixture_id: fixture.id,
                 home_score_prediction: homePrediction,
                 away_score_prediction: awayPrediction
             };
