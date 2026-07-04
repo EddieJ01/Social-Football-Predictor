@@ -14,7 +14,9 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(50))
+    username: Mapped[Optional[str]] = mapped_column(String(30))
     name: Mapped[str] = mapped_column(String(30))
+    points: Mapped[Optional[int]] = mapped_column(default=None)
     
     hashed_password: Mapped[str] = mapped_column(String(255), unique=True, index=True)
 

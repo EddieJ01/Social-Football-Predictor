@@ -14,7 +14,9 @@ class UserCreate(BaseModel):
 class UserResponse(BaseModel):
     id: int
     email: EmailStr
+    username: str
     name: str
+    points: int
 
     model_config = ConfigDict(from_attributes=True)
 
