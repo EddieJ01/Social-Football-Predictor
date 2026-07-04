@@ -3,11 +3,40 @@ import { Eye, EyeOff } from 'lucide-react';
 import './Register.css';
 import NavBar from '../components/NavBar';
 import { Link } from 'react-router';
+import axios from 'axios';
 
 function Register() {
     const [showPassword, setShowPassword] = useState(false);
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
+    };
+
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+
+    const handleRegisterForm = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        try {
+            
+
+            const response = await axios.post(
+                "/api/users/",
+                {
+                    email: email,
+                    name: name,
+                    password: password
+                }
+            );
+
+            console.log(response);
+        } catch (error: any) {
+            console.error(error);
+            const errorMsg = error.response?.data?.detail || "Invalid credentials";
+            
+        };
+
     };
 
     return (
@@ -18,14 +47,25 @@ function Register() {
                     <h3 className="register-prompt">Create Account</h3>
                     <h4 className="to-get-started">to get started</h4>
                 </div>
-                <div className="register-form">
-                    <input className="form-input" type="text" placeholder="Full Name" />
-                    <input className="form-input" type="text" placeholder="name@email.com" />
+                <form className="register-form" onSubmit={handleRegisterForm}>
+                    <input 
+                        className="form-input" 
+                        type="text" 
+                        placeholder="Full Name" 
+                        onChange={(e) => setName(e.target.value)}
+                    />
+                    <input 
+                        className="form-input" 
+                        type="text" 
+                        placeholder="name@email.com" 
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
                     <div className="password-wrapper">
                         <input
                         className="form-input password-input"
                         type={showPassword ? "text" : "password"}
                         placeholder="Password"
+                        onChange={(e) => setPassword(e.target.value)}
                         required
                         />
                         <button
@@ -50,7 +90,7 @@ function Register() {
                     <h6 className="existing-user-prompt">
                         Already have an account? <span><Link className="login-link" to="/login">Login</Link></span>
                     </h6>
-                </div>
+                </form>
             </div>
         </div>
         </>
