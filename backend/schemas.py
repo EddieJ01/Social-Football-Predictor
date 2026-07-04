@@ -35,6 +35,7 @@ class TeamCreate(BaseModel):
 class TeamResponse(BaseModel):
     id: int
     name: str
+    logo_url: Optional[str]
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -40,6 +40,7 @@ class Team(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(30))
+    logo_url: Mapped[Optional[str]] = mapped_column(default=None)
 
 class Prediction(Base):
     __tablename__ = "predictions"
