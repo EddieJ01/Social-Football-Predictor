@@ -50,11 +50,6 @@ function ProfilePage() {
     // 8. Main JSX return
     return (
         <>        
-            <div>
-                <p>{user?.email}</p>
-                <p>{user?.name}</p>
-            </div>
-
             <div className="predictions-list">
                 <PredictionsList />
             </div>

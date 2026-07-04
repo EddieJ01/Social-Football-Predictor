@@ -1,14 +1,26 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
+interface Team {
+    id: number;
+    name: string;
+}
+
+interface Fixture {
+    id: number;
+    home_team: Team;
+    away_team: Team;
+    home_score: number | null;
+    away_score: number | null;
+}
+
 interface Prediction {
     id: number;
-    fixture_id: number;
+    fixture: Fixture;
     user_id: number;
     home_score_prediction: number;
     away_score_prediction: number;
 }
-
 
 function PredictionsList() {
     const [predictions, setPredictions] = useState<Prediction[]>([]);
@@ -47,7 +59,7 @@ interface PredictionItemProps {
 function PredictionItem({ prediction }: PredictionItemProps) {
     return (
         <div>
-            <p>Fixture: {prediction.fixture_id}</p>
+            <p>Fixture: {prediction.fixture.home_team.name} Vs {prediction.fixture.away_team.name}</p>
             <p>Home Score Prediction: {prediction.home_score_prediction}</p>
             <p>Away Score Prediction: {prediction.away_score_prediction}</p>
         </div>

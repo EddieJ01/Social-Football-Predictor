@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic import BaseModel, ConfigDict, Field, EmailStr
 
 """
@@ -16,14 +18,16 @@ class UserResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-class Fixture(BaseModel):
-    pass
 
-class FixtureResponse(Fixture):
-    model_config = ConfigDict(from_attributes=True)
+class FixtureResponse(BaseModel):
 
     id: int
-    date_posted: str
+    home_team: TeamResponse
+    away_team: TeamResponse
+    home_score: Optional[int] = None
+    away_score: Optional[int] = None
+
+    model_config = ConfigDict(from_attributes=True)
 
 class TeamCreate(BaseModel):
     name: str
@@ -43,7 +47,7 @@ class PredictionCreate(BaseModel):
 # What your API returns back as a confirmation
 class PredictionResponse(BaseModel):
     id: int
-    fixture_id: int
+    fixture: FixtureResponse
     user_id: int
     home_score_prediction: int
     away_score_prediction: int
