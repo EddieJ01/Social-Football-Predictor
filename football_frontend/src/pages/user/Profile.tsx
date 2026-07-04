@@ -20,6 +20,7 @@ function ProfilePage() {
     const [error, setError] = useState<string | null>(null);
 
     // 5. Async function definition
+   
     async function fetchProfile() {
         try {
             const token = localStorage.getItem("token")

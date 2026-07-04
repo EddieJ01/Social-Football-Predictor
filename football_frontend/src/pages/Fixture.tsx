@@ -9,7 +9,6 @@ interface FixtureProps {
     
 }
 
-
 function Fixture({ 
     fixtureId, 
     }: FixtureProps) {
@@ -67,7 +66,7 @@ function Fixture({
             <div className="fixture-container">
                 <div className="prediction-container">
                     <div className='team-name'>Arsenal</div>
-                    <img className="home team_image" src="arsenal.svg"  />             
+                    <img className="home team_image" src="ipswich.svg"  />             
                     <input 
                     type="number" 
                     className="prediction-input home-prediction"

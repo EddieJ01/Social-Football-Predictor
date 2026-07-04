@@ -26,6 +26,7 @@ class FixtureResponse(BaseModel):
     away_team: TeamResponse
     home_score: Optional[int] = None
     away_score: Optional[int] = None
+    matchweek: Optional[int] = None
 
     model_config = ConfigDict(from_attributes=True)
 
