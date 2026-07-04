@@ -1,5 +1,5 @@
 import './NavBar.css'
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 
 function NavBar(
@@ -12,9 +12,11 @@ function NavBar(
         setTokenStatus: React.Dispatch<React.SetStateAction<boolean>>
     }) {
 
+    const navigate = useNavigate();
     const handleLogout = () => {
         localStorage.removeItem("token");
         setTokenStatus(false);
+        navigate('/');
     };
     return (
         <>
