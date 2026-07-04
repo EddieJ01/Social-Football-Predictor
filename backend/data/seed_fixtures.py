@@ -55,6 +55,7 @@ def seed_pl_fixtures():
             fixture_obj = Fixture(
                 home_team_id=home_id,
                 away_team_id=away_id,
+                matchweek=1
                 # home_score and away_score remain default=None since they haven't played
             )
             fixtures_to_insert.append(fixture_obj)
