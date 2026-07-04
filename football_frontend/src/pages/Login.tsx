@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import {Eye, EyeOff} from 'lucide-react';
 import axios from 'axios';
 
@@ -12,6 +13,8 @@ function Login({ setTokenStatus}) {
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+
+    const navigate = useNavigate();
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
@@ -35,6 +38,7 @@ function Login({ setTokenStatus}) {
             localStorage.setItem("token", token);
 
             setTokenStatus(true);
+            navigate('/profile');
             
         } catch (error: any) {
             console.error(error);

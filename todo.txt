@@ -1,0 +1,2 @@
+- automatically login after signing up
+- Handle redirects to the profile page when logging in.

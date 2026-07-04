@@ -19,7 +19,8 @@ function App() {
         <Route path="/" element={<HomePage />}></Route>
         <Route path="/predict" element={<Fixture fixtureId={1} />}></Route>
         <Route path="/login" element={<Login setTokenStatus={setTokenStatus} />}></Route>
-        <Route path="/register" element={<Register />}></Route>
+        <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
+        <Route path="/profile" element={<h1>Welcome User - You are logged in!</h1>}></Route>
       </Routes>
     </>
   )

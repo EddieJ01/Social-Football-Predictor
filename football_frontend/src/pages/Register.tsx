@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
 import './Register.css';
 import NavBar from '../components/NavBar';
 import { Link } from 'react-router';
 import axios from 'axios';
 
-function Register() {
+function Register({setTokenStatus}) {
     const [showPassword, setShowPassword] = useState(false);
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
@@ -15,13 +16,15 @@ function Register() {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
 
+    const navigate = useNavigate();
+
     const handleRegisterForm = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         try {
             
 
-            const response = await axios.post(
+            const signUpResponse = await axios.post(
                 "/api/users/",
                 {
                     email: email,
@@ -30,7 +33,27 @@ function Register() {
                 }
             );
 
-            console.log(response);
+            console.log(signUpResponse);
+
+            // Sign up successful, log user in and redirect to profile page
+            const formData = new URLSearchParams();
+            formData.append("username", email);
+            formData.append("password", password);
+
+            const loginResponse = await axios.post(
+                "api/users/token", // Match your exact backend route prefix!
+                formData,
+                { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
+            );
+
+            // Save the JWT token securely in the browser
+            const token = loginResponse.data.access_token;
+            localStorage.setItem("token", token);
+            setTokenStatus(true);
+
+            navigate("/profile")
+            
+            
         } catch (error: any) {
             console.error(error);
             const errorMsg = error.response?.data?.detail || "Invalid credentials";
