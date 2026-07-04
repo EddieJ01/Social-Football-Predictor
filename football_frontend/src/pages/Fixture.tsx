@@ -64,9 +64,6 @@ function Fixture({
     return (
 
         <>
-    
-            <NavBar />
-            <TestLogin />
 
             <div className="fixture-container">
                 <div className="prediction-container">

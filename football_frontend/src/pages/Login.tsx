@@ -7,18 +7,17 @@ import './Login.css'
 import NavBar from '../components/NavBar'
 import { Link } from 'react-router';
 
-function Login() {
+function Login({ setTokenStatus}) {
 
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [tokenStatus, setTokenStatus] = useState(false); // not logged in
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
     }
     
-    const handleLoginAttempt = async (e: React.FormEvent<HTMLInputElement>) => {
+    const handleLoginAttempt = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         try {
             const formData = new URLSearchParams();
@@ -47,7 +46,7 @@ function Login() {
     return (
 
         <>
-        <NavBar loggedIn={tokenStatus}/>
+        
         
         <div className="login-page">
             <div className="login-box-container">

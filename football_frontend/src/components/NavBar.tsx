@@ -2,7 +2,20 @@ import './NavBar.css'
 import { Link } from 'react-router';
 
 
-function NavBar({loggedIn}: {loggedIn: boolean}) {
+function NavBar(
+    {
+        loggedIn, 
+        setTokenStatus}
+    : 
+    {
+        loggedIn: boolean, 
+        setTokenStatus: React.Dispatch<React.SetStateAction<boolean>>
+    }) {
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        setTokenStatus(false);
+    };
     return (
         <>
         <nav className="navigation-bar">
@@ -14,7 +27,7 @@ function NavBar({loggedIn}: {loggedIn: boolean}) {
             </div>
             <div className="account-container">
                 {loggedIn  ?  (
-                    <Link to="/sign-out">Sign Out</Link>
+                    <button className="sign-out" onClick={handleLogout}>Sign Out</button>
                 ) : (
                     <>
                         <Link to="/login">Login</Link>

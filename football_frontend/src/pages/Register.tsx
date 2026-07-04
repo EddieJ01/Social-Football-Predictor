@@ -12,7 +12,6 @@ function Register() {
 
     return (
         <>
-        <NavBar />
         <div className="register-page">
             <div className="register-box-container">
                 <div className="prompt-container">
