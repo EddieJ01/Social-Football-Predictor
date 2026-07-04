@@ -1,4 +1,4 @@
-from sqlalchemy import String, ForeignKey
+from sqlalchemy import Integer, String, ForeignKey
 from sqlalchemy.orm import DeclarativeBase, Mapped, relationship, mapped_column
 from typing import List, Optional
 
@@ -16,7 +16,7 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(50))
     username: Mapped[Optional[str]] = mapped_column(String(30))
     name: Mapped[str] = mapped_column(String(30))
-    points: Mapped[Optional[int]] = mapped_column(default=None)
+    points: Mapped[Optional[int]] = mapped_column(Integer, server_default="0")
     
     hashed_password: Mapped[str] = mapped_column(String(255), unique=True, index=True)
 

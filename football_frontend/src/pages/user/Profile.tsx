@@ -8,6 +8,8 @@ import PredictionsList from "./PredictionsList";
 interface User {
     name: string;
     email: string;
+    username: string,
+    points: number
 }
 
 
@@ -50,7 +52,12 @@ function ProfilePage() {
 
     // 8. Main JSX return
     return (
-        <>        
+        <>   
+            <div className="summary-container">
+                <h1>Welcome: {user.name}</h1>
+                <h1>Username: {user.username}</h1>
+                <h1>Welcome: {user.points}</h1>
+            </div>
             <div className="predictions-list">
                 <PredictionsList />
             </div>
