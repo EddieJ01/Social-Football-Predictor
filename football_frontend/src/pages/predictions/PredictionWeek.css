@@ -10,8 +10,7 @@
     justify-content: center;
     padding: 20px;
     flex: 1;
-    margin-top: 20px;
-    margin-left: 20px;
+    margin: 20px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 16px;
     box-shadow: 0 0 20px 0 rgba(255, 255, 255, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.35);
@@ -21,6 +20,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
+    
 
 }
 
@@ -30,11 +30,22 @@
   flex-direction: column;
   justify-content: start;
   align-items: center;
-  padding-top: 18px;
+  padding: 20px;
+  background-color: #2b2b2b;
+  margin: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 0 20px 0 rgba(255, 255, 255, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.35);
 }
 
 .profile-stats-container {
   flex: 1;
+  background-color: #2b2b2b;
+  margin: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 0 20px 0 rgba(255, 255, 255, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.35);
+  padding: 20px;
 }
 
 
