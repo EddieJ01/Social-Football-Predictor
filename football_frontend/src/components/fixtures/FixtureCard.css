@@ -1,9 +1,10 @@
 .fixture-container {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
-    
+    margin-top: 42px;
+    margin-left: 20px;
+    margin-right: 20px;
 }
 
 .prediction-container {
@@ -15,39 +16,68 @@
 }
 
 .team_image {
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
 }
 
 .team-name {
     margin-right: 10px;
-    font-size: 24px;
+    font-size: 18px;
     font-weight: bold;
 }
 
-.prediction-container input {
-
-    width: 64px;               /* Explicitly match width and height */
-    height: 64px;
+.prediction-input {
+    background-color: #2b2b2b;
+    width: 48px;               /* Explicitly match width and height */
+    height: 48px;
     
-    font-size: 2rem;           /* Make the text large and readable */
+    font-size: 1.5rem;           /* Make the text large and readable */
     font-weight: bold;
     text-align: center;        /* Vertically and horizontally center the text */
     
-    border: 2px solid #cacbcc; /* Subtle modern border (Tailwind slate-300) */
-    border-radius: 8px;        /* Slightly rounded corners look cleaner than sharp squares */
-    background-color: #dcdcdd;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 0 20px 0 rgba(255, 255, 255, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.35);
     
     outline: none;             /* Remove default browser ring */
     transition: all 0.2s ease;
 
-    margin-left: 40px;
-    margin-right: 40px;
+    margin-left: 20px;
+    margin-right: 20px;
+    color: white;
+}
+
+.prediction-input:focus {
+    outline: none;
+    border-color: rgb(255, 208, 0);
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
 }
 
 .submit-prediction-button {
+    background-color: rgb(255, 208, 0);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 8px 16px;
     padding: 8px;
     margin-top: 8px;
     cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2) ;
+}
 
+.submit-prediction-button:hover {
+    transform: translateY(-2px);
+    transition: 200ms;
+    background-color: rgba(250, 212, 43, 0.808);
 }

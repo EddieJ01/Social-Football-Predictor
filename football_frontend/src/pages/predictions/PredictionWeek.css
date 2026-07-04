@@ -1,0 +1,36 @@
+.page-container {
+    display: flex;
+}
+
+.fixtures-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex: 1
+}
+
+.data-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+
+/* IGNORE STYLING - JUST FOR TESTING */
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}

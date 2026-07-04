@@ -55,7 +55,7 @@ function FixtureCard( { fixture }  :  FixtureProps ) {
     return (
         <>
             {!submitted ? (
-                    <div className="fixture-container">
+                    <div className={`fixture-container fixture-${fixture.id}`}>
                         <div className="prediction-container">
                             <div className='team-name'>{fixture.home_team.name}</div>
                             <img className="home team_image" src={fixture.home_team.logo_url} />
