@@ -18,12 +18,14 @@
 .team_image {
     width: 48px;
     height: 48px;
+    padding: 8px;
 }
 
 .team-name {
     margin-right: 10px;
     font-size: 18px;
     font-weight: bold;
+    width: 120px;
 }
 
 .prediction-input {

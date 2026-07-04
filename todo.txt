@@ -1,4 +1,11 @@
-- automatically login after signing up
-- Handle redirects to the profile page when logging in.
+Leaderboard:
+- Update User model to have a username
+- update User Model to have a points column
+
+- Create a Groups model and add to the database
+
+- Implement hardcoded design for Leaderboard component
+
+
 
 Using this file? Please credit FootyLogos.com as the source
