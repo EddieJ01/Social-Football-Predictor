@@ -23,7 +23,7 @@ function NavBar(
                 <Link to="/">Home</Link>
                 <Link to="/predict">Predict</Link>
                 <Link to="">Leaderboard</Link>
-                <Link to="">Profile</Link>
+                <Link to="/profile">Profile</Link>
             </div>
             <div className="account-container">
                 {loggedIn  ?  (

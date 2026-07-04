@@ -9,7 +9,9 @@ import Register from "./pages/Register"
 import Profile from "./pages/user/Profile"
 
 function App() {
-  const [tokenStatus, setTokenStatus] = useState(false);
+  const [tokenStatus, setTokenStatus] = useState(() => {
+    return localStorage.getItem("token") !== null;
+  });
  
 
   return (

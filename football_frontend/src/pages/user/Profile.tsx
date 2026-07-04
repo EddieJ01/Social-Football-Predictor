@@ -2,10 +2,14 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
+import PredictionsList from "./PredictionsList";
+
 // 2. Type definitions
 interface User {
     name: string;
+    email: string;
 }
+
 
 
 // 3. Component function
@@ -25,6 +29,7 @@ function ProfilePage() {
                     headers: { Authorization: `Bearer ${token}`}
                 }
             );
+            console.log(response.data);
             setUser(response.data);
         } catch (err) {
             setError("Failed to load profile.");
@@ -44,9 +49,16 @@ function ProfilePage() {
 
     // 8. Main JSX return
     return (
-        <div>
-            <p>{user?.name}</p>
-        </div>
+        <>        
+            <div>
+                <p>{user?.email}</p>
+                <p>{user?.name}</p>
+            </div>
+
+            <div className="predictions-list">
+                <PredictionsList />
+            </div>
+        </>
     );
 }
 

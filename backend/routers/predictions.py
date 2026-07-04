@@ -1,3 +1,5 @@
+from typing import List
+
 from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
@@ -10,11 +12,14 @@ from db_operations import create_user_prediction
 
 router = APIRouter(prefix="/api/predictions", tags=['Predictions'])
 
-@router.get("/me")
-def get_my_predictions(current_user: User = Depends(get_current_user)):
+@router.get("/me", response_model=List[PredictionResponse])
+def get_my_predictions(current_user: User = Depends(get_current_user),
+                       db: Session = Depends(get_db)):
     # This endpoint is now completely protected! 
     # FastAPI automatically rejects requests without a valid token before this code ever runs.
-    return {"message": f"Hello {current_user.email}, here are your predictions."}
+    predictions = db.query(Prediction).filter(Prediction.user_id == current_user.id).all()
+
+    return predictions
 
 @router.post("/create", response_model=PredictionResponse, status_code=status.HTTP_201_CREATED)
 def create_new_prediction(
@@ -42,7 +47,6 @@ def create_new_prediction(
 
 
 
-    print(db.query(Prediction))
 
     if existing_prediction:
         print(f"FOUND AN OBJECT! Type: {type(existing_prediction)}")
