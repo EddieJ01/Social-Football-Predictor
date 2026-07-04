@@ -35,8 +35,6 @@ function Fixture({
 
             const token = localStorage.getItem("token");
 
-            console.log(payload);
-
             const response = await axios.post(
                 "/api/predictions/create",
                 payload,
@@ -51,7 +49,7 @@ function Fixture({
             
 
             alert("Prediction submitted successfully!");
-            console.log("Server response:", response.data);
+            
         } catch {
             console.log("Error submitting prediction:");
             } finally {

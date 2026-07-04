@@ -33,7 +33,7 @@ function Register({setTokenStatus}) {
                 }
             );
 
-            console.log(signUpResponse);
+            
 
             // Sign up successful, log user in and redirect to profile page
             const formData = new URLSearchParams();

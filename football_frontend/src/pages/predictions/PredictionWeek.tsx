@@ -33,7 +33,7 @@ function PredictionWeek({ matchweek }) {
                 }
             )
 
-            console.log(response.data);
+            
             setFixtures(response.data);
         } catch (err) {
             setError(`Failed to load fixtures for matchweek ${matchweek}`)
@@ -54,7 +54,7 @@ function PredictionWeek({ matchweek }) {
                 <div className="fixtures-container">
                     {
                         fixtures.map((fixture) => {
-                            console.log(fixture);
+                            
                             return (
                                 <FixtureCard key={fixture.id} fixture={fixture} />
                             )

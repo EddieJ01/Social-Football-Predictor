@@ -30,7 +30,7 @@ function ProfilePage() {
                     headers: { Authorization: `Bearer ${token}`}
                 }
             );
-            console.log(response.data);
+            
             setUser(response.data);
         } catch (err) {
             setError("Failed to load profile.");
