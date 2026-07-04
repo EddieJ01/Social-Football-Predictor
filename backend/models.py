@@ -32,6 +32,8 @@ class Fixture(Base):
     home_score: Mapped[Optional[int]] = mapped_column(default=None)
     away_score: Mapped[Optional[int]] = mapped_column(default=None)
 
+    matchweek: Mapped[Optional[int]] = mapped_column(default=None)
+
     home_team: Mapped["Team"] = relationship("Team", foreign_keys=[home_team_id])
     away_team: Mapped["Team"] = relationship("Team", foreign_keys=[away_team_id])
 
