@@ -1,7 +1,9 @@
 from sqlalchemy.orm import Session
 from models import User, Prediction
-from schemas import UserCreate, PredictionCreate
 from security import hash_password
+
+from data_validation.prediction_val import PredictionCreate
+from data_validation.user_val import UserCreate
 
 def create_user(db: Session, user_data: UserCreate):
     hashed_pw = hash_password(user_data.password)

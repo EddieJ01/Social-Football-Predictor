@@ -7,7 +7,7 @@ from sqlalchemy import func
 from models import User, Fixture, Prediction
 from database import get_db
 from dependancies import get_current_user
-from schemas import UserResponse
+from data_validation.user_val import UserResponse
 
 router = APIRouter(prefix="/api/points", tags=['Points'])
 @router.put("/update/{matchweek}")

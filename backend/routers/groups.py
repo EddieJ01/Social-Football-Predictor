@@ -4,7 +4,9 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import Group, User, GroupMembership
 from dependancies import get_current_user, generate_invite_code
-from schemas import GroupCreate, GroupResponse, AddMember, UserResponse, RemoveMember
+
+from data_validation.group_val import GroupCreate, GroupResponse, AddMember, RemoveMember
+from data_validation.user_val import UserResponse
 
 router = APIRouter(prefix="/api/groups", tags=['Groups'])
 @router.post("/", response_model= GroupResponse, 

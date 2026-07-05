@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from models import User, Fixture, Prediction
 from dependancies import get_current_user
-from schemas import PredictionResponse, PredictionCreate
+from data_validation.prediction_val import PredictionCreate, PredictionResponse
 from database import get_db
 from db_operations import create_user_prediction
 

@@ -3,7 +3,7 @@ from typing import List
 from sqlalchemy.orm import Session
 
 from models import Team
-from schemas import TeamResponse
+from data_validation.team_val import TeamResponse
 from database import get_db
 
 router = APIRouter(prefix="/api/teams", tags=['Teams'])

@@ -3,7 +3,7 @@ from typing import List
 from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
-from schemas import FixtureResponse
+from data_validation.fixture_val import FixtureResponse
 from database import get_db
 from models import Fixture
 

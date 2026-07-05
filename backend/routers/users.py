@@ -3,11 +3,12 @@ from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 import jwt
 
-from schemas import UserCreate, UserResponse
 from models import User
 from security import verify_password, create_access_token, SECRET_KEY, ALGORITHM
 from database import get_db
 from db_operations import get_user_by_email, create_user
+
+from data_validation.user_val import UserCreate, UserResponse
 
 router = APIRouter(prefix="/api/users", tags=['Users'])
 
