@@ -9,7 +9,8 @@ def create_user(db: Session, user_data: UserCreate):
     db_user = User(
         email = user_data.email,
         name = user_data.name,
-        hashed_password = hashed_pw
+        hashed_password = hashed_pw,
+        username = user_data.username
     )
 
     db.add(db_user)

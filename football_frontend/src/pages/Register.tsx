@@ -14,6 +14,7 @@ function Register({setTokenStatus}) {
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("")
+    const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
 
     const navigate = useNavigate();
@@ -21,24 +22,24 @@ function Register({setTokenStatus}) {
     const handleRegisterForm = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+    
         try {
             
-
             const signUpResponse = await axios.post(
                 "/api/users/",
                 {
                     email: email,
                     name: name,
-                    password: password
+                    password: password,
+                    username: username
                 }
             );
 
-            
-
             // Sign up successful, log user in and redirect to profile page
             const formData = new URLSearchParams();
-            formData.append("username", email);
+            formData.append("username", email); //OAUTH2 expects a "username" parameter - which email is used for
             formData.append("password", password);
+            
 
             const loginResponse = await axios.post(
                 "api/users/token", // Match your exact backend route prefix!
@@ -76,6 +77,12 @@ function Register({setTokenStatus}) {
                         type="text" 
                         placeholder="Full Name" 
                         onChange={(e) => setName(e.target.value)}
+                    />
+                    <input 
+                        className="form-input" 
+                        type="text" 
+                        placeholder="Username" 
+                        onChange={(e) => setUsername(e.target.value)}
                     />
                     <input 
                         className="form-input" 
