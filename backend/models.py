@@ -65,10 +65,13 @@ class Group(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(30))
+    description: Mapped[str]
     invite_code: Mapped[str] = mapped_column(unique=True, index=True)
     creator_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
 
     creator: Mapped["User"] = relationship(foreign_keys=[creator_id])
+    owner: Mapped["User"] = relationship(foreign_keys=[owner_id])
     memberships: Mapped[list["GroupMembership"]] = relationship(back_populates="group")
 
 
