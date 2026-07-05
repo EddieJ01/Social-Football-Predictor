@@ -1,4 +1,4 @@
-from sqlalchemy import Integer, String, ForeignKey
+from sqlalchemy import Integer, String, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, relationship, mapped_column
 from typing import List, Optional
 
@@ -17,6 +17,8 @@ class User(Base):
     username: Mapped[Optional[str]] = mapped_column(String(30))
     name: Mapped[str] = mapped_column(String(30))
     points: Mapped[Optional[int]] = mapped_column(Integer, server_default="0")
+
+    group_memberships: Mapped[List["GroupMembership"]] = relationship(back_populates="user")
     
     hashed_password: Mapped[str] = mapped_column(String(255), unique=True, index=True)
 
@@ -58,4 +60,30 @@ class Prediction(Base):
     user: Mapped["User"] = relationship(back_populates="predictions")
     fixture: Mapped["Fixture"] = relationship()
 
+class Group(Base): 
+    __tablename__ = "groups"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(30))
+    invite_code: Mapped[str] = mapped_column(unique=True, index=True)
+    creator_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+
+    creator: Mapped["User"] = relationship(foreign_keys=[creator_id])
+    memberships: Mapped[list["GroupMembership"]] = relationship(back_populates="group")
+
+
+class GroupMembership(Base):
+    __tablename__ = "group_memberships"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    group_id: Mapped[int] = mapped_column(ForeignKey("groups.id"))
+    
+
+    user: Mapped["User"] = relationship(back_populates="group_memberships")
+    group: Mapped["Group"] = relationship(back_populates="memberships")
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "group_id", name="uq_user_group"),
+    )
 

@@ -54,9 +54,9 @@ function ProfilePage() {
     return (
         <>   
             <div className="summary-container">
-                <h1>Welcome: {user.name}</h1>
+                <h1>Welcome {user.name}!</h1>
                 <h1>Username: {user.username}</h1>
-                <h1>Welcome: {user.points}</h1>
+                <h1>Points: {user.points}</h1>
             </div>
             <div className="predictions-list">
                 <PredictionsList />
