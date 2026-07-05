@@ -1,10 +1,10 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_db
-from models import Group, User
+from models import Group, User, GroupMembership
 from dependancies import get_current_user, generate_invite_code
-from schemas import GroupCreate, GroupResponse
+from schemas import GroupCreate, GroupResponse, AddMember, UserResponse, RemoveMember
 
 router = APIRouter(prefix="/api/groups", tags=['Groups'])
 @router.post("/", response_model= GroupResponse, 
@@ -22,6 +22,14 @@ def create_group(group_data: GroupCreate,
     )
 
     db.add(group)
+    db.flush() # assigns a group.id without committing
+
+    membership = GroupMembership(
+        user_id = current_user.id,
+        group_id = group.id
+    )
+    db.add(membership)
+
     db.commit()
     db.refresh(group)
     return group
@@ -30,18 +38,87 @@ def create_group(group_data: GroupCreate,
 def get_groups():
     pass
 
-@router.get("/{id}")
-def get_group(id: int):
-    pass
+@router.get("/{id}", response_model=GroupResponse)
+def get_group(group_id: int, db: Session = Depends(get_db)):
+    
+    group = db.query(Group).filter(Group.id == group_id).first()
+    return group
 
-@router.post("/{id}/join")
-def add_member(id: int):
-    pass
 
-@router.delete("/{id}/leave")
-def remove_member(id: int):
-    pass
+@router.post("/{id}/join", response_model=AddMember)
+def add_member(add_member_data: AddMember, 
+               group_id: int, 
+               db: Session = Depends(get_db),
+               current_user: User = Depends(get_current_user)):
+    
+    group = db.query(Group).filter(Group.id == group_id).first()
+    
+    # Check if user being added already exists in the group
+    new_member_id = add_member_data.user_id
+    membership = db.query(GroupMembership).filter(
+                        GroupMembership.user_id == new_member_id).first()
+    
+    if membership:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Member already in group")
 
-@router.put("/{id}/invite_code")
-def update_invite_code(id: int):
-    pass
+    if group is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+
+    if group.owner_id != current_user.id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the group owner can add members")
+
+
+    membership = GroupMembership(
+        user_id = add_member_data.user_id,
+        group_id = group_id
+    )
+    db.add(membership)
+    db.commit()
+    db.refresh(membership)
+    return membership
+
+
+
+@router.delete("/{id}/leave", response_model=RemoveMember)
+def remove_member(remove_member_data: RemoveMember,
+                group_id: int,
+                db: Session = Depends(get_db),
+                current_user: User = Depends(get_current_user)):
+    
+    group = db.query(Group).filter(Group.id == group_id).first()
+
+    if group is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+
+    if group.owner_id != current_user.id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the group owner can add members")
+
+    
+    member = db.query(GroupMembership).filter(
+                        GroupMembership.user_id == remove_member_data.user_id).first()
+    
+    if member is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Member not found in group")
+
+
+    db.delete(member)
+    db.commit()
+    return member
+
+@router.patch("/{id}/invite_code", response_model=GroupResponse)
+def update_invite_code(group_id: int,
+                db: Session = Depends(get_db),
+                current_user: User = Depends(get_current_user)):
+    
+    group = db.query(Group).filter(Group.id == group_id).first()
+
+    if group is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+
+    if group.owner_id != current_user.id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the owner can update this group")
+
+    group.invite_code = generate_invite_code()
+    db.commit()
+    db.refresh(group)
+    return group
