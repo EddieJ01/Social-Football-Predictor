@@ -59,4 +59,14 @@ class PredictionResponse(BaseModel):
     away_score_prediction: int
 
     model_config = {"from_attributes": True}
+
+class GroupCreate(BaseModel):
+    name: str
+    description: str
     
+
+class GroupResponse(BaseModel):
+    name: str
+    description: str
+    creator_id: int
+    owner_id: int

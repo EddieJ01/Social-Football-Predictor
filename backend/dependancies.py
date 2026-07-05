@@ -7,6 +7,9 @@ from database import get_db
 from models import User
 from security import SECRET_KEY, ALGORITHM
 
+import secrets
+import string
+
 # This tells FastAPI where to redirect the Swagger UI authorization padlock button
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/users/token")
 
@@ -32,3 +35,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         raise credentials_exception
         
     return user
+
+def generate_invite_code(length: int = 12) -> str:
+    alphabet = string.ascii_uppercase + string.digits
+    return ''.join(secrets.choice(alphabet) for _ in range(length))
