@@ -32,8 +32,6 @@ function UserStats() {
                 }
             );
 
-            console.log(response.data);
-
             setStats(response.data);
         } catch (err) {
             setError("Failed to load profile.");

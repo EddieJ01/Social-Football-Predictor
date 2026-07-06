@@ -14,6 +14,8 @@ class PredictionResponse(BaseModel):
     user_id: int
     home_score_prediction: int
     away_score_prediction: int
+    correct_score: bool
+    correct_result: bool
 
     model_config = {"from_attributes": True}
 

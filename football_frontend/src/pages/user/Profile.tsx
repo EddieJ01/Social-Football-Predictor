@@ -72,7 +72,7 @@ function ProfilePage() {
                     </div>
                 </div>
                 <div className="page-right">
-                    <div className="predictions-list">
+                    <div className="predictions-list-container">
                         <PredictionsList />
                     </div>
                 </div>
