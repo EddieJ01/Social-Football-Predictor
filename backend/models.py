@@ -1,4 +1,4 @@
-from sqlalchemy import Integer, String, ForeignKey, UniqueConstraint, DateTime
+from sqlalchemy import Integer, String, ForeignKey, UniqueConstraint, DateTime, Boolean
 from sqlalchemy.orm import DeclarativeBase, Mapped, relationship, mapped_column
 from typing import List, Optional
 from datetime import datetime
@@ -58,6 +58,8 @@ class Prediction(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     home_score_prediction: Mapped[Optional[int]] = mapped_column(default=None)
     away_score_prediction: Mapped[Optional[int]] = mapped_column(default=None)
+
+    is_correct: Mapped[Optional[bool]] = mapped_column(Boolean, default=False)
 
     user: Mapped["User"] = relationship(back_populates="predictions")
     fixture: Mapped["Fixture"] = relationship()
