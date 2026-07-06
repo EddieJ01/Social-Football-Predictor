@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 from typing import Optional
+from datetime import datetime
 
 from data_validation.team_val import TeamResponse
 
@@ -12,5 +13,6 @@ class FixtureResponse(BaseModel):
     home_score: Optional[int] = None
     away_score: Optional[int] = None
     matchweek: Optional[int] = None
+    kickoff: datetime
 
     model_config = ConfigDict(from_attributes=True)

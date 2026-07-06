@@ -36,6 +36,8 @@ def seed_pl_fixtures():
             home_id = team_name_map.get(home_name)
             away_id = team_name_map.get(away_name)
 
+            kickoff = item["kickoff"]
+
             if not home_id or not away_id:
                 print(f"⚠️ Skipping fixture index {index}: Could not find IDs for {home_name} or {away_name}")
                 skipped_count += 1
@@ -55,7 +57,8 @@ def seed_pl_fixtures():
             fixture_obj = Fixture(
                 home_team_id=home_id,
                 away_team_id=away_id,
-                matchweek=1
+                matchweek=1,
+                kickoff=kickoff
                 # home_score and away_score remain default=None since they haven't played
             )
             fixtures_to_insert.append(fixture_obj)
