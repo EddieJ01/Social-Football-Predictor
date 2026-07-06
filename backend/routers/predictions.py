@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from models import User, Fixture, Prediction
 from dependancies import get_current_user
-from data_validation.prediction_val import PredictionCreate, PredictionResponse
+from data_validation.prediction_val import PredictionCreate, PredictionResponse, PredictionEdit
 from database import get_db
 from db_operations import create_user_prediction
 
@@ -50,3 +50,36 @@ def create_new_prediction(
         )
 
     return create_user_prediction(db=db, prediction_data=prediction, user_id=current_user.id)
+
+@router.patch("/update/{id}", response_model=PredictionResponse)
+def update_prediction(prediction_data: PredictionEdit,
+                    current_user: User = Depends(get_current_user),
+                    db: Session = Depends(get_db)):
+    
+    fixture = db.query(Fixture).filter(
+        Fixture.id == prediction_data.fixture_id
+    ).first()
+    
+    if fixture.home_score is not None or fixture.away_score is not None: # type: ignore
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Fixture has already been played"
+        )
+        
+    
+    prediction = db.query(Prediction).filter(
+        Prediction.fixture_id == prediction_data.fixture_id,
+        Prediction.user_id == current_user.id
+    ).first()
+
+
+
+    if prediction is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Prediction Not found")
+
+    prediction.home_score_prediction = prediction_data.home_score_prediction
+    prediction.away_score_prediction = prediction_data.away_score_prediction
+
+    db.commit()
+    db.refresh(prediction)
+    return prediction

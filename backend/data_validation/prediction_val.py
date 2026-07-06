@@ -16,3 +16,8 @@ class PredictionResponse(BaseModel):
     away_score_prediction: int
 
     model_config = {"from_attributes": True}
+
+class PredictionEdit(BaseModel):
+    fixture_id: int
+    home_score_prediction: int
+    away_score_prediction: int
