@@ -1,6 +1,7 @@
-from sqlalchemy import Integer, String, ForeignKey, UniqueConstraint
+from sqlalchemy import Integer, String, ForeignKey, UniqueConstraint, DateTime
 from sqlalchemy.orm import DeclarativeBase, Mapped, relationship, mapped_column
 from typing import List, Optional
+from datetime import datetime
 
 from database import Base
 
@@ -37,6 +38,7 @@ class Fixture(Base):
     away_score: Mapped[Optional[int]] = mapped_column(default=None)
 
     matchweek: Mapped[Optional[int]] = mapped_column(default=None)
+    kickoff: Mapped[Optional[datetime]] = mapped_column(DateTime)
 
     home_team: Mapped["Team"] = relationship("Team", foreign_keys=[home_team_id])
     away_team: Mapped["Team"] = relationship("Team", foreign_keys=[away_team_id])
