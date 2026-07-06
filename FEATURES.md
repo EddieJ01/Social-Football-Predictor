@@ -40,7 +40,7 @@
 - [ ] global, national, league
 - [ ] sorting
 
-### Profile statistics page
+### Profile statistics component
 - [ ] Total Predictions
 - [ ] correct predictions 
 - [ ] correct scores
@@ -61,6 +61,10 @@
 - [ ] Most predicted match
 - [ ] most common predictions
 - [ ] avg accuracy per week
+  
+### League table component
+- [ ] Show real league table
+- [ ] Show predicted real league table side by side 
 
 
 

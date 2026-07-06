@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 import PredictionsList from "./PredictionsList";
+import UserStats from "./UserStats";
+
+import './Profile.css'
 
 // 2. Type definitions
 interface User {
@@ -22,17 +25,17 @@ function ProfilePage() {
     const [error, setError] = useState<string | null>(null);
 
     // 5. Async function definition
-   
+
     async function fetchProfile() {
         try {
             const token = localStorage.getItem("token")
             const response = await axios.get(
                 "/api/users/me",
                 {
-                    headers: { Authorization: `Bearer ${token}`}
+                    headers: { Authorization: `Bearer ${token}` }
                 }
             );
-            
+
             setUser(response.data);
         } catch (err) {
             setError("Failed to load profile.");
@@ -52,15 +55,29 @@ function ProfilePage() {
 
     // 8. Main JSX return
     return (
-        <>   
-            <div className="summary-container">
-                <h1>Welcome {user.name}!</h1>
-                <h1>Username: {user.username}</h1>
-                <h1>Points: {user.points}</h1>
+        <>
+            <div className="page-container">
+                <div className="page-left">
+                    <div className="profile-summary-container">
+                        <div>Username: {user.username}</div>
+                        <div>Current points: {user.points}</div>
+                    </div>
+                    <div className="rank-container">
+                        <div className="global">Global Rank: </div>
+                        <div className="national">National Rank: </div>
+                        <div className="top-league-pos">Top League Position: </div>
+                    </div>
+                    <div className="user-stats-container">
+                        <UserStats />
+                    </div>
+                </div>
+                <div className="page-right">
+                    <div className="predictions-list">
+                        <PredictionsList />
+                    </div>
+                </div>
             </div>
-            <div className="predictions-list">
-                <PredictionsList />
-            </div>
+
         </>
     );
 }

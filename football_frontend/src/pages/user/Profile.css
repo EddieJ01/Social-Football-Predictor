@@ -1,0 +1,63 @@
+.page-container {
+    display: flex;
+
+    justify-content: space-around;
+    align-items: center;
+    height: 100vh;
+}
+
+.page-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1
+}
+
+.page-right {
+    flex: 1;
+}
+
+.profile-summary-container {
+    display: flex;
+    flex-direction: column;
+    margin: 18px;
+    padding: 18px 18px;
+    width: 50%;
+    justify-content: space-around;
+    background-color: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 0 20px 0 rgba(255, 255, 255, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.35);
+}
+
+.rank-container {
+    margin: 18px;
+    padding: 18px 18px;
+    width: 50%;
+    background-color: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 0 20px 0 rgba(255, 255, 255, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.35);
+}
+
+.global {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+.national {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+.top-league-pos {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.user-stats-container {
+    background-color: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 0 20px 0 rgba(255, 255, 255, 0.08), 0 8px 24px 0 rgba(0, 0, 0, 0.35);
+    width: 50%;
+    padding: 18px 18px;
+}
