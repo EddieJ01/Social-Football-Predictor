@@ -1,9 +1,25 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import type { Team } from "../../types/Fixtures";
+
+interface StatsType {
+    number_predictions: number
+    number_correct_result_predictions: number
+    number_correct_score_predictions: number
+    avg_accuracy: number
+    avg_points_per_game: number
+    longest_streak: number
+    current_streak: number
+    best_week: number
+    worst_week: number
+    best_team: Team
+    worst_team: Team
+
+}
 
 function UserStats() {
 
-    const [stats, setStats] = useState([]);
+    const [stats, setStats] = useState<StatsType | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     async function getUserStats() {
@@ -28,20 +44,23 @@ function UserStats() {
         getUserStats();
     }, []);
 
-
+    if (!stats) {
+        return <div>Loading ...</div>
+    }
 
     return (
         <>
-            <div className="total-predictions">Total Predictions: </div>
-            <div className="">Correct Scores: </div>
-            <div className="">Average Accuracy:  </div>
-            <div className="">Avg points per game: </div>
-            <div className="">Longest result streak: </div>
-            <div className="">Current result streak: </div>
-            <div className="">Best Week: </div>
-            <div className="">Worst Week: </div>
-            <div className="">Best Team: </div>
-            <div className="">Worst Team: </div>
+            <div className="total-predictions">Total Predictions: {stats.number_predictions} </div>
+            <div className="">Correct Scores: {stats.number_correct_score_predictions}</div>
+            <div className="">Correct Results: {stats.number_correct_result_predictions}</div>
+            <div className="">Average Accuracy: {stats.avg_accuracy} </div>
+            <div className="">Avg points per game: {stats.avg_points_per_game} </div>
+            <div className="">Longest result streak: {stats.longest_streak}</div>
+            <div className="">Current result streak: {stats.current_streak}</div>
+            <div className="">Best Week: {stats.best_week}</div>
+            <div className="">Worst Week: {stats.worst_week}</div>
+            <div className="">Best Team: {stats.best_team.name}</div>
+            <div className="">Worst Team: {stats.worst_team.name}</div>
         </>
     )
 }

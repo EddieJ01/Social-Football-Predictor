@@ -1,3 +1,5 @@
+from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -30,23 +32,30 @@ def get_current_user_stats(
             (Prediction.user_id == current_user.id) & 
             (Prediction.correct_score == 1)).all()
 
-    print(user.points)
+
     avg_points_per_game = float((user.points) / len(user_predictions_all)) # type: ignore
 
+    avg_accuracy = (len(correct_score_predictions) / len(user_predictions_all)) * 100
 
 
-    best_team = TeamResponse(
+    best_team = TeamResponse( # TODO implement algorithm for calculating a user's best team
         id=1,
         name="Arsenal",
         logo_url="logo/url"
     )
 
+    print(len(user_predictions_all))
     return UserStatsResponse(
         number_predictions=len(user_predictions_all),
         number_correct_result_predictions=len(correct_result_predictions),
         number_correct_score_predictions=len(correct_score_predictions),
+        avg_accuracy=avg_accuracy,
         avg_points_per_game=avg_points_per_game,
-        best_team=best_team
+        longest_streak=0,
+        current_streak=0,
+        best_week=1,
+        worst_week=1,
+        best_team=best_team,
+        worst_team=best_team
     )
 
-    
