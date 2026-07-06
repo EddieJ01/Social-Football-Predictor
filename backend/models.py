@@ -59,7 +59,8 @@ class Prediction(Base):
     home_score_prediction: Mapped[Optional[int]] = mapped_column(default=None)
     away_score_prediction: Mapped[Optional[int]] = mapped_column(default=None)
 
-    is_correct: Mapped[Optional[bool]] = mapped_column(Boolean, default=False)
+    correct_score: Mapped[Optional[bool]] = mapped_column(Boolean, default=False)
+    correct_result: Mapped[Optional[bool]] = mapped_column(Boolean, default=False)
 
     user: Mapped["User"] = relationship(back_populates="predictions")
     fixture: Mapped["Fixture"] = relationship()
