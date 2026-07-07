@@ -59,7 +59,7 @@ function ProfilePage() {
     return (
         <>
             <div className="page-container flex justify-around items-center">
-                <div className="page-left">
+                <div className="flex-1 flex flex-col items-center">
                     <Profile />
                     <LeaderboardRank />                    
                     <UserStats />

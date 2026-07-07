@@ -1,29 +1,7 @@
 import { useEffect } from 'react';
 
+import { TableHead, TableRowLeaderboard } from '../table/Table';
 
-function TableRow({ username, points }) {
-    return (
-        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150">
-            <td className="text-gray-300 font-bold py-3 px-4">{username}</td>
-            <td className="text-gray-300 font-bold text-right py-3 px-4">{points}</td>
-        </tr>
-    );
-}
-
-function TableHead() {
-    return (
-        <thead>
-            <tr className="border-b border-border">
-                <th className="text-left text-sm text-secondary font-bold uppercase tracking-wide py-2 px-4">
-                    Username
-                </th>
-                <th className="text-right text-sm  text-secondary font-bold uppercase tracking-wide py-2 px-4">
-                    Points
-                </th>
-            </tr>
-        </thead>
-    )
-}
 
 function Leaderboard({ scope }) {
 
@@ -38,13 +16,14 @@ function Leaderboard({ scope }) {
         { username: "User 2", points: 23 },
     ];
 
+    const headers = ["Username", "Points"];
     return (
         <div className="bg-surface border border-border rounded-2xl shadow-custom p-6 mt-4">
             <table className="w-full border-collapse">
-                <TableHead />
+                <TableHead headers={headers}/>
                 <tbody>
                     {users.map((user, index) => (
-                        <TableRow key={index} username={user.username} points={user.points} />
+                        <TableRowLeaderboard key={index} username={user.username} points={user.points} />
                     ))}
                 </tbody>
             </table>

@@ -9,13 +9,13 @@
 
 import { useEffect, useState } from "react";
 import FixtureCard from "../../components/fixtures/FixtureCard";
-import Leaderboard from "../../components/leaderboard/Leaderboard";
+
 
 import type { Fixture } from "../../types/Fixtures";
 import axios from "axios";
 
-import './PredictionWeek.css'
-import ProfilePage from "../user/Profile";
+import LeaderboardRank from "../../components/leaderboard/LeaderboardRank";
+import PredictionsList from "../user/PredictionsList";
 
 function PredictionWeek({ matchweek }) {
 
@@ -50,26 +50,20 @@ function PredictionWeek({ matchweek }) {
     // FOR NOW JUST SETTING TO THE FIRST FIXTURE
     return (
         <>
-            <div className="page-container">
-
-                <div className="ml-10 mr-10">
+            <div className="flex mt-10">
+                <div className="m-10">
                     {
                         fixtures.map((fixture) => {
-                            
                             return (
                                 <FixtureCard key={fixture.id} fixture={fixture} />
                             )
                         })
                     }
                 </div>
-                <div className="data-container">
-                    <div className="leaderboard-container">
-                        <Leaderboard />
-                    </div>
-                
-                    <div className="profile-stats-container">
-                        <ProfilePage />
-                    </div>
+                <div className="flex">
+                    <LeaderboardRank />
+                    <PredictionsList />
+                    
                 </div>
             </div>
         </>

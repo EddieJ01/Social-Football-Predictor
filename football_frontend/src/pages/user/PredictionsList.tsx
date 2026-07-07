@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import dayjs from "dayjs";
+
 
 import './PredictionsList.css'
+
+import { TableHead, TableRowPredictions } from "../../components/table/Table";
 
 interface Team {
     id: number;
@@ -19,7 +21,7 @@ interface Fixture {
     kickoff: string
 }
 
-interface Prediction {
+export interface Prediction {
     id: number;
     fixture: Fixture;
     user_id: number;
@@ -50,19 +52,14 @@ function PredictionsList() {
 
     if (loading) return <div>Loading...</div>;
 
+    const headers = ["Kickoff", "Home", "Away", "Result", "Prediction"]
+
     return (
-        <div className="predictions-table-wrapper">
+        <div className="bg-surface border border-border rounded-2xl shadow-custom p-6 mt-4">
             <div className="table-title">Recent Predictions</div>
-            <table className="predictions-table">
-                <thead>
-                    <tr>
-                        <th>Kickoff</th>
-                        <th>Home</th>
-                        <th>Away</th>
-                        <th>Result</th>
-                        <th>Prediction</th>
-                    </tr>
-                </thead>
+            <table className="w-full border-collapse">
+                <TableHead headers={headers} />
+
                 <tbody>
                     {predictions.map((prediction) => (
                         <PredictionItem key={prediction.id} prediction={prediction} />
@@ -78,23 +75,11 @@ interface PredictionItemProps {
 }
 
 function PredictionItem({ prediction }: PredictionItemProps) {
-    const date = dayjs(prediction.fixture.kickoff).format("DD MMMM YYYY");
-
-    const isCorrect = prediction.correct_result;
+   
 
     
     return (
-        <tr>
-            <td>{date}</td>
-            <td>{prediction.fixture.home_team.name}</td>
-            <td>{prediction.fixture.away_team.name}</td>
-            <td className="result-cell">
-                {prediction.fixture.home_score} - {prediction.fixture.away_score}
-            </td>
-            <td className={isCorrect ? "prediction-correct" : "prediction-incorrect"}>
-                {prediction.home_score_prediction} - {prediction.away_score_prediction}
-            </td>
-        </tr>
+        <TableRowPredictions prediction={prediction}></TableRowPredictions>
     );
 }
 
