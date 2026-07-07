@@ -6,7 +6,7 @@ import axios from 'axios';
 
 
 import { Link } from 'react-router';
-import AuthFormContainer from '../components/auth/AuthForm';
+import AuthForm from '../components/auth/AuthForm';
 import FormInput from '../components/input/FormInput';
 import PasswordInput from '../components/input/PasswordInput';
 
@@ -47,7 +47,7 @@ function Login({ setTokenStatus }) {
     };
 
     return (
-        <AuthFormContainer
+        <AuthForm
             title="Login"
             subtitle="to get started"
             onSubmit={handleLoginAttempt}
@@ -75,7 +75,7 @@ function Login({ setTokenStatus }) {
             <button className="w-full h-12 bg-secondary cursor-pointer rounded-lg font-semibold shadow-main_card text-black">
                 Continue
             </button>
-        </AuthFormContainer>
+        </AuthForm>
     );
 
 }

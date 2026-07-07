@@ -1,6 +1,6 @@
 // This is a generic template for a login and registration form
 
-function AuthFormContainer({ title, subtitle, onSubmit, children, footer }) {
+function AuthForm({ title, subtitle, onSubmit, children, footer }) {
     return (
         <div className="flex justify-center items-center p-5 mt-10">
             <div className="bg-background w-[400px] max-w-[420px] border border-border shadow-main_card rounded-2xl px-9 py-10">
@@ -17,4 +17,4 @@ function AuthFormContainer({ title, subtitle, onSubmit, children, footer }) {
     );
 }
 
-export default AuthFormContainer;
+export default AuthForm;
