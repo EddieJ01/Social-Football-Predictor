@@ -9,6 +9,8 @@ import Register from "./pages/Register"
 import Profile from "./pages/user/Profile"
 import PredictionWeek from "./pages/predictions/PredictionWeek"
 
+import CreateGroup from "./components/group/CreateGroup"
+
 function App() {
   const [tokenStatus, setTokenStatus] = useState(() => {
     return localStorage.getItem("token") !== null;
@@ -25,6 +27,7 @@ function App() {
         <Route path="/login" element={<Login setTokenStatus={setTokenStatus} />}></Route>
         <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
         <Route path="/profile" element={<Profile />}></Route>
+        <Route path="/group/new" element={<CreateGroup />}></Route>
       </Routes>
     </>
   )
