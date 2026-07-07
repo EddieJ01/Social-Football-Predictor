@@ -52,7 +52,7 @@ function PredictionWeek({ matchweek }) {
         <>
             <div className="page-container">
 
-                <div className="fixtures-container">
+                <div className="ml-10 mr-10">
                     {
                         fixtures.map((fixture) => {
                             

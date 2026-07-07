@@ -15,6 +15,9 @@ export default {
         surface: "#202020",
         border: "rgba(255, 255, 255, 0.10)"
 
+      },
+      boxShadow: {
+        custom: '0 8px 24px rgba(0, 0, 0, 0.35);'
       }
     },
   },
