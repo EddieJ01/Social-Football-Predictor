@@ -1,0 +1,37 @@
+import { Globe, Flag, UsersRound } from "lucide-react";
+
+function LeaderboardRank() {
+    return (
+        <>
+            <div className="bg-background rounded-2xl flex flex-col p-4 m-4">
+
+                <div className="font-bold text-xl mb-4">Leaderboard Rankings</div>
+
+                <div className="flex items-center justify-evenly 
+            bg-surface border border-border rounded-full 
+            w-96">
+                    <div className="flex items-center cursor-pointer hover:bg-secondary rounded-full">
+                        <Globe />
+                        <div className="text-sm text-gray-300 font-extrabold p-4">Global</div>
+                    </div>
+                    <div className="flex items-center cursor-pointer hover:bg-secondary rounded-full">
+                        <Flag></Flag>
+                        <div className="text-sm text-gray-300 font-extrabold p-4 ">National</div>
+                    </div>
+                    <div className="flex items-center cursor-pointer hover:bg-secondary rounded-full">
+                        <UsersRound />
+                        <div className="text-sm text-gray-300 font-extrabold p-4">My Leagues</div>
+
+                    </div>
+                </div>
+
+                <div className="text-center">Coming Soon</div>
+
+                {/* TODO implement leaderboard component and display here */}
+            </div>
+
+        </>
+    )
+}
+
+export default LeaderboardRank;

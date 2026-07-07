@@ -5,6 +5,7 @@ import axios from "axios";
 import PredictionsList from "./PredictionsList";
 import UserStats from "./UserStats";
 import Profile from "../../components/user/Profile";
+import LeaderboardRank from "../../components/leaderboard/LeaderboardRank";
 
 import './Profile.css'
 
@@ -57,18 +58,11 @@ function ProfilePage() {
     // 8. Main JSX return
     return (
         <>
-            <Profile />
             <div className="page-container">
                 <div className="page-left">
-                    <div className="profile-summary-container">
-                        <div>Username: {user.username}</div>
-                        <div>Current points: {user.points}</div>
-                    </div>
-                    <div className="rank-container">
-                        <div className="global">Global Rank: </div>
-                        <div className="national">National Rank: </div>
-                        <div className="top-league-pos">Top League Position: </div>
-                    </div>
+                    <Profile />
+                    <LeaderboardRank />
+                    
                     <div className="user-stats-container">
                         <UserStats />
                     </div>
