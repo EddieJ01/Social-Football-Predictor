@@ -10,6 +10,7 @@ import Profile from "./pages/user/Profile"
 import PredictionWeek from "./pages/predictions/PredictionWeek"
 
 import CreateGroup from "./components/group/CreateGroup"
+import MyGroups from "./pages/group/MyGroups"
 
 function App() {
   const [tokenStatus, setTokenStatus] = useState(() => {
@@ -28,6 +29,7 @@ function App() {
         <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
         <Route path="/profile" element={<Profile />}></Route>
         <Route path="/group/new" element={<CreateGroup />}></Route>
+        <Route path="/groups/me" element={<MyGroups />}></Route>
       </Routes>
     </>
   )

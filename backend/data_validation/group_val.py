@@ -10,6 +10,7 @@ class GroupCreate(BaseModel):
     
 
 class GroupResponse(BaseModel):
+    id: int
     name: str
     description: str
     creator_id: int
