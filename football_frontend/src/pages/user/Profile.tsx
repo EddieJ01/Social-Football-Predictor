@@ -3,11 +3,11 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 import PredictionsList from "./PredictionsList";
-import UserStats from "./UserStats";
+
 import Profile from "../../components/user/Profile";
 import LeaderboardRank from "../../components/leaderboard/LeaderboardRank";
+import UserStats from "../../components/user/stats/UserStats";
 
-import './Profile.css'
 
 // 2. Type definitions
 interface User {
@@ -62,9 +62,9 @@ function ProfilePage() {
                 <div className="flex-1 flex flex-col items-center">
                     <Profile />
                     <LeaderboardRank />                    
-                    <UserStats />
                 </div>
-                <div className="page-right">
+                <div className="flex-1 flex flex-col items-center">
+                    <UserStats />
                     <PredictionsList />
                 </div>
             </div>

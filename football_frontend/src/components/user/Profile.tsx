@@ -6,7 +6,7 @@ function ProfileSummary() {
     return (
         <>
             <div className="flex items-center justify-between points-summary 
-            bg-background rounded-2xl p-4 m-8">
+            bg-background rounded-2xl p-4 m-8 w-3/5">
                 <div className="flex items-center">
                     <div className="flex items-center justify-center mr-2  text-black 
                     rounded-full w-16 h-16

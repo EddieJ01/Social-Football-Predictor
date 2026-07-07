@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import type { Team } from "../../types/Fixtures";
+import type { Team } from "../../../types/Fixtures";
+
+import StatCard from "./StatCard";
 
 interface StatsType {
     number_predictions: number
@@ -47,20 +49,20 @@ function UserStats() {
     }
 
     return (
-        <>
-            <div className="total-predictions">Total Predictions: {stats.number_predictions} </div>
-            <div className="">Correct Scores: {stats.number_correct_score_predictions}</div>
-            <div className="">Correct Results: {stats.number_correct_result_predictions}</div>
-            <div className="">Average Accuracy: {stats.avg_accuracy} </div>
-            <div className="">Avg points per game: {stats.avg_points_per_game} </div>
-            <div className="">Longest result streak: {stats.longest_streak}</div>
-            <div className="">Current result streak: {stats.current_streak}</div>
-            <div className="">Best Week: {stats.best_week}</div>
-            <div className="">Worst Week: {stats.worst_week}</div>
-            <div className="">Best Team: {stats.best_team.name}</div>
-            <div className="">Worst Team: {stats.worst_team.name}</div>
-        </>
-    )
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 p-6 bg-[#1A1A1A]">
+            <StatCard label="Total Predictions" value={stats.number_predictions} />
+            <StatCard label="Correct Scores" value={stats.number_correct_score_predictions} />
+            <StatCard label="Correct Results" value={stats.number_correct_result_predictions} />
+            <StatCard label="Average Accuracy" value={`${stats.avg_accuracy}%`} />
+            <StatCard label="Avg Points / Game" value={stats.avg_points_per_game} />
+            <StatCard label="Longest Streak" value={stats.longest_streak} />
+            <StatCard label="Current Streak" value={stats.current_streak} accent />
+            <StatCard label="Best Week" value={stats.best_week} />
+            <StatCard label="Worst Week" value={stats.worst_week} />
+            <StatCard label="Best Team" value={stats.best_team.name} />
+            <StatCard label="Worst Team" value={stats.worst_team.name} />
+        </div>
+    );
 }
 
 export default UserStats;
