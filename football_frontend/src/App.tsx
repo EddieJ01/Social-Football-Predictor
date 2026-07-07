@@ -3,9 +3,9 @@ import { useState } from "react"
 
 import NavBar from "./components/NavBar"
 
-import HomePage from "./pages/HomePage"
-import Login from "./pages/Login"
-import Register from "./pages/Register"
+import HomePage from "./pages/home/HomePage"
+import Login from "./pages/auth/Login"
+import Register from "./pages/auth/Register"
 import Profile from "./pages/user/Profile"
 import PredictionWeek from "./pages/predictions/PredictionWeek"
 

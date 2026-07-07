@@ -6,9 +6,9 @@ import axios from 'axios';
 
 
 import { Link } from 'react-router';
-import AuthForm from '../components/auth/AuthForm';
-import FormInput from '../components/input/FormInput';
-import PasswordInput from '../components/input/PasswordInput';
+import AuthForm from '../../components/auth/AuthForm';
+import FormInput from '../../components/input/FormInput';
+import PasswordInput from '../../components/input/PasswordInput';
 
 function Login({ setTokenStatus }) {
 
