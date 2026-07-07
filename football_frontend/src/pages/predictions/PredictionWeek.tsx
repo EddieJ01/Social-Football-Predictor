@@ -14,6 +14,7 @@ import FixtureCard from "../../components/fixtures/FixtureCard";
 import type { Fixture } from "../../types/Fixtures";
 import axios from "axios";
 
+
 import LeaderboardRank from "../../components/leaderboard/LeaderboardRank";
 import PredictionsList from "../user/PredictionsList";
 
@@ -51,7 +52,7 @@ function PredictionWeek({ matchweek }) {
     return (
         <>
             <div className="flex mt-10">
-                <div className="m-10">
+                <div className="flex flex-col justify-between mx-4 mt-4">
                     {
                         fixtures.map((fixture) => {
                             return (

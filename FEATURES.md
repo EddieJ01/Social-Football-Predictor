@@ -2,12 +2,12 @@
 
 ### Profile page
 - [ ] username
-- [ ] Current points
+- [x] Current points
 - [ ] Global position
 - [ ] National position
 - [ ] Joined Leagues
-- [ ] Predictions made 
-- [ ] Prediction accuracy stats
+- [x] Predictions made 
+- [x] Prediction accuracy stats
 
 ## Fixtures Page: 
 - [ ] Upcoming Fixtures
@@ -21,8 +21,8 @@
 
 ### Predictions page: 
 - [ ] Can only predict before game ko
-- [ ] able to edit prediction before ko
-- [ ] Prevent duplicate predictions
+- [x] able to edit prediction before ko
+- [x] Prevent duplicate predictions
 
 ### Predictions history page
 - [ ] Show list of all past predicitons

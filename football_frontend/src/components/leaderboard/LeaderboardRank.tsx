@@ -8,7 +8,7 @@ function LeaderboardRank() {
 
     return (
         <>
-            <div className="bg-background rounded-2xl flex flex-col p-4 m-4 w-3/5">
+            <div className="bg-surface border border-border shadow-custom p-6 mt-4 mr-4 rounded-2xl flex flex-col  w-3/5">
                 <div className="font-bold text-xl mb-4">Leaderboard Rankings</div>
                 <div className="flex items-center justify-evenly 
         bg-surface border border-border rounded-full 

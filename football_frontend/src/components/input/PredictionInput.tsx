@@ -7,7 +7,7 @@ function PredictionInput({prediction, setPrediction}) {
         <input
             type="number"
             className="prediction-input bg-background w-12 h-12 text-2xl font-bold text-center
-            border rounded-2xl shadow-[0_0_4px_rgba(0,0,0,0.1)] shadow-white 
+            border border-border rounded-full shadow-custom focus:border-secondary outline-none
             ml-5 mr-5 text-white [&::-webkit-outer-spin-button]:appearance-none 
              [&::-webkit-inner-spin-button]:appearance-none 
              [&::-webkit-outer-spin-button]:m-0 
