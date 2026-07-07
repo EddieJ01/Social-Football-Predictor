@@ -4,6 +4,7 @@ import axios from "axios";
 
 import PredictionsList from "./PredictionsList";
 import UserStats from "./UserStats";
+import Profile from "../../components/user/Profile";
 
 import './Profile.css'
 
@@ -56,6 +57,7 @@ function ProfilePage() {
     // 8. Main JSX return
     return (
         <>
+            <Profile />
             <div className="page-container">
                 <div className="page-left">
                     <div className="profile-summary-container">
