@@ -58,19 +58,14 @@ function ProfilePage() {
     // 8. Main JSX return
     return (
         <>
-            <div className="page-container">
+            <div className="page-container flex justify-around items-center">
                 <div className="page-left">
                     <Profile />
-                    <LeaderboardRank />
-                    
-                    <div className="user-stats-container">
-                        <UserStats />
-                    </div>
+                    <LeaderboardRank />                    
+                    <UserStats />
                 </div>
                 <div className="page-right">
-                    <div className="predictions-list-container">
-                        <PredictionsList />
-                    </div>
+                    <PredictionsList />
                 </div>
             </div>
 
