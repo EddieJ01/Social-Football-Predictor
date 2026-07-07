@@ -23,6 +23,7 @@ function UserStats() {
 
     const [stats, setStats] = useState<StatsType | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
 
     async function getUserStats() {
         try {
@@ -37,6 +38,8 @@ function UserStats() {
             setStats(response.data);
         } catch (err) {
             setError("Failed to load profile.");
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -49,18 +52,30 @@ function UserStats() {
     }
 
     return (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 p-6 bg-[#1A1A1A]">
-            <StatCard label="Total Predictions" value={stats.number_predictions} />
-            <StatCard label="Correct Scores" value={stats.number_correct_score_predictions} />
-            <StatCard label="Correct Results" value={stats.number_correct_result_predictions} />
-            <StatCard label="Average Accuracy" value={`${stats.avg_accuracy}%`} />
-            <StatCard label="Avg Points / Game" value={stats.avg_points_per_game} />
-            <StatCard label="Longest Streak" value={stats.longest_streak} />
-            <StatCard label="Current Streak" value={stats.current_streak} accent />
-            <StatCard label="Best Week" value={stats.best_week} />
-            <StatCard label="Worst Week" value={stats.worst_week} />
-            <StatCard label="Best Team" value={stats.best_team.name} />
-            <StatCard label="Worst Team" value={stats.worst_team.name} />
+        <div className="min-h-[300px] flex items-center justify-center bg-[#1A1A1A] rounded-lg">
+            {loading && (
+                <div className="h-10 w-10 rounded-full border-4 border-white/20 border-t-yellow-400 animate-spin" />
+            )}
+
+            {!loading && error && (
+                <p className="text-red-500">{error}</p>
+            )}
+
+            {!loading && !error && stats && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 p-6 w-full">
+                    <StatCard label="Total Predictions" value={stats.number_predictions} />
+                    <StatCard label="Correct Scores" value={stats.number_correct_score_predictions} />
+                    <StatCard label="Correct Results" value={stats.number_correct_result_predictions} />
+                    <StatCard label="Average Accuracy" value={`${stats.avg_accuracy}%`} />
+                    <StatCard label="Avg Points / Game" value={stats.avg_points_per_game} />
+                    <StatCard label="Longest Streak" value={stats.longest_streak} />
+                    <StatCard label="Current Streak" value={stats.current_streak} accent />
+                    <StatCard label="Best Week" value={stats.best_week} />
+                    <StatCard label="Worst Week" value={stats.worst_week} />
+                    <StatCard label="Best Team" value={stats.best_team.name} />
+                    <StatCard label="Worst Team" value={stats.worst_team.name} />
+                </div>
+            )}
         </div>
     );
 }
