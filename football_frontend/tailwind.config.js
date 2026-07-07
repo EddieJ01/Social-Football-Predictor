@@ -2,11 +2,20 @@
 export default {
   content: [
     "./index.html",
-    "./src/components/**/*.{js,ts,jsx,tsx}", // No spaces after commas!
-    "./src/pages/**/*.{js,ts,jsx,tsx}",      // No spaces after commas!
+    "./src/components/**/*.{js,ts,jsx,tsx}",
+    "./src/pages/**/*.{js,ts,jsx,tsx}",      
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: "#ffffff",
+        secondary: "#ffd000",
+        background: "#2b2b2b",
+        surface: "#202020",
+        border: "rgba(255, 255, 255, 0.10)"
+
+      }
+    },
   },
   plugins: [],
 }
