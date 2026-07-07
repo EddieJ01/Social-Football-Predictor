@@ -11,6 +11,7 @@ export default {
         primary: "#ffffff",
         secondary: "#ffd000",
         background: "#2b2b2b",
+        background_hov: "#E8BE00",
         surface: "#202020",
         border: "rgba(255, 255, 255, 0.10)"
 

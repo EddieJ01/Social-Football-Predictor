@@ -1,4 +1,3 @@
-import './NavBar.css'
 import { Link, useNavigate } from 'react-router';
 
 
@@ -20,20 +19,23 @@ function NavBar(
     };
     return (
         <>
-        <nav className="navigation-bar">
-            <div className="nav-container">
+        <nav className="flex justify-between items-center h-16 pl-4 pr-4 py-8 bg-background">
+            <div className="flex gap-6">
                 <Link to="/">Home</Link>
                 <Link to="/predict">Predict</Link>
                 <Link to="">Leaderboard</Link>
                 <Link to="/profile">Profile</Link>
             </div>
-            <div className="account-container">
+            <div className="flex gap-6">
                 {loggedIn  ?  (
-                    <button className="sign-out" onClick={handleLogout}>Sign Out</button>
+                    <button className="bg-secondary text-black py-2 px-4 rounded-2xl 
+                    font-semibold cursor-pointer hover:bg-background_hov hover:scale-105 
+                    transition-transform duration-150 ease-in-out " 
+                    onClick={handleLogout}>Sign Out</button>
                 ) : (
                     <>
-                        <Link to="/login">Login</Link>
-                        <Link to="/register">Create Account</Link>
+                        <Link className='text-secondary' to="/login">Login</Link>
+                        <Link className='text-secondary' to="/register">Create Account</Link>
                     </>
                 
                 )}
