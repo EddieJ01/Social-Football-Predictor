@@ -12,7 +12,7 @@ function CreateGroup() {
     const [usersAvailable, setUsersAvailable] = useState([]); // Array of users to initially add to new group
     const [usersSelected, setUsersSelected] = useState([]);
     const [name, setName] = useState("");
-    const [Description, setDescription] = useState("");
+    const [description, setDescription] = useState("");
 
     async function getAllUsers() { //TODO Change so that the code only gets a subset of users
 
@@ -37,12 +37,34 @@ function CreateGroup() {
     }, []);
 
     const handleCreateGroup = async () => {
+
+        const payload = {
+            name: name,
+            description: description,
+            initial_members: usersSelected.map(user => {
+                return {user_id: user.id};
+            })
+        };
+
+        console.log(payload)
         
+        const token = localStorage.getItem("token");
+        const response = await axios.post(
+            "/api/groups/",
+            payload,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+
+        );
+        console.log(response.data);
     }
 
     return (
         <>
-            <div className="flex ">
+            <div className="flex items-center justify-center ">
                 <AuthForm
                     title={"New Group"}
                     subtitle={""}

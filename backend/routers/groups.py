@@ -15,22 +15,27 @@ def create_group(group_data: GroupCreate,
                  current_user: User = Depends(get_current_user),
                  db: Session = Depends(get_db)):
     
+
     group = Group(
         name = group_data.name,
         description = group_data.description,
         invite_code = generate_invite_code(),
         creator_id = current_user.id, 
-        owner_id = current_user.id
+        owner_id = current_user.id,
     )
 
+    
     db.add(group)
     db.flush() # assigns a group.id without committing
 
-    membership = GroupMembership(
-        user_id = current_user.id,
-        group_id = group.id
-    )
-    db.add(membership)
+    initial_members = group_data.initial_members
+    member_ids = {member.user_id for member in initial_members} | {current_user.id}
+    for member_id in member_ids:
+        membership = GroupMembership(
+            user_id = member_id,
+            group_id = group.id
+        )
+        db.add(membership)
 
     db.commit()
     db.refresh(group)
