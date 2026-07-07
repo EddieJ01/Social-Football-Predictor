@@ -1,3 +1,5 @@
+from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -41,9 +43,19 @@ def create_group(group_data: GroupCreate,
     db.refresh(group)
     return group
 
-@router.get("/")
-def get_groups():
-    pass
+@router.get("/me", response_model=List[GroupResponse])
+def get_current_user_groups(current_user: User = Depends(get_current_user),
+                db: Session = Depends(get_db)):
+    
+    groups = db.query(Group).join(
+        GroupMembership, GroupMembership.group_id == Group.id
+    ).filter(
+        GroupMembership.user_id == current_user.id
+    ).all()
+
+    return groups 
+
+    
 
 @router.get("/{id}", response_model=GroupResponse)
 def get_group(group_id: int, db: Session = Depends(get_db)):
