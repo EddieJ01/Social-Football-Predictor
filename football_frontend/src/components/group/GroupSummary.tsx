@@ -24,8 +24,9 @@ function GroupSummary({ group }: GroupSummaryProps) {
                     </div>
                     <div className="group-hover:text-black">
                         <div className=" group-hover:text-black m-2 mr-4">Your Position: 12</div>
-                        <div className=" group-hover:text-black m-2 mr-4">Leader: </div>
-                        <div className="group-hover:text-black m-2 mr-4">Current Position: </div>
+                        <div className=" group-hover:text-black m-2 mr-4">Leader:  </div>
+                        <div className="group-hover:text-black m-2 mr-4">National Rank: </div>
+                        <div className="group-hover:text-black m-2 mr-4">Global Rank: </div>
                     </div>
                 </div>
             </Link>

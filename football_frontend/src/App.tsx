@@ -12,6 +12,7 @@ import PredictionWeek from "./pages/predictions/PredictionWeek"
 import CreateGroup from "./components/group/CreateGroup"
 import MyGroups from "./pages/group/MyGroups"
 import GroupDetail from "./pages/group/GroupDetail"
+import UserProfile from "./pages/user/UserProfile"
 
 
 function App() {
@@ -30,10 +31,11 @@ function App() {
         <Route path="/predict" element={<PredictionWeek matchweek={1} />}></Route>
         <Route path="/login" element={<Login setTokenStatus={setTokenStatus} />}></Route>
         <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
-        <Route path="/profile" element={<Profile />}></Route>
+        <Route path="/profile" element={<Profile />}></Route>  
         <Route path="/group/new" element={<CreateGroup />}></Route>
         <Route path="/groups/me" element={<MyGroups />}></Route>
         <Route path="/groups/:id" element={<GroupDetail/>}></Route>
+        <Route path="/users/:user_id" element={<UserProfile />}></Route>
       </Routes>
     </>
   )

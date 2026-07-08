@@ -1,18 +1,41 @@
 import dayjs from "dayjs";
+import { Link } from "react-router";
 
 
-export function TableRowLeaderboard({ username, numPredictions, points, correctScores, correctResults, accuracy, currentStreak }) {
-    return (
-        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 cursor-pointer">
-            <TableData data={username}/>
-            <TableData data={numPredictions}/>
-            <TableData data={points}/>  
-            <TableData data={accuracy}/>  
-            <TableData data={correctResults}/>  
-            <TableData data={correctScores}/>      
-            <TableData data={currentStreak}/>  
-        </tr>
-    );
+interface TableRowLeaderboardProps {
+    username: string;
+    numPredictions?: number;
+    points: number | null;
+    accuracy?: number;
+    correctResults?: number;
+    correctScores?: number;
+    currentStreak?: number;
+    onClick?: () => void;
+}
+
+export function TableRowLeaderboard({
+    username,
+    numPredictions,
+    points,
+    accuracy,
+    correctResults,
+    correctScores,
+    currentStreak,
+    onClick,
+    }: TableRowLeaderboardProps) {
+        return (
+            
+            <tr onClick={onClick} className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 cursor-pointer">
+                <TableData data={username}/>
+                <TableData data={numPredictions}/>
+                <TableData data={points}/>  
+                <TableData data={accuracy}/>  
+                <TableData data={correctResults}/>  
+                <TableData data={correctScores}/>      
+                <TableData data={currentStreak}/>  
+            </tr>
+        
+        );
 }
 
 export function TableRowPredictions({ prediction }) {

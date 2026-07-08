@@ -1,8 +1,11 @@
+import { useNavigate } from 'react-router';
 
 import { TableHead, TableRowLeaderboard } from '../table/Table';
 
 import type { UserStats } from '../../types/Stats';
 import type { Group } from '../../types/Groups';
+
+
 
 
 
@@ -14,7 +17,7 @@ interface LeaderboardProps {
 
 function Leaderboard({ scope, group, groupStats }: LeaderboardProps) {
 
-   
+    const navigate = useNavigate();
     const leaderboard = [...group.members].sort((a, b) => (b.points ?? 0) - (a.points ?? 0));
     const statsByUserId = new Map(groupStats.map((stat) => [stat.user_id, stat]));
     
@@ -30,16 +33,20 @@ function Leaderboard({ scope, group, groupStats }: LeaderboardProps) {
                         const stats = statsByUserId.get(user.id);
         
                         return (
+                    
                             <TableRowLeaderboard
                                 key={user.id}
                                 username={user.username}
-                                numPredictions={stats.number_predictions}
+                                numPredictions={stats?.number_predictions}
                                 points={user.points}
                                 accuracy={stats?.avg_accuracy}
                                 correctResults={stats?.correct_results}
                                 correctScores={stats?.correct_scores}
                                 currentStreak={stats?.current_streak}
-                            />
+                                onClick={() => navigate(`/users/${user.id}`)}
+                                
+                                />
+                            
                         );
                     })}
                 </tbody>

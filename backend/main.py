@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routers import users, teams, predictions, fixtures, points, groups, stats
+from routers import users, teams, predictions, fixtures, points, groups, stats, leaderboard
 from fastapi.staticfiles import StaticFiles
 
 
@@ -16,6 +16,7 @@ app.include_router(predictions.router)
 app.include_router(fixtures.router)
 app.include_router(points.router)
 app.include_router(groups.router)
+app.include_router(leaderboard.router)
 
 
 

@@ -79,6 +79,23 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         
     return user
 
+@router.get("/{user_id}", response_model=UserResponse)
+def get_user(user_id, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    exception = HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="User not found",
+    )
+
+    # TODO check if current_user has permission to view this user's profile
+    # Fetch the user from database
+    user = db.query(User).filter(User.id == int(user_id)).first()
+    if user is None:
+        raise exception
+        
+    return user
+
+
+
 @router.get("/all", response_model=List[UserResponse])
 def get_all_users(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
     credentials_exception = HTTPException(
