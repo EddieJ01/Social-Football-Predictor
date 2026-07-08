@@ -1,11 +1,11 @@
 ## User profiles
 
 ### Profile page
-- [ ] username
+- [x] username
 - [x] Current points
 - [ ] Global position
 - [ ] National position
-- [ ] Joined Leagues
+- [X] Joined Leagues
 - [x] Predictions made 
 - [x] Prediction accuracy stats
 

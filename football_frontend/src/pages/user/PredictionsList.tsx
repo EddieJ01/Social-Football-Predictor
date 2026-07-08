@@ -31,32 +31,18 @@ export interface Prediction {
     correct_result: boolean;
 }
 
-function PredictionsList() {
-    const [predictions, setPredictions] = useState<Prediction[]>([]);
-    const [loading, setLoading] = useState<boolean>(true);
-
-    async function fetchPredictions() {
-        const token = localStorage.getItem("token");
-        if (!token) return;
-
-        const response = await axios.get<Prediction[]>("/api/predictions/me", {
-            headers: { Authorization: `Bearer ${token}` }
-        });
-        setPredictions(response.data);
-        setLoading(false);
-    }
-
-    useEffect(() => {
-        fetchPredictions();
-    }, []);
-
-    if (loading) return <div>Loading...</div>;
+function PredictionsList({ predictions}) {
 
     const headers = ["Kickoff", "Home", "Away", "Result", "Prediction"]
 
     return (
-        <div className="bg-surface border border-border rounded-2xl shadow-custom p-6 mt-4">
-            <div className="table-title">Recent Predictions</div>
+        <div className="bg-surface border border-border rounded-2xl shadow-custom p-8 mr-4 mt-4 w-full">
+            <div className="flex items-center">
+                <div className="table-title mr-2">Recent Predictions</div>
+                <div className="ml-2 bg-secondary font-semibold rounded-2xl text-black 
+            p-2 mt-2 mb-2 shadow-[0_0_4px_rgba(0,0,0,0.1)] shadow-white
+            hover:-translate-y-1 transition-transform duration-100 ease-in cursor-pointer">See All</div>
+            </div>
             <table className="w-full border-collapse">
                 <TableHead headers={headers} />
 

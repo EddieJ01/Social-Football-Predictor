@@ -14,16 +14,17 @@ import FixtureCard from "../../components/fixtures/FixtureCard";
 import type { Fixture } from "../../types/Fixtures";
 import axios from "axios";
 
-
-import LeaderboardRank from "../../components/leaderboard/LeaderboardRank";
-import PredictionsList from "../user/PredictionsList";
+import PredictionsList, { type Prediction } from "../user/PredictionsList";
 
 function PredictionWeek({ matchweek }) {
 
     // Get all fixtures for matchweek 1
 
     const [fixtures, setFixtures] = useState<Fixture[]>([])
+    const [predictions, setPredictions] = useState<Prediction[]>([]);
+
     const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
 
     async function fetchFixtures() {
         try {
@@ -42,17 +43,29 @@ function PredictionWeek({ matchweek }) {
         }
     }
 
+    async function fetchPredictions() {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        const response = await axios.get<Prediction[]>("/api/predictions/me", {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        setPredictions(response.data);
+        console.log(response.data)
+        setLoading(false);
+    }
+
     useEffect(() => {
         fetchFixtures();
+        fetchPredictions();
     }, []);
 
     if (error) return <div>{error}</div>
 
-    // FOR NOW JUST SETTING TO THE FIRST FIXTURE
     return (
         <>
-            <div className="flex mt-10">
-                <div className="flex flex-col justify-between mx-4 mt-4">
+            <div className="flex mt-10 justify-evenly">
+                <div className="flex flex-col mx-4 mt-4">
                     {
                         fixtures.map((fixture) => {
                             return (
@@ -60,11 +73,10 @@ function PredictionWeek({ matchweek }) {
                             )
                         })
                     }
+                    <div className="hello">Matchweek: 1</div>
                 </div>
                 <div className="flex">
-                    <LeaderboardRank />
-                    <PredictionsList />
-                    
+                    <PredictionsList predictions={predictions} />                    
                 </div>
             </div>
         </>

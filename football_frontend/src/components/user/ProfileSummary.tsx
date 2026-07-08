@@ -11,7 +11,7 @@ function ProfileSummary({ user }: ProfileSummaryProps) {
 
     return (
         <>
-            <div className="flex items-center justify-between points-summary 
+            <div className="flex justify-between points-summary 
             bg-background rounded-2xl p-4 m-8 w-3/5">
                 <div className="flex items-center">
                     <div className="flex items-center justify-center mr-2  text-black 
@@ -19,19 +19,23 @@ function ProfileSummary({ user }: ProfileSummaryProps) {
                     bg-gradient-to-br from-[#e7d378] to-[#d1a90a] border-2 border-black">
                         <div className="font-bold text-2xl">{Array.from(user.name)[0]} </div> {/*First letter of name*/}
                     </div>
-                    <div className="ml-2 text-lg text-gray-300">{user.name}</div>
+                    <div className="flex flex-col items-center">
+                        <div className="ml-2 text-lg text-gray-300 font-extrabold">{user.name}</div>
+                        <div className="flex justify-center ml-1 bg-background rounded-2xl
+                        border-border border mt-2 py-1 px-2">
+                            <div className=" text-gray-300 text-xs font-extrabold">ROOKIE</div>
+                        </div>
+                    </div>
                 </div>
-                <div className="points-container">
-                    <div className="flex justify-between">
-                        <Trophy color="#FFD000" className="m-2" />
-                        <div className="text-[#FFD000] m-2">{user.points}</div>
-                        <div className="m-2 text-gray-300 font-extrabold">PTS</div>    
+                <div className="flex flex-col">
+                    <div className="flex justify-end">
+                        <Trophy color="#FFD000" className="m-2 mr-4" />
+                        <div className="text-[#FFD000] mr-2 mt-2">{user.points}</div>
+                        <div className="mt-2 text-gray-300 font-extrabold">PTS</div>    
                     </div>
-                    <div className="flex justify-center bg-background rounded-2xl
-                    border-border border mt-2 pt-1 pb-1">
-                        <div className="text-gray-300 font-extrabold">ROOKIE (CREATE TODO)</div>
-                    </div>
-                </div>                
+                    <div className="mt-2 text-gray-300 font-extrabold">Group Rank: 1</div>
+
+                </div>
             </div>
         </>
     )

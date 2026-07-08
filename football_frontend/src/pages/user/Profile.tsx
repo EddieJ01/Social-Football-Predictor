@@ -2,21 +2,12 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-import PredictionsList from "./PredictionsList";
+import PredictionsList, { type Prediction } from "./PredictionsList";
 
-import Profile from "../../components/user/ProfileSummary";
 import LeaderboardRank from "../../components/leaderboard/LeaderboardRank";
 import UserStats from "../../components/user/stats/UserStats";
 import ProfileSummary from "../../components/user/ProfileSummary";
-
-
-// 2. Type definitions
-interface User {
-    name: string;
-    email: string;
-    username: string,
-    points: number
-}
+import type { User } from "../../types/User";
 
 
 
@@ -27,6 +18,7 @@ function ProfilePage() {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
+    const [predictions, setPredictions] = useState<Prediction[]>([]);
     // 5. Async function definition
 
     async function fetchProfile() {
@@ -47,6 +39,22 @@ function ProfilePage() {
         }
     }
 
+    async function fetchPredictions() {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        const response = await axios.get<Prediction[]>("/api/predictions/me", {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        setPredictions(response.data);
+        console.log(response.data)
+        setLoading(false);
+    }
+
+    useEffect(() => {
+        fetchPredictions();
+    }, []);
+
     // 6. Effect hook to trigger the call
     useEffect(() => {
         fetchProfile();
@@ -59,14 +67,14 @@ function ProfilePage() {
     // 8. Main JSX return
     return (
         <>
-            <div className="page-container flex justify-around items-center">
+            <div className="page-container flex">
                 <div className="flex-1 flex flex-col items-center">
                     <ProfileSummary user={user} />
                     <LeaderboardRank />                    
                 </div>
                 <div className="flex-1 flex flex-col items-center">
                     <UserStats />
-                    <PredictionsList />
+                    <PredictionsList predictions={predictions} />
                 </div>
             </div>
 

@@ -70,6 +70,7 @@ function FixtureCard({ fixture }: FixtureProps) {
                 setPrediction={setHomePrediction}
                 teamLogo={fixture.home_team.logo_url}
                 teamName={fixture.home_team.name}
+                isHome={true}
             />
             <div className="flex items-center justify-center m-2 p-2 w-8 h-8 bg-background rounded-full border border-border text-xs">
                 vs
@@ -79,6 +80,7 @@ function FixtureCard({ fixture }: FixtureProps) {
                 setPrediction={setAwayPrediction}
                 teamLogo={fixture.away_team.logo_url}
                 teamName={fixture.away_team.name}
+                isHome={false}
             />
             <button
                 className='bg-secondary font-semibold rounded-2xl text-black 

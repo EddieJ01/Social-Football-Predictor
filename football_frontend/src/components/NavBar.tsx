@@ -48,7 +48,7 @@ function NavBar(
                 <Link to="/groups/me">My Groups</Link>
             </div>
             <div className="flex gap-6">
-                {loggedIn ? (
+                {(loggedIn && user) ? (
                     <div className="relative" ref={menuRef}> {/* Bug #1 & #2 fix: wraps both, provides relative context */}
                         <div
                             onClick={() => setIsOpen(!isOpen)}
