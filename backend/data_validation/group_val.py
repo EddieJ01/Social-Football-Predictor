@@ -1,6 +1,8 @@
 from typing import List
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
+
+from data_validation.user_val import UserResponse
 
 
 class GroupCreate(BaseModel):
@@ -13,8 +15,11 @@ class GroupResponse(BaseModel):
     id: int
     name: str
     description: str
-    creator_id: int
-    owner_id: int
+    creator: UserResponse
+    owner: UserResponse
+    members: List[UserResponse]
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class AddMember(BaseModel):

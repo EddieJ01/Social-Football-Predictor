@@ -58,12 +58,33 @@ def get_current_user_groups(current_user: User = Depends(get_current_user),
     
 
 @router.get("/{group_id}", response_model=GroupResponse)
-def get_group(group_id: int, 
+def get_group(group_id: int,
               current_user: User = Depends(get_current_user),
               db: Session = Depends(get_db)):
-    
-    group = db.query(Group).filter(Group.id == group_id).first()
-    return group
+
+    group: Group | None = db.query(Group).filter(Group.id == group_id).first()
+
+    if not group:
+        raise HTTPException(status_code=404, detail="Group not found")
+
+    members = db.query(User).join(
+        GroupMembership, GroupMembership.user_id == User.id
+    ).filter(
+        GroupMembership.group_id == group_id
+    ).all()
+
+    member_ids = {m.id for m in members}
+    if current_user.id not in member_ids:
+        raise HTTPException(status_code=403, detail="Not a member of this group")
+
+    return GroupResponse(
+        id=group.id,
+        name=group.name,
+        description=group.description,
+        creator=UserResponse.model_validate(group.creator),
+        owner=UserResponse.model_validate(group.owner),
+        members=[UserResponse.model_validate(m) for m in members],
+    )
 
 
 @router.post("/{id}/join", response_model=AddMember)
