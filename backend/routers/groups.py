@@ -57,8 +57,10 @@ def get_current_user_groups(current_user: User = Depends(get_current_user),
 
     
 
-@router.get("/{id}", response_model=GroupResponse)
-def get_group(group_id: int, db: Session = Depends(get_db)):
+@router.get("/{group_id}", response_model=GroupResponse)
+def get_group(group_id: int, 
+              current_user: User = Depends(get_current_user),
+              db: Session = Depends(get_db)):
     
     group = db.query(Group).filter(Group.id == group_id).first()
     return group

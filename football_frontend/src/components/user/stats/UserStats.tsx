@@ -47,9 +47,7 @@ function UserStats() {
         getUserStats();
     }, []);
 
-    if (!stats) {
-        return <div>Loading ...</div>
-    }
+ 
 
     return (
         <div className="min-h-[300px] flex items-center justify-center bg-[#1A1A1A] rounded-lg">

@@ -11,13 +11,16 @@ import PredictionWeek from "./pages/predictions/PredictionWeek"
 
 import CreateGroup from "./components/group/CreateGroup"
 import MyGroups from "./pages/group/MyGroups"
+import GroupDetail from "./pages/group/GroupDetail"
+
 
 function App() {
   const [tokenStatus, setTokenStatus] = useState(() => {
     return localStorage.getItem("token") !== null;
   });
- 
 
+  
+ 
   return (
     <>
 
@@ -30,6 +33,7 @@ function App() {
         <Route path="/profile" element={<Profile />}></Route>
         <Route path="/group/new" element={<CreateGroup />}></Route>
         <Route path="/groups/me" element={<MyGroups />}></Route>
+        <Route path="/groups/:id" element={<GroupDetail/>}></Route>
       </Routes>
     </>
   )

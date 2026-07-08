@@ -14,10 +14,10 @@
 - [ ] Finished Fixtures
 - [ ] Filters for date, team etc
 
-- [ ] Show home team
-- [ ] away team
-- [ ] kickoff time
-- [ ] Score
+- [x] Show home team
+- [x] away team
+- [x] kickoff time
+- [x] Score
 
 ### Predictions page: 
 - [ ] Can only predict before game ko
@@ -35,10 +35,15 @@
 - [ ] recent activity
 - [ ] Social feed
 
+### League stats: 
+- [ ] Top predictor 
+- [ ] highest scoring week
+- [ ] most active member
 ### Leaderboard
 - [ ] Rank, user, points, correct scores, correct outcomes, Accuracy %, Predictions made
 - [ ] global, national, league
 - [ ] sorting
+- [ ] Each group could have a leaderboard rank (based on avg predition of that group)
 
 ### Profile statistics component
 - [ ] Total Predictions
@@ -52,10 +57,6 @@
 - [ ] worst week
 - [ ] best team
 
-### League stats: 
-- [ ] Top predictor 
-- [ ] highest scoring week
-- [ ] most active member
 
 ### Global stats: 
 - [ ] Most predicted match

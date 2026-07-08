@@ -1,18 +1,13 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import GroupSummary from "../../components/group/GroupSummary";
+import type { Group } from "../../types/Groups";
 
-interface Group {
-    id: int,
-    name: string,
-    description: string,
-    creator_id: number, 
-    owner_id: number
-}
 
 function MyGroups() {
 
-    const [groups, setGroups] = useState<Group[] | null>(null)
     const [loading, setLoading] = useState<boolean>(true);
+    const [groups, setGroups] = useState<Group[] | null>(null)
     
     async function fetchGroups() {
         const token = localStorage.getItem("token");
@@ -47,9 +42,12 @@ function MyGroups() {
                 <div className="h-10 w-10 rounded-full border-4 border-white/20 border-t-yellow-400 animate-spin" />
             )}
             {!loading && (
-                groups.map((group) => (
-                    <div key={group.id} className="">{group.name}</div>
-                ))
+                <>
+                    <div className="ml-4 mt-4 text-2xl text-gray-300 font-extrabold">Your Groups</div>
+                    {groups.map((group) => (
+                        <GroupSummary key={group.id} group={group}/>
+                    ))}
+                </>
                 
             )}
         </>    
