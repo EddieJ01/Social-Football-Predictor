@@ -1,7 +1,7 @@
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from database import get_db
 from models import Group, User, GroupMembership
@@ -48,12 +48,18 @@ def get_current_user_groups(current_user: User = Depends(get_current_user),
                 db: Session = Depends(get_db)):
     
     groups = db.query(Group).join(
-        GroupMembership, GroupMembership.group_id == Group.id
+    GroupMembership, GroupMembership.group_id == Group.id
     ).filter(
         GroupMembership.user_id == current_user.id
+    ).options(
+        joinedload(Group.creator),
+        joinedload(Group.owner),
+        joinedload(Group.memberships).joinedload(GroupMembership.user),
     ).all()
 
-    return groups 
+    print(groups)
+
+    return groups
 
     
 

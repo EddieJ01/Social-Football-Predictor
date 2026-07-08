@@ -79,6 +79,10 @@ class Group(Base):
     owner: Mapped["User"] = relationship(foreign_keys=[owner_id])
     memberships: Mapped[list["GroupMembership"]] = relationship(back_populates="group")
 
+    @property
+    def members(self) -> list["User"]:
+        return [m.user for m in self.memberships]
+
 
 class GroupMembership(Base):
     __tablename__ = "group_memberships"
