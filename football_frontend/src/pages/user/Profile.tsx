@@ -61,7 +61,7 @@ function ProfilePage() {
             <div className="page-container flex justify-around items-center">
                 <div className="flex-1 flex flex-col items-center">
                     <Profile />
-                    <LeaderboardRank />                    
+                    {/* <LeaderboardRank />                     */}
                 </div>
                 <div className="flex-1 flex flex-col items-center">
                     <UserStats />

@@ -38,7 +38,7 @@ function LeaderboardRank() {
                     </div>
                 </div>
                 
-                <Leaderboard scope={scope} />
+                <Leaderboard scope={scope} group={null} />
             </div>
         </>
     );

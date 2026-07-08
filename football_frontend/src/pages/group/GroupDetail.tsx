@@ -1,15 +1,21 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
+import axios from "axios";
 
 import type { Group } from "../../types/Groups";
-import axios from "axios";
+import type{ UserStats } from "../../types/Stats";
+
+import Leaderboard from "../../components/leaderboard/Leaderboard";
 
 function GroupDetail() {
    
     const { id } = useParams<{id: string }>()
     const [group, setGroup] = useState<Group | null>(null)
+    const [groupStats, setGroupStats] = useState<UserStats[]>([])
 
-    const [loading, setloading] = useState(true);
+    const [groupLoading, setGroupLoading] = useState(true);
+    const [statsLoading, setStatsLoading] = useState(true);
+
  
     // axios get request to get all data for specific group
     async function fetchGroup() {
@@ -28,20 +34,51 @@ function GroupDetail() {
         } catch(err) {
             console.log("Request error")
         } finally {
-            setloading(false);
+            setGroupLoading(false);
+        }
+    }
+
+    async function fetchGroupStats() {
+        const token = localStorage.getItem("token");
+        try {
+            const response = await axios.get(
+                `/api/stats/${id}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+                
+            )
+            console.log(response.data)
+            setGroupStats(response.data);
+        } catch(err) {
+            console.log("Request error")
+        } finally {
+            setStatsLoading(false);
         }
     }
 
     useEffect(() => {
         fetchGroup();
+        fetchGroupStats();
     }, [])
 
 
+    const loading = groupLoading || statsLoading;
     
     return (
         <>
             {!loading && group && (
-                <div className="">Group: {group.id} </div>
+                <>
+                    <div className="">Group: {group.name} </div>
+                    <div className="creator">Created by: {group.creator.name}</div>
+                    <div>Number of Members: {group.members.length}</div>
+                    <div className="leader">Leader: </div>
+                    <div className="date-createed">Created: (group)</div>
+
+                    <Leaderboard scope={"group"} group={group} groupStats={groupStats}/>
+                </>
             )}
             {!loading && !group && (
                 <div className="">Group not found.</div>

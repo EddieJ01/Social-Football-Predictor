@@ -1,11 +1,16 @@
 import dayjs from "dayjs";
 
 
-export function TableRowLeaderboard({ username, points }) {
+export function TableRowLeaderboard({ username, numPredictions, points, correctScores, correctResults, accuracy, currentStreak }) {
     return (
-        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150">
+        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 cursor-pointer">
             <TableData data={username}/>
-            <TableData data={points}/>        
+            <TableData data={numPredictions}/>
+            <TableData data={points}/>  
+            <TableData data={accuracy}/>  
+            <TableData data={correctResults}/>  
+            <TableData data={correctScores}/>      
+            <TableData data={currentStreak}/>  
         </tr>
     );
 }
@@ -13,9 +18,8 @@ export function TableRowLeaderboard({ username, points }) {
 export function TableRowPredictions({ prediction }) {
     const date = dayjs(prediction.fixture.kickoff).format("DD MMMM YYYY");
     
-    
     return (
-        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150">
+        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 h">
             <TableData data={date} />
             <TableData data={prediction.fixture.home_team.name}/>
             <TableData data={prediction.fixture.away_team.name}/>

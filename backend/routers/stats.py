@@ -5,8 +5,10 @@ from sqlalchemy.orm import Session
 
 from data_validation.team_val import TeamResponse
 from database import get_db
-from models import User, Prediction
+from models import Group, GroupMembership, User, Prediction
 from dependancies import get_current_user, calculate_user_stats
+
+from stats.user_stats import UserStats
 
 from data_validation.stats_val import UserStatsResponse
 
@@ -17,26 +19,12 @@ def get_current_user_stats(
                         current_user: User = Depends(get_current_user),
                         db: Session = Depends(get_db)):
     
-    user_predictions_all = db.query(Prediction).filter(Prediction.user_id == current_user.id).all()
-    user = db.query(User).filter(User.id == current_user.id).first()
 
-    correct_result_predictions = db.query(
-        Prediction.correct_result).filter(
-            (Prediction.user_id == current_user.id) & 
-            (Prediction.correct_result == 1)
-            ).all()
-    
-    print(correct_result_predictions)
-    correct_score_predictions = db.query(
-        Prediction.correct_result).filter(
-            (Prediction.user_id == current_user.id) & 
-            (Prediction.correct_score == 1)).all()
+    ## STATS Calculation
+    stats = UserStats(current_user, db);
 
-
-    avg_points_per_game = float((user.points) / len(user_predictions_all)) # type: ignore
-
-    avg_accuracy = (len(correct_score_predictions) / len(user_predictions_all)) * 100
-
+    avg_points_per_game = stats.avg_pts_per_game()
+    avg_accuracy = stats.avg_accuracy()
 
     best_team = TeamResponse( # TODO implement algorithm for calculating a user's best team
         id=1,
@@ -44,11 +32,11 @@ def get_current_user_stats(
         logo_url="logo/url"
     )
 
-    print(len(user_predictions_all))
     return UserStatsResponse(
-        number_predictions=len(user_predictions_all),
-        number_correct_result_predictions=len(correct_result_predictions),
-        number_correct_score_predictions=len(correct_score_predictions),
+        user_id=current_user.id,
+        number_predictions=len(stats.predictions),
+        number_correct_result_predictions=len(stats.correct_score_pred),
+        number_correct_score_predictions=len(stats.correct_result_pred),
         avg_accuracy=avg_accuracy,
         avg_points_per_game=avg_points_per_game,
         longest_streak=0,
@@ -58,4 +46,55 @@ def get_current_user_stats(
         best_team=best_team,
         worst_team=best_team
     )
+
+@router.get("/{group_id}", response_model=List[UserStatsResponse])
+def get_group_stats(group_id: int,
+                    current_user: User = Depends(get_current_user),
+                    db: Session = Depends(get_db)):
+    """
+    Returns a userStatsResponse for each member in a group.
+    """
+    group: Group | None = db.query(Group).filter(Group.id == group_id).first()
+
+    if not group:
+        raise HTTPException(status_code=404, detail="Group not found")
+
+    members = db.query(User).join(
+        GroupMembership, GroupMembership.user_id == User.id
+    ).filter(
+        GroupMembership.group_id == group_id
+    ).all()
+
+    member_stats: List[UserStatsResponse] = []
+
+
+    for member in members:
+        stats = UserStats(member, db);
+
+        avg_points_per_game = stats.avg_pts_per_game()
+        avg_accuracy = stats.avg_accuracy()
+
+        best_team = TeamResponse( # TODO implement algorithm for calculating a user's best team
+            id=1,
+            name="Arsenal",
+            logo_url="logo/url"
+        )
+
+        member_stats.append(UserStatsResponse(
+            user_id=member.id,
+            number_predictions=len(stats.predictions),
+            number_correct_result_predictions=len(stats.correct_score_pred),
+            number_correct_score_predictions=len(stats.correct_result_pred),
+            avg_accuracy=avg_accuracy,
+            avg_points_per_game=avg_points_per_game,
+            longest_streak=0,
+            current_streak=0,
+            best_week=1,
+            worst_week=1,
+            best_team=best_team,
+            worst_team=best_team
+        ))
+
+    return member_stats
+
 

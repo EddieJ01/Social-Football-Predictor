@@ -7,26 +7,35 @@ interface GroupSummaryProps {
 
 function GroupSummary({ group }: GroupSummaryProps) {
     return (
-        <Link to={`/groups/${group.id}`} className="block">
-            <div
-                className="group hover:bg-secondary bg-surface border border-border shadow-custom p-6 m-4 rounded-2xl 
-                        flex justify-between transition-all duration-200 ease-out hover:-translate-y-1 cursor-pointer"
-                
-            >
-                <div className="group-hover:text-black">
-                    <div className="font-extrabold text-gray-300 text-2xl group-hover:text-black">
-                        {group.name}
+        <div className="flex items-center">
+            <Link to={`/groups/${group.id}`} className="flex flex-2">
+                <div
+                    className="group hover:bg-secondary bg-surface border border-border shadow-custom p-6 m-4 rounded-2xl 
+                        flex justify-between transition-all duration-200 ease-out hover:-translate-y-1 cursor-pointer w-[400px]"
+
+                >
+                    <div className="group-hover:text-black">
+                        <div className="font-extrabold text-gray-300 text-2xl group-hover:text-black mr-2">
+                            {group.name}
+                        </div>
+                        <div className="font-medium text-gray-300 text-sm mt-2 group-hover:text-black">
+                            Owner: {group.owner.name}
+                        </div>
                     </div>
-                    <div className="font-medium text-gray-300 text-sm mt-2 group-hover:text-black">
-                        Owner: {group.owner_id}
+                    <div className="group-hover:text-black">
+                        <div className=" group-hover:text-black m-2 mr-4">Your Position: 12</div>
+                        <div className=" group-hover:text-black m-2 mr-4">Leader: </div>
+                        <div className="group-hover:text-black m-2 mr-4">Current Position: </div>
                     </div>
                 </div>
-                <div className="group-hover:text-black">
-                    <div className=" group-hover:text-black">Leader: </div>
-                    <div className="group-hover:text-black">Current Position: </div>
-                </div>
-            </div>
-        </Link>
+            </Link>
+            <Link to={'/group/id/edit'} className=" bg-secondary text-black py-2 px-4 rounded-2xl 
+                    font-semibold cursor-pointer hover:bg-background_hov hover:scale-105 
+                    transition-transform duration-150 ease-in-out ">
+                Edit Group
+            </Link>
+        </div>
+
     );
 }
 export default GroupSummary;

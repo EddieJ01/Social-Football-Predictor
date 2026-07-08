@@ -57,8 +57,6 @@ def get_current_user_groups(current_user: User = Depends(get_current_user),
         joinedload(Group.memberships).joinedload(GroupMembership.user),
     ).all()
 
-    print(groups)
-
     return groups
 
     
@@ -91,6 +89,7 @@ def get_group(group_id: int,
         owner=UserResponse.model_validate(group.owner),
         members=[UserResponse.model_validate(m) for m in members],
     )
+
 
 
 @router.post("/{id}/join", response_model=AddMember)

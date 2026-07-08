@@ -59,7 +59,7 @@ function CreateGroup() {
             }
 
         );
-        console.log(response.data);
+
     }
 
     return (

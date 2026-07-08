@@ -1,7 +1,10 @@
+import type { User } from "./User"
+
 export interface Group {
     id: number,
     name: string,
     description: string,
-    creator_id: number, 
-    owner_id: number
+    creator: User
+    owner: User
+    members: User[]
 }

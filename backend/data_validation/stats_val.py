@@ -1,8 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from data_validation.team_val import TeamResponse
 
 class UserStatsResponse(BaseModel):
+    user_id: int
     number_predictions: int
     number_correct_result_predictions: int
     number_correct_score_predictions: int
@@ -14,4 +15,6 @@ class UserStatsResponse(BaseModel):
     worst_week: int
     best_team: TeamResponse
     worst_team: TeamResponse
+
+    model_config = ConfigDict(from_attributes=True)
 
