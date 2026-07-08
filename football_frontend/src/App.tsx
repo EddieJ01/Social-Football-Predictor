@@ -28,14 +28,19 @@ function App() {
       <NavBar loggedIn={tokenStatus} setTokenStatus={setTokenStatus}/>
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
+        
         <Route path="/predict" element={<PredictionWeek matchweek={1} />}></Route>
+
         <Route path="/login" element={<Login setTokenStatus={setTokenStatus} />}></Route>
         <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
-        <Route path="/profile" element={<Profile />}></Route>  
+
+        <Route path="/profile/me" element={<Profile />}></Route>  
+        <Route path="/users/:user_id" element={<UserProfile />}></Route>
+
+
         <Route path="/group/new" element={<CreateGroup />}></Route>
         <Route path="/groups/me" element={<MyGroups />}></Route>
         <Route path="/groups/:id" element={<GroupDetail/>}></Route>
-        <Route path="/users/:user_id" element={<UserProfile />}></Route>
       </Routes>
     </>
   )

@@ -5,12 +5,13 @@ import axios from "axios";
 
 import PredictionsList from "./PredictionsList";
 
-import Profile from '../../components/user/Profile'
+import Profile from '../../components/user/ProfileSummary'
 import LeaderboardRank from "../../components/leaderboard/LeaderboardRank";
 import UserStats from "../../components/user/stats/UserStats";
 
 
 import type { User } from "../../types/User";
+import ProfileSummary from "../../components/user/ProfileSummary";
 
 
 // 3. Component function
@@ -56,7 +57,7 @@ function UserProfile() {
         <>
             <div className="page-container flex justify-around items-center">
                 <div className="flex-1 flex flex-col items-center">
-                    <Profile />
+                    <ProfileSummary user={user} />
                     <LeaderboardRank />                    
                 </div>
                 <div className="flex-1 flex flex-col items-center">

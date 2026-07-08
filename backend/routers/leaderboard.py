@@ -10,7 +10,7 @@ def get_global_leaderboard():
 def get_global_leaderboard():
     pass
 
-@router.get("/global/group/{group_id}")
+@router.get("/group/{group_id}")
 def get_global_leaderboard(group_id: int):
     pass
 

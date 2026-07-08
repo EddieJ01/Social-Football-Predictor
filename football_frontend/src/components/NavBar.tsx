@@ -24,7 +24,7 @@ function NavBar(
                 <Link to="/">Home</Link>
                 <Link to="/predict">Predict</Link>
                 <Link to="">Leaderboard</Link>
-                <Link to="/profile">Profile</Link>
+                <Link to="/profile/me">Profile</Link>
                 <Link to="/groups/me">My Groups</Link>
             </div>
             <div className="flex gap-6">
