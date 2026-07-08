@@ -13,6 +13,7 @@ import CreateGroup from "./components/group/CreateGroup"
 import MyGroups from "./pages/group/MyGroups"
 import GroupDetail from "./pages/group/GroupDetail"
 import UserProfile from "./pages/user/UserProfile"
+import type { User } from "./types/User"
 
 
 function App() {
@@ -20,18 +21,20 @@ function App() {
     return localStorage.getItem("token") !== null;
   });
 
+  const [currentUser, setCurrentUser] = useState<User | null>(null)
+
   
  
   return (
     <>
 
-      <NavBar loggedIn={tokenStatus} setTokenStatus={setTokenStatus}/>
+      <NavBar loggedIn={tokenStatus} setTokenStatus={setTokenStatus} user={currentUser}/>
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
         
         <Route path="/predict" element={<PredictionWeek matchweek={1} />}></Route>
 
-        <Route path="/login" element={<Login setTokenStatus={setTokenStatus} />}></Route>
+        <Route path="/login" element={<Login setTokenStatus={setTokenStatus} setCurrentUser={setCurrentUser} />}></Route>
         <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
 
         <Route path="/profile/me" element={<Profile />}></Route>  

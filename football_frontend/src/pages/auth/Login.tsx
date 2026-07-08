@@ -10,14 +10,12 @@ import AuthForm from '../../components/auth/AuthForm';
 import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
 
-function Login({ setTokenStatus }) {
+function Login({ setTokenStatus, setCurrentUser }) {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
     const navigate = useNavigate();
-
-   
 
     const handleLoginAttempt = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -37,6 +35,8 @@ function Login({ setTokenStatus }) {
             localStorage.setItem("token", token);
 
             setTokenStatus(true);
+            
+            setCurrentUser(response.data.user);
             navigate('/profile');
 
         } catch (error: any) {
