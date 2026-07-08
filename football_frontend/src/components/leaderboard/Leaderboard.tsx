@@ -4,6 +4,8 @@ import { TableHead, TableRowLeaderboard } from '../table/Table';
 import type { UserStats } from '../../types/Stats';
 import type { Group } from '../../types/Groups';
 
+import { sortByPoints } from '../../utils/leaderboard';
+
 
 interface LeaderboardProps {
     scope: string,

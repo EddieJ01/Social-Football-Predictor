@@ -7,6 +7,8 @@ import type{ UserStats } from "../../types/Stats";
 
 import Leaderboard from "../../components/leaderboard/Leaderboard";
 
+import { sortByPoints } from "../../utils/leaderboard";
+
 function GroupDetail() {
    
     const { id } = useParams<{id: string }>()
@@ -50,7 +52,7 @@ function GroupDetail() {
                 }
                 
             )
-            console.log(response.data)
+            
             setGroupStats(response.data);
         } catch(err) {
             console.log("Request error")
@@ -66,6 +68,9 @@ function GroupDetail() {
 
 
     const loading = groupLoading || statsLoading;
+
+    const leaderboard = group ? sortByPoints(group.members) : [];
+    const leader = leaderboard[0] ?? null;
     
     return (
         <>
@@ -74,8 +79,8 @@ function GroupDetail() {
                     <div className="">Group: {group.name} </div>
                     <div className="creator">Created by: {group.creator.name}</div>
                     <div>Number of Members: {group.members.length}</div>
-                    <div className="leader">Leader: </div>
-                    <div className="date-createed">Created: (group)</div>
+                    <div className="leader">Leader: {leader?.username ?? "No members yet"}</div>
+                    <div className="date-createed">Created: (date)</div>
 
                     <Leaderboard scope={"group"} group={group} groupStats={groupStats}/>
                 </>
