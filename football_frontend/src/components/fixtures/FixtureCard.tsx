@@ -2,14 +2,16 @@ import { useState } from "react";
 import axios from "axios";
 
 import type { Fixture } from "../../types/Fixtures";
+import type { Prediction } from "../../types/Predictions";
 
 import TeamPrediction from "../prediction/TeamPrediction";
 
 interface FixtureProps {
-    fixture: Fixture
+    fixture: Fixture;
+    prediction: Prediction
 }
 
-function FixtureCard({ fixture }: FixtureProps) {
+function FixtureCard({ fixture, prediction }: FixtureProps) {
 
 
     const [homePrediction, setHomePrediction] = useState<number >(0);
@@ -23,11 +25,6 @@ function FixtureCard({ fixture }: FixtureProps) {
     }
 
     const handleSubmitPrediction = async () => {
-        // Validation: Ensure the user typed both scores before sending
-        if (homePrediction === "" || awayPrediction === "") {
-            alert("Please enter a score prediction for both teams!");
-            return;
-        }
 
         try {
             const payload = {
@@ -57,7 +54,6 @@ function FixtureCard({ fixture }: FixtureProps) {
         }
     }
 
-
     return (
         <div
             data-role='fixture-container'
@@ -66,7 +62,7 @@ function FixtureCard({ fixture }: FixtureProps) {
                 shadow-custom w-max pl-2 pr-2 mb-4 overflow-hidden"
         >
             <TeamPrediction
-                prediction={homePrediction}
+                prediction={!prediction ? 0: prediction.home_score_prediction}
                 setPrediction={setHomePrediction}
                 teamLogo={fixture.home_team.logo_url}
                 teamName={fixture.home_team.name}
@@ -76,7 +72,7 @@ function FixtureCard({ fixture }: FixtureProps) {
                 vs
             </div>
             <TeamPrediction
-                prediction={awayPrediction}
+                prediction={!prediction ? 0 : prediction.away_score_prediction}
                 setPrediction={setAwayPrediction}
                 teamLogo={fixture.away_team.logo_url}
                 teamName={fixture.away_team.name}

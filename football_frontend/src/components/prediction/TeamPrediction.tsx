@@ -1,6 +1,9 @@
+import { useState } from "react";
 import PredictionInput from "../input/PredictionInput";
 
 function TeamPrediction({prediction, setPrediction, teamLogo, teamName, isHome}) {
+    
+    
     return (
         (isHome) ? (
             <div 
@@ -9,7 +12,7 @@ function TeamPrediction({prediction, setPrediction, teamLogo, teamName, isHome})
                 <img className="w-8 h-8 ml-2 mr-2" src={teamLogo} />
                 <PredictionInput 
                 prediction={prediction} 
-                setPrediction={setPrediction} 
+                setPrediction={setPrediction}
                 />
             </div>
         ) : (

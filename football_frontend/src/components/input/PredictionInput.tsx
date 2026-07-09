@@ -1,7 +1,13 @@
 import { useState } from "react";
 
 function PredictionInput({prediction, setPrediction}) {
-
+    const [localValue, setLocalValue] = useState(prediction ?? 0); // State for just hte input, not the initial prediction value for when the page loads
+    
+    const handleChange = (e) => {
+        const value = Number(e.target.value);
+        setLocalValue(value);
+        setPrediction(value); // propagate up to parent, if parent needs it
+    };
 
     return(
         <input
@@ -13,11 +19,8 @@ function PredictionInput({prediction, setPrediction}) {
              [&::-webkit-outer-spin-button]:m-0 
              [&::-webkit-inner-spin-button]:m-0
              [-moz-appearance:textfield]"
-            value={prediction}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                const val = e.target.value === "" ? "" : parseInt(e.target.value, 10)
-                setPrediction(val);
-            }}
+            value={localValue}
+            onChange={handleChange}
         />
     )
 }
