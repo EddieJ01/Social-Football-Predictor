@@ -22,6 +22,8 @@ function App() {
   });
 
   const [currentUser, setCurrentUser] = useState<User | null>(null)
+  const [matchweek, setMatchweek] = useState(1); // TODO CHANGE default to current week
+
 
   
  
@@ -32,7 +34,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
         
-        <Route path="/predict" element={<PredictionWeek matchweek={1} />}></Route>
+        <Route path="/predict" element={<PredictionWeek matchweek={matchweek} setMatchweek={setMatchweek} />}></Route>
 
         <Route path="/login" element={<Login setTokenStatus={setTokenStatus} setCurrentUser={setCurrentUser} />}></Route>
         <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>

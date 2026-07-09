@@ -15,8 +15,9 @@ import type { Fixture } from "../../types/Fixtures";
 import axios from "axios";
 
 import PredictionsList, { type Prediction } from "../user/PredictionsList";
+import MatchWeekControl from "../../components/prediction/MatchWeekControl";
 
-function PredictionWeek({ matchweek }) {
+function PredictionWeek({ matchweek, setMatchweek }) {
 
     // Get all fixtures for matchweek 1
 
@@ -26,39 +27,49 @@ function PredictionWeek({ matchweek }) {
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
 
-    async function fetchFixtures() {
-        try {
-            const token = localStorage.getItem("token");
-            const response = await axios.get(
-                `/api/fixtures/${matchweek}`,
-                {
-                    headers: { Authorization: `Bearer ${token}` }
-                }
-            )
+    
 
-            
-            setFixtures(response.data);
-        } catch (err) {
-            setError(`Failed to load fixtures for matchweek ${matchweek}`)
-        }
-    }
-
-    async function fetchPredictions() {
-        const token = localStorage.getItem("token");
-        if (!token) return;
-
-        const response = await axios.get<Prediction[]>("/api/predictions/me", {
-            headers: { Authorization: `Bearer ${token}` }
-        });
-        setPredictions(response.data);
-        console.log(response.data)
-        setLoading(false);
-    }
+    
 
     useEffect(() => {
-        fetchFixtures();
+        const fetchPredictions = async () => {
+            const token = localStorage.getItem("token");
+            if (!token) return;
+
+            const response = await axios.get<Prediction[]>(
+                    `/api/predictions/${matchweek}/me`, 
+                    {
+                        headers: { Authorization: `Bearer ${token}` }
+                    }
+            );
+            setPredictions(response.data);
+            console.log(response.data)
+            setLoading(false);
+        };
         fetchPredictions();
-    }, []);
+
+    }, [matchweek]);
+
+    useEffect(() => {
+        const fetchFixtures = async () => {
+            try {
+                const token = localStorage.getItem("token");
+                const response = await axios.get(
+                    `/api/fixtures/${matchweek}`,
+                    {
+                        headers: { Authorization: `Bearer ${token}` }
+                    }
+                )
+
+                
+                setFixtures(response.data);
+            } catch (err) {
+                setError(`Failed to load fixtures for matchweek ${matchweek}`)
+            }
+        }
+        fetchFixtures();
+
+    }, [matchweek])
 
     if (error) return <div>{error}</div>
 
@@ -73,10 +84,7 @@ function PredictionWeek({ matchweek }) {
                             )
                         })
                     }
-                    <div className="hello">Matchweek: 1</div>
-                </div>
-                <div className="flex">
-                    <PredictionsList predictions={predictions} />                    
+                    <MatchWeekControl matchweek={matchweek} setMatchweek={setMatchweek} />
                 </div>
             </div>
         </>

@@ -1,16 +1,19 @@
 import { StepBack, StepForward } from "lucide-react";
 import { useState } from "react";
 
-function MatchWeekControl() {
+function MatchWeekControl({matchweek, setMatchweek}) {
     
-    const [matchweek, setMatchweek] = useState(1); // TODO CHANGE default to current week
     return (
 
-        <div className="container">
+        <div className="flex justify-center items-center">
             
-            <StepBack />
-            <div className="matchweek">Matchweek: {matchweek}</div>
-            <StepForward />
+            <StepBack color="white"  className="cursor-pointer" onClick={() => {
+                setMatchweek(matchweek => matchweek - 1)
+            }} />
+            <div className="mx-4">Matchweek: {matchweek}</div>
+            <StepForward color="white" className="cursor-pointer" onClick={ () => {
+                setMatchweek(matchweek => matchweek + 1)
+            }}/>
 
         </div>
     )

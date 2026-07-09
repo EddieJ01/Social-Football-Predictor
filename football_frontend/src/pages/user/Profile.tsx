@@ -67,12 +67,12 @@ function ProfilePage() {
     // 8. Main JSX return
     return (
         <>
-            <div className="page-container flex">
-                <div className="flex-1 flex flex-col items-center">
+            <div className="page-container flex flex-col items-stretch max-w-[50%] mx-auto">
+                <div className="flex-1 flex flex-col items-stretch w-full">
                     <ProfileSummary user={user} />
                     <LeaderboardRank />                    
                 </div>
-                <div className="flex-1 flex flex-col items-center">
+                <div className="flex-1 flex flex-col w-full">
                     <UserStats />
                     <PredictionsList predictions={predictions} />
                 </div>

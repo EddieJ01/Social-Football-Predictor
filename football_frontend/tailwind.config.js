@@ -18,7 +18,7 @@ export default {
       },
       
       boxShadow: {
-        custom: '0 8px 24px rgba(0, 0, 0, 0.35)',
+        custom: '0 8px 24px rgba(100, 100, 100, 0.15)',
         main_card: '0 0 30px 0 rgba(255, 255, 255, 0.15), 0 10px 30px 0 rgba(0, 0, 0, 0.45)'
       }
     },

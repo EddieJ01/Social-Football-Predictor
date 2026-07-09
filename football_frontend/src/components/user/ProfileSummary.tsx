@@ -12,7 +12,7 @@ function ProfileSummary({ user }: ProfileSummaryProps) {
     return (
         <>
             <div className="flex justify-between points-summary 
-            bg-background rounded-2xl p-4 m-8 w-3/5">
+            bg-background rounded-2xl p-4 my-8 mx-32">
                 <div className="flex items-center">
                     <div className="flex items-center justify-center mr-2  text-black 
                     rounded-full w-16 h-16

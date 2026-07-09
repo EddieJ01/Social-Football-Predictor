@@ -60,7 +60,7 @@ function UserStats() {
             )}
 
             {!loading && !error && stats && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 p-6 w-full">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-8 w-full">
                     <StatCard label="Total Predictions" value={stats.number_predictions} />
                     <StatCard label="Correct Scores" value={stats.number_correct_score_predictions} />
                     <StatCard label="Correct Results" value={stats.number_correct_result_predictions} />

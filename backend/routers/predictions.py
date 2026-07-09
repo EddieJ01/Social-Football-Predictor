@@ -21,6 +21,38 @@ def get_my_predictions(current_user: User = Depends(get_current_user),
 
     return predictions
 
+@router.get("/{matchweek}/me", response_model=List[PredictionResponse])
+def get_my_matchweek_predictions(matchweek: int,
+                                db: Session = Depends(get_db),
+                                current_user: User = Depends(get_current_user)):
+    """
+    Gets the predictions made by the current user for a specified matchweek.
+    """
+
+    predictions = db.query(Prediction).join(
+        Fixture, Fixture.matchweek == matchweek
+    ).filter(Prediction.user_id == current_user.id).all()
+
+    return predictions
+
+@router.get("/{matchweek}/{user_id}", response_model=List[PredictionResponse])
+def get_user_matchweek_predictions(matchweek: int,
+                                    user_id: int,
+                                    db: Session = Depends(get_db),
+                                    current_user: User = Depends(get_current_user)):
+    """
+    Gets the predictions made by any user for a specific matchweek.
+    constraints: {Current user} must be a friend or in the same group as the {user_id}.
+    
+    """
+    predictions = db.query(Prediction).join(
+        Fixture, Fixture.matchweek == matchweek
+    ).filter(Prediction.user_id == user_id).all()
+
+    return predictions
+
+
+
 @router.post("/create", response_model=PredictionResponse, status_code=status.HTTP_201_CREATED)
 def create_new_prediction(
                         prediction: PredictionCreate,
