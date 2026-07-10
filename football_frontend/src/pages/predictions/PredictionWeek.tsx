@@ -8,14 +8,14 @@
 // For each Fixture component pass a FixtureResponse object prop
 
 import { useEffect, useState } from "react";
-import FixtureCard from "../../components/fixtures/FixtureCard";
+import PredictionCard from "../../components/prediction/PredictionCard";
 
 
 import type { Fixture } from "../../types/Fixtures";
 import axios from "axios";
 
-import PredictionsList, { type Prediction } from "../user/PredictionsList";
 import MatchWeekControl from "../../components/prediction/MatchWeekControl";
+import type { Prediction } from "../../types/Predictions";
 
 function PredictionWeek({ matchweek, setMatchweek }) {
 
@@ -88,7 +88,7 @@ function PredictionWeek({ matchweek, setMatchweek }) {
                     );
 
                     return (
-                        <FixtureCard
+                        <PredictionCard
                             key={fixture.id}
                             fixture={fixture}
                             prediction={prediction}

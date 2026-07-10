@@ -11,4 +11,7 @@ export interface Fixture {
     home_score: number | null;
     away_score: number | null;
     matchweek: number;
+    kickoff_date: string;
+    location: string;
+    winner: Team
 }

@@ -14,6 +14,7 @@ import MyGroups from "./pages/group/MyGroups"
 import GroupDetail from "./pages/group/GroupDetail"
 import UserProfile from "./pages/user/UserProfile"
 import type { User } from "./types/User"
+import Fixture from "./pages/fixture/Fixture"
 
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
         <Route path="/" element={<HomePage />}></Route>
 
         <Route path="/predictions" element={<PredictionWeek matchweek={matchweek} setMatchweek={setMatchweek} />}></Route>
+        <Route path="/fixture/:fixture_id" element={<Fixture />}></Route>
 
         <Route path="/login" element={<Login setTokenStatus={setTokenStatus} setCurrentUser={setCurrentUser} />}></Route>
         <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
