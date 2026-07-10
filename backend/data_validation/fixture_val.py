@@ -13,6 +13,7 @@ class FixtureResponse(BaseModel):
     home_score: Optional[int] = None
     away_score: Optional[int] = None
     matchweek: Optional[int] = None
-    kickoff: datetime
+    kickoff_date: datetime
+    location: str
 
     model_config = ConfigDict(from_attributes=True)

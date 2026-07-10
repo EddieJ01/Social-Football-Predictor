@@ -60,6 +60,7 @@ def seed_pl_fixtures():
                 fixture["kickoff"].replace("Z", "+00:00")
             )
             location = fixture["location"]
+            matcheek = fixture["matchweek"]
 
             if not home_id or not away_id:
                 print(f"⚠️ Skipping fixture index {index}: Could not find IDs for {home_name} or {away_name}")
@@ -80,7 +81,7 @@ def seed_pl_fixtures():
             fixture_obj = Fixture(
                 home_team_id=home_id,
                 away_team_id=away_id,
-                matchweek=1,
+                matchweek=matcheek,
                 kickoff_date=kickoff_date,
                 location=location
                 # home_score, away_score and winner remain default=None since they haven't played
