@@ -10,6 +10,14 @@ from models import Fixture
 
 router = APIRouter(prefix="/api/fixtures", tags=['Fixtures'])
 
+@router.get("/{fixture_id}", response_model=FixtureResponse)
+def get_fixture(fixture_id: int,
+                db: Session = Depends(get_db)):
+    
+    fixture = db.query(Fixture).filter(Fixture.id == fixture_id).first()
+
+    return fixture
+
 @router.get("/{matchweek}", response_model=List[FixtureResponse])
 def get_matchweek_fixtures(matchweek: int, 
                            db: Session = Depends(get_db) 
