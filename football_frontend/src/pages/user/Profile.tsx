@@ -47,7 +47,7 @@ function ProfilePage() {
             headers: { Authorization: `Bearer ${token}` }
         });
         setPredictions(response.data);
-        console.log(response.data)
+
         setLoading(false);
     }
 
@@ -67,10 +67,13 @@ function ProfilePage() {
     // 8. Main JSX return
     return (
         <>
-            <div className="page-container flex flex-col items-stretch max-w-[50%] mx-auto">
-                <div className="flex-1 flex flex-col items-stretch w-full">
+            <div className="page-container flex flex-col max-w-[50%] mx-auto">
+                <div className="flex flex-col items-center w-full">
                     <ProfileSummary user={user} />
-                    <LeaderboardRank />                    
+                </div>
+
+                <div className="flex-1 flex flex-col items-stretch w-full">
+                    <LeaderboardRank />
                 </div>
                 <div className="flex-1 flex flex-col w-full">
                     <UserStats />
