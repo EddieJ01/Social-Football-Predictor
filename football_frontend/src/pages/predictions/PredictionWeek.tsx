@@ -42,7 +42,7 @@ function PredictionWeek({ matchweek, setMatchweek }) {
                 }
             );
             setPredictions(response.data);
-            console.log(response.data)
+
             setPredictionsLoading(false);
         };
         fetchPredictions();
@@ -54,7 +54,7 @@ function PredictionWeek({ matchweek, setMatchweek }) {
             try {
                 const token = localStorage.getItem("token");
                 const response = await axios.get(
-                    `/api/fixtures/${matchweek}`,
+                    `/api/fixtures/matchweek/${matchweek}`,
                     {
                         headers: { Authorization: `Bearer ${token}` }
                     }

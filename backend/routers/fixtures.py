@@ -18,7 +18,7 @@ def get_fixture(fixture_id: int,
 
     return fixture
 
-@router.get("/{matchweek}", response_model=List[FixtureResponse])
+@router.get("/matchweek/{matchweek}", response_model=List[FixtureResponse])
 def get_matchweek_fixtures(matchweek: int, 
                            db: Session = Depends(get_db) 
                            ):
