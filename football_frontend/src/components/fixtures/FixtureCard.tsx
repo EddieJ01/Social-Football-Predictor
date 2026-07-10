@@ -55,42 +55,62 @@ function FixtureCard({ fixture, prediction }: FixtureProps) {
     }
 
     return (
-        <div
-            data-role='fixture-container'
-            className="relative flex justify-center items-center bg-surface
-                border border-solid border-border rounded-2xl 
-                shadow-custom w-max pl-2 pr-2 mb-4 overflow-hidden"
-        >
-            <TeamPrediction
-                prediction={!prediction ? 0 : prediction.home_score_prediction}
-                setPrediction={setHomePrediction}
-                teamLogo={`/logos/${fixture.home_team.logo_url}`}
-                teamName={fixture.home_team.name}
-                isHome={true}
-            />
-            <div className="flex items-center justify-center m-2 p-2 w-8 h-8 bg-background rounded-full border border-border text-xs">
-                vs
-            </div>
-            <TeamPrediction
-                prediction={!prediction ? 0 : prediction.away_score_prediction}
-                setPrediction={setAwayPrediction}
-                teamLogo={`/logos/${fixture.away_team.logo_url}`}
-                teamName={fixture.away_team.name}
-                isHome={false}
-            />
-            <button
-                className='bg-secondary font-semibold rounded-2xl text-black 
-            p-2 mt-2 mb-2 ml-4 shadow-[0_0_4px_rgba(0,0,0,0.1)] shadow-white
-            hover:-translate-y-1 transition-transform duration-100 ease-in'
-                onClick={submitted ? handleEditPrediction : handleSubmitPrediction}
-            >
-                {submitted ? "Edit" : "Submit!"}
-            </button>
-
+        <div className="
+            fixture-info
+            flex flex-col items-center justify-center
+            border border-border rounded-2xl
+            shadow-custom
+            m-4 p-4
+            cursor-pointer
+            bg-transparent
+            hover:bg-secondary/10
+            hover:border-secondary/50
+            hover:shadow-lg
+            hover:-translate-y-1
+            transition-all duration-200 ease-in-out
+            ">
             <div
-                className={`absolute left-0 top-1 /2 h-[2px] bg-secondary transition-all duration-200 ease-out ${submitted ? "w-full" : "w-0"
-                    }`}
-            />
+                data-role='fixture-container'
+                className="flex items-center 
+                mb-4 mt-1
+                "
+            >
+                <img className="w-16 h-16" src={`/logos/${fixture.home_team.logo_url}`} alt="" />
+                <div className="flex items-center justify-center 
+                mx-8 p-4 w-16 h-16 
+                bg-background rounded-full border border-border 
+                text-md">
+                    vs
+                </div>
+                <img className="w-16 h-16" src={`/logos/${fixture.away_team.logo_url}`} />
+            </div>
+            <div className="user-prediction-info 
+            text-gray-300 font-extrabold text-2xl">
+                Your Prediction:
+            </div>
+            <div className="user-prediction text-gray-300 font-extrabold text-2xl">
+                {
+                    prediction
+                        ?
+                        `${prediction.home_score_prediction} - ${prediction.away_score_prediction}`
+                        :
+                        "Not predicted"
+                }
+            </div>
+            <div className="result-info
+            text-gray-300 font-extrabold text-2xl">
+                Result:
+            </div>
+            <div className="fixture-result
+            text-gray-300 font-extrabold text-2xl">
+                {
+                    fixture.home_score
+                        ?
+                        `${fixture.home_score} - ${fixture.away_score}`
+                        :
+                        "Not yet played"
+                }
+            </div>
         </div>
     );
 }

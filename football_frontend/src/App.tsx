@@ -25,27 +25,27 @@ function App() {
   const [matchweek, setMatchweek] = useState(1); // TODO CHANGE default to current week
 
 
-  
- 
+
+
   return (
     <>
 
-      <NavBar loggedIn={tokenStatus} setTokenStatus={setTokenStatus} user={currentUser}/>
+      <NavBar loggedIn={tokenStatus} setTokenStatus={setTokenStatus} user={currentUser} />
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
-        
-        <Route path="/predict" element={<PredictionWeek matchweek={matchweek} setMatchweek={setMatchweek} />}></Route>
+
+        <Route path="/predictions" element={<PredictionWeek matchweek={matchweek} setMatchweek={setMatchweek} />}></Route>
 
         <Route path="/login" element={<Login setTokenStatus={setTokenStatus} setCurrentUser={setCurrentUser} />}></Route>
         <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
 
-        <Route path="/profile/me" element={<Profile />}></Route>  
+        <Route path="/profile/me" element={<Profile />}></Route>
         <Route path="/users/:user_id" element={<UserProfile />}></Route>
 
 
         <Route path="/group/new" element={<CreateGroup />}></Route>
         <Route path="/groups/me" element={<MyGroups />}></Route>
-        <Route path="/groups/:id" element={<GroupDetail/>}></Route>
+        <Route path="/groups/:id" element={<GroupDetail />}></Route>
       </Routes>
     </>
   )

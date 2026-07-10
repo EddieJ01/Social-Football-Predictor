@@ -1,15 +1,15 @@
 import { useState } from "react";
 import PredictionInput from "../input/PredictionInput";
 
-function TeamPrediction({ prediction, setPrediction, teamLogo, teamName, isHome }) {
+function TeamPrediction({ className, prediction, setPrediction, teamLogo, teamName, isHome }) {
 
     console.log(teamLogo)
     return (
         (isHome) ? (
             <div
-                className="flex items-center justify-start">
-                <div className='w-16 text-xs mr-4'>{teamName}</div>
-                <img className="w-8 h-8 ml-2 mr-2" src={teamLogo} />
+                className={className}>
+                <div className='w-16 text-xs'>{teamName}</div>
+                <img className="w-8 h-8" src={teamLogo} />
                 <PredictionInput
                     prediction={prediction}
                     setPrediction={setPrediction}
@@ -17,7 +17,7 @@ function TeamPrediction({ prediction, setPrediction, teamLogo, teamName, isHome 
             </div>
         ) : (
             <div
-                className="flex items-center justify-start">
+                className={className}>
                 <PredictionInput
                     prediction={prediction}
                     setPrediction={setPrediction}

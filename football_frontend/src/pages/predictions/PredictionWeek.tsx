@@ -28,7 +28,7 @@ function PredictionWeek({ matchweek, setMatchweek }) {
     const [predictionsLoading, setPredictionsLoading] = useState<boolean>(true);
     const [fixturesLoading, setFixturesLoading] = useState<boolean>(true);
 
-    
+
 
     useEffect(() => {
         const fetchPredictions = async () => {
@@ -36,10 +36,10 @@ function PredictionWeek({ matchweek, setMatchweek }) {
             if (!token) return;
 
             const response = await axios.get<Prediction[]>(
-                    `/api/predictions/${matchweek}/me`, 
-                    {
-                        headers: { Authorization: `Bearer ${token}` }
-                    }
+                `/api/predictions/${matchweek}/me`,
+                {
+                    headers: { Authorization: `Bearer ${token}` }
+                }
             );
             setPredictions(response.data);
             console.log(response.data)
@@ -60,7 +60,7 @@ function PredictionWeek({ matchweek, setMatchweek }) {
                     }
                 )
 
-                
+
                 setFixtures(response.data);
             } catch (err) {
                 setError(`Failed to load fixtures for matchweek ${matchweek}`)
@@ -79,23 +79,23 @@ function PredictionWeek({ matchweek, setMatchweek }) {
 
     return (
         <>
-            <div className="flex mt-10 justify-evenly">
-                <div className="flex flex-col mx-4 mt-4">
-                    {fixtures.map((fixture) => {
-                        const prediction = predictions.find(
-                            (p) => p.fixture.id === fixture.id
-                        );
+            <MatchWeekControl matchweek={matchweek} setMatchweek={setMatchweek} />
+            <div className="grid grid-cols-2 gap-4 items-center max-w-[70%] mx-auto">
 
-                        return (
-                            <FixtureCard
+                {fixtures.map((fixture) => {
+                    const prediction = predictions.find(
+                        (p) => p.fixture.id === fixture.id
+                    );
+
+                    return (
+                        <FixtureCard
                             key={fixture.id}
                             fixture={fixture}
                             prediction={prediction}
-                            />
-                        );
-                    })}
-                    <MatchWeekControl matchweek={matchweek} setMatchweek={setMatchweek} />
-                </div>
+                        />
+                    );
+                })}
+
             </div>
         </>
     );
