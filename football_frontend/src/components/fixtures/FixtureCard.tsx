@@ -14,10 +14,10 @@ interface FixtureProps {
 function FixtureCard({ fixture, prediction }: FixtureProps) {
 
 
-    const [homePrediction, setHomePrediction] = useState<number >(0);
+    const [homePrediction, setHomePrediction] = useState<number>(0);
     const [awayPrediction, setAwayPrediction] = useState<number>(0);
     const [submitted, setSubmitted] = useState(false);
-    
+
 
     function handleEditPrediction() {
         setSubmitted(false);
@@ -62,9 +62,9 @@ function FixtureCard({ fixture, prediction }: FixtureProps) {
                 shadow-custom w-max pl-2 pr-2 mb-4 overflow-hidden"
         >
             <TeamPrediction
-                prediction={!prediction ? 0: prediction.home_score_prediction}
+                prediction={!prediction ? 0 : prediction.home_score_prediction}
                 setPrediction={setHomePrediction}
-                teamLogo={fixture.home_team.logo_url}
+                teamLogo={`/logos/${fixture.home_team.logo_url}`}
                 teamName={fixture.home_team.name}
                 isHome={true}
             />
@@ -74,7 +74,7 @@ function FixtureCard({ fixture, prediction }: FixtureProps) {
             <TeamPrediction
                 prediction={!prediction ? 0 : prediction.away_score_prediction}
                 setPrediction={setAwayPrediction}
-                teamLogo={fixture.away_team.logo_url}
+                teamLogo={`/logos/${fixture.away_team.logo_url}`}
                 teamName={fixture.away_team.name}
                 isHome={false}
             />
@@ -88,7 +88,7 @@ function FixtureCard({ fixture, prediction }: FixtureProps) {
             </button>
 
             <div
-                className={`absolute left-0 top-1/2 h-[2px] bg-secondary transition-all duration-200 ease-out ${submitted ? "w-full" : "w-0"
+                className={`absolute left-0 top-1 /2 h-[2px] bg-secondary transition-all duration-200 ease-out ${submitted ? "w-full" : "w-0"
                     }`}
             />
         </div>

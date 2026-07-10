@@ -10,4 +10,6 @@ class TeamResponse(BaseModel):
     name: str
     logo_url: Optional[str]
 
+    
+
     model_config = ConfigDict(from_attributes=True)
