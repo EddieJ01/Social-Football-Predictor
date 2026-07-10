@@ -24,14 +24,14 @@ class UserStats():
         self.user: User = user
         self.predictions = self.db.query(Prediction).filter(Prediction.user_id == self.user.id).all()
         self.correct_result_pred = self.db.query(
-            Prediction.correct_result).filter(
+            Prediction.is_correct_result).filter(
                 (Prediction.user_id == self.user.id) & 
-                (Prediction.correct_result == 1)
+                (Prediction.is_correct_result == 1)
                 ).all()
         self.correct_score_pred = self.db.query(
-            Prediction.correct_result).filter(
+            Prediction.is_correct_result).filter(
                 (Prediction.user_id == self.user.id) & 
-                (Prediction.correct_score == 1)).all()
+                (Prediction.is_correct_result == 1)).all()
 
     
     def avg_pts_per_game(self):
