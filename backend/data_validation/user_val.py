@@ -3,9 +3,9 @@ from pydantic import BaseModel, ConfigDict, Field, EmailStr
 
 class UserCreate(BaseModel):
     email: EmailStr
+    username: str =  Field(min_length=1, max_length=30)
     name: str = Field(min_length=1, max_length=30)
     password: str
-    username: str =  Field(min_length=1, max_length=30)
     
 
 class UserResponse(BaseModel):

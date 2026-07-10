@@ -38,10 +38,15 @@ class Fixture(Base):
     away_score: Mapped[Optional[int]] = mapped_column(default=None)
 
     matchweek: Mapped[Optional[int]] = mapped_column(default=None)
-    kickoff: Mapped[Optional[datetime]] = mapped_column(DateTime)
+    kickoff_date: Mapped[Optional[datetime]] = mapped_column(DateTime)
+
+    location: Mapped[Optional[str]] = mapped_column(default=None)
+
+    winner_id: Mapped[Optional[int]] = mapped_column(ForeignKey("teams.id"))
 
     home_team: Mapped["Team"] = relationship("Team", foreign_keys=[home_team_id])
     away_team: Mapped["Team"] = relationship("Team", foreign_keys=[away_team_id])
+    winner: Mapped["Team"] = relationship("Team", foreign_keys=[winner_id])
 
 class Team(Base):
     __tablename__ = "teams"

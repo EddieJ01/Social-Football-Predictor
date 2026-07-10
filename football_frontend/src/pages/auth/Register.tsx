@@ -6,13 +6,15 @@ import AuthForm from '../../components/auth/AuthForm';
 import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
 
-function Register({setTokenStatus}) {
-    
+function Register({ setTokenStatus }) {
+
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("")
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
+    const [confirmPassword, setConfirmPassword] = useState("")
+
 
     const navigate = useNavigate();
 
@@ -20,7 +22,7 @@ function Register({setTokenStatus}) {
         e.preventDefault();
 
         try {
-            
+
             const signUpResponse = await axios.post(
                 "/api/users/",
                 {
@@ -35,10 +37,10 @@ function Register({setTokenStatus}) {
             const formData = new URLSearchParams();
             formData.append("username", email); //OAUTH2 expects a "username" parameter - which email is used for
             formData.append("password", password);
-            
+
 
             const loginResponse = await axios.post(
-                "api/users/token", // Match your exact backend route prefix!
+                "api/users/token",
                 formData,
                 { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
             );
@@ -49,12 +51,12 @@ function Register({setTokenStatus}) {
             setTokenStatus(true);
 
             navigate("/profile")
-            
-            
+
+
         } catch (error: any) {
             console.error(error);
             const errorMsg = error.response?.data?.detail || "Invalid credentials";
-            
+
         };
 
     };
@@ -62,52 +64,52 @@ function Register({setTokenStatus}) {
     return (
         <>
 
-        <AuthForm 
-        title="Create Account"
-        subtitle="To get started"
-        onSubmit={handleRegisterForm}
-        footer={
-                <h6 className="text-center text-gray-300 text-sm mt-5 font-normal">
-                    Already have an account??{" "}
-                    <Link className="font-bold text-secondary text-sm" to="/login">
-                        Login
-                    </Link>
-                </h6>
-            }
-        >
-            <FormInput
-                type="text"
-                placeholder="Full Name"
-                onChange={(e) => setName(e.target.value)}
-            />
-            <FormInput
-                type="text"
-                placeholder="Username"
-                onChange={(e) => setUsername(e.target.value)}
-            />
-            <FormInput
-                type="text"
-                placeholder="name@email.com"
-                onChange={(e) => setEmail(e.target.value)}
-            />
-            <PasswordInput
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-            />
-            <PasswordInput
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder='Confirm Password'
-            />
-            <a className="self-end text-gray-300 text-sm mb-5 hover:text-secondary" href="">
-                Forgot Password?
-            </a>
-            <button className="w-full h-12 bg-secondary cursor-pointer rounded-lg font-semibold shadow-main_card text-black">
-                Continue
-            </button>
-        </AuthForm>
+            <AuthForm
+                title="Create Account"
+                subtitle="To get started"
+                onSubmit={handleRegisterForm}
+                footer={
+                    <h6 className="text-center text-gray-300 text-sm mt-5 font-normal">
+                        Already have an account??{" "}
+                        <Link className="font-bold text-secondary text-sm" to="/login">
+                            Login
+                        </Link>
+                    </h6>
+                }
+            >
+                <FormInput
+                    type="text"
+                    placeholder="Full Name"
+                    onChange={(e) => setName(e.target.value)}
+                />
+                <FormInput
+                    type="text"
+                    placeholder="Username"
+                    onChange={(e) => setUsername(e.target.value)}
+                />
+                <FormInput
+                    type="text"
+                    placeholder="name@email.com"
+                    onChange={(e) => setEmail(e.target.value)}
+                />
+                <PasswordInput
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                />
+                <PasswordInput
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder='Confirm Password'
+                />
+                <a className="self-end text-gray-300 text-sm mb-5 hover:text-secondary" href="">
+                    Forgot Password?
+                </a>
+                <button className="w-full h-12 bg-secondary cursor-pointer rounded-lg font-semibold shadow-main_card text-black">
+                    Continue
+                </button>
+            </AuthForm>
 
-       
+
         </>
     );
 }

@@ -1,16 +1,34 @@
 import sys
 import os
+from datetime import datetime
 from sqlalchemy.orm import Session
 
-# Add the parent directory to Python path so we can import app modules
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from pathlib import Path
+fixtures_path = Path(__file__).parent / "json_data" / "all_fixtures.json"
+
+
+
+sys.path.append(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.dirname(os.path.abspath(__file__))
+        )
+    )
+)
 
 from database import SessionLocal
 from models import Fixture, Team
-from data.fixtures import RAW_FIXTURES
+
+import json
 
 def seed_pl_fixtures():
     db: Session = SessionLocal()
+
+    with fixtures_path.open() as f:
+        fixtures_all = json.load(f)
+
+    
     try:
         print("🌱 Starting fixture database seed...")
         
@@ -28,15 +46,20 @@ def seed_pl_fixtures():
         skipped_count = 0
 
         # 2. Loop through the raw fixture data
-        for index, item in enumerate(RAW_FIXTURES):
-            home_name = item["home_team"].strip()
-            away_name = item["away_team"].strip()
+        for index, fixture in enumerate(fixtures_all):
+            home_name = fixture["home_team"].strip()
+            away_name = fixture["away_team"].strip()
 
             # Retrieve IDs from our internal memory dictionary lookup
             home_id = team_name_map.get(home_name)
             away_id = team_name_map.get(away_name)
 
-            kickoff = item["kickoff"]
+            
+
+            kickoff_date = datetime.fromisoformat(
+                fixture["kickoff"].replace("Z", "+00:00")
+            )
+            location = fixture["location"]
 
             if not home_id or not away_id:
                 print(f"⚠️ Skipping fixture index {index}: Could not find IDs for {home_name} or {away_name}")
@@ -58,8 +81,9 @@ def seed_pl_fixtures():
                 home_team_id=home_id,
                 away_team_id=away_id,
                 matchweek=1,
-                kickoff=kickoff
-                # home_score and away_score remain default=None since they haven't played
+                kickoff_date=kickoff_date,
+                location=location
+                # home_score, away_score and winner remain default=None since they haven't played
             )
             fixtures_to_insert.append(fixture_obj)
 

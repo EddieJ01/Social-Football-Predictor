@@ -1,0 +1,82 @@
+[
+    {
+        "name": "Arsenal",
+        "logo_url": "arsenal.svg"
+    },
+    {
+        "name": "Aston Villa",
+        "logo_url": "aston_villa.svg"
+    },
+    {
+        "name": "Bournemouth",
+        "logo_url": "bournemouth.svg"
+    },
+    {
+        "name": "Brentford",
+        "logo_url": "brentford.svg"
+    },
+    {
+        "name": "Brighton",
+        "logo_url": "brighton.svg"
+    },
+    {
+        "name": "Chelsea",
+        "logo_url": "chelsea.svg"
+    },
+    {
+        "name": "Crystal Palace",
+        "logo_url": "crystal_palace.svg"
+    },
+    {
+        "name": "Everton",
+        "logo_url": "everton.svg"
+    },
+    {
+        "name": "Fulham",
+        "logo_url": "fulham.svg"
+    },
+    {
+        "name": "Leeds",
+        "logo_url": "leeds.svg"
+    },
+    {
+        "name": "Liverpool",
+        "logo_url": "liverpool.svg"
+    },
+    {
+        "name": "Man City",
+        "logo_url": "man_city.svg"
+    },
+    {
+        "name": "Man Utd",
+        "logo_url": "man_utd.svg"
+    },
+    {
+        "name": "Newcastle",
+        "logo_url": "newcastle.svg"
+    },
+    {
+        "name": "Nottingham Forest",
+        "logo_url": "nottingham_forest.svg"
+    },
+    {
+        "name": "Sunderland",
+        "logo_url": "sunderland.svg"
+    },
+    {
+        "name": "Spurs",
+        "logo_url": "spurs.svg"
+    },
+    {
+        "name": "Coventry",
+        "logo_url": "coventry.svg"
+    },
+    {
+        "name": "Ipswich",
+        "logo_url": "ipswich.svg"
+    },
+    {
+        "name": "Hull",
+        "logo_url": "hull.svg"
+    }
+]
