@@ -35,7 +35,7 @@ def get_my_matchweek_predictions(matchweek: int,
 
     return predictions
 
-@router.get("/{matchweek}/{user_id}", response_model=List[PredictionResponse])
+@router.get("/matchweek/{matchweek}/{user_id}", response_model=List[PredictionResponse])
 def get_user_matchweek_predictions(matchweek: int,
                                     user_id: int,
                                     db: Session = Depends(get_db),
@@ -51,6 +51,37 @@ def get_user_matchweek_predictions(matchweek: int,
 
     return predictions
 
+@router.get("/fixture/{fixture_id}", response_model=PredictionResponse)
+def get_fixture_prediction(
+    fixture_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+
+    fixture = db.query(Fixture).filter(Fixture.id == fixture_id).first()
+
+    if not fixture:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="The specified football fixture does not exist.",
+        )
+
+    prediction = (
+        db.query(Prediction)
+        .filter(
+            Prediction.fixture_id == fixture_id,
+            Prediction.user_id == user.id,
+        )
+        .first()
+    )
+
+    if not prediction:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Prediction not found.",
+        )
+
+    return prediction
 
 
 @router.post("/create", response_model=PredictionResponse, status_code=status.HTTP_201_CREATED)
@@ -83,7 +114,7 @@ def create_new_prediction(
 
     return create_user_prediction(db=db, prediction_data=prediction, user_id=current_user.id)
 
-@router.patch("/update/{id}", response_model=PredictionResponse)
+@router.patch("/update", response_model=PredictionResponse)
 def update_prediction(prediction_data: PredictionEdit,
                     current_user: User = Depends(get_current_user),
                     db: Session = Depends(get_db)):

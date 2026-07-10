@@ -7,7 +7,7 @@ import dayjs from "dayjs";
 
 interface FixtureProps {
     fixture: Fixture;
-    prediction: Prediction
+    prediction?: Prediction
 }
 
 function PredictionCard({ fixture, prediction }: FixtureProps) {
@@ -78,9 +78,17 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                         </p>
 
                         <p className="text-5xl font-black text-white">
-                            <span className="rounded-full bg-yellow-500/15 text-yellow-400 px-3 py-1 text-sm font-semibold">
-                                Pending
-                            </span>
+                            {prediction && (
+                                <div>
+                                    {prediction?.home_score_prediction} - {prediction?.away_score_prediction}
+                                </div>
+                            )}
+                            {!prediction && (
+                                <span className="rounded-full bg-yellow-500/15 text-yellow-400 px-3 py-1 text-sm font-semibold">
+                                    Pending
+                                </span>
+
+                            )}
                         </p>
                     </div>
 
