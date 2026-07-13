@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from data_validation.team_val import TeamResponse
 from database import get_db
-from models import Group, GroupMembership, User, Prediction
+from models import Group, GroupMembership, Team, User, Prediction
 from dependancies import get_current_user, calculate_user_stats
 
 from stats.user_stats import UserStats
@@ -26,11 +26,8 @@ def get_current_user_stats(
     avg_points_per_game = stats.avg_pts_per_game()
     avg_accuracy = stats.avg_accuracy()
 
-    best_team = TeamResponse( # TODO implement algorithm for calculating a user's best team
-        id=1,
-        name="Arsenal",
-        logo_url="logo/url"
-    )
+    best_team = db.query(Team).first()
+    
 
     return UserStatsResponse(
         user_id=current_user.id,
