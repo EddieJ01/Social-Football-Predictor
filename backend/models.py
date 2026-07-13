@@ -57,6 +57,17 @@ class Team(Base):
     name: Mapped[str] = mapped_column(String(30))
     logo_url: Mapped[Optional[str]] = mapped_column(default=None)
 
+    pos: Mapped[int] = mapped_column(default=1)
+    played: Mapped[int] = mapped_column(default=0)
+    won: Mapped[int] = mapped_column(default=0)
+    drawn: Mapped[int] = mapped_column(default=0)
+    lost: Mapped[int] = mapped_column(default=0)
+    goals_for: Mapped[int] = mapped_column(default=0)
+    goals_against: Mapped[int] = mapped_column(default=0)
+    goal_difference: Mapped[int] = mapped_column(default=0)
+    points: Mapped[int] = mapped_column(default=0)
+
+
 class Prediction(Base):
     __tablename__ = "predictions"
 
