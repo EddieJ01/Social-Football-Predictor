@@ -6,6 +6,7 @@ class UserCreate(BaseModel):
     username: str =  Field(min_length=1, max_length=30)
     name: str = Field(min_length=1, max_length=30)
     password: str
+    country_code: str #iso country code
     
 
 class UserResponse(BaseModel):

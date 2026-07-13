@@ -5,6 +5,7 @@ import axios from 'axios';
 import AuthForm from '../../components/auth/AuthForm';
 import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
+import CountrySelect from '../../components/auth/CountrySelect';
 
 function Register({ setTokenStatus }) {
 
@@ -13,6 +14,7 @@ function Register({ setTokenStatus }) {
     const [email, setEmail] = useState("")
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
+    const [countryCode, setCountryCode] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("")
 
 
@@ -29,7 +31,8 @@ function Register({ setTokenStatus }) {
                     email: email,
                     name: name,
                     password: password,
-                    username: username
+                    username: username,
+                    country_code: countryCode
                 }
             );
 
@@ -87,6 +90,12 @@ function Register({ setTokenStatus }) {
                     placeholder="Username"
                     onChange={(e) => setUsername(e.target.value)}
                 />
+                <CountrySelect
+                    value={countryCode} onChange={(code) => {
+                        setCountryCode(code);
+                    }}
+                />
+
                 <FormInput
                     type="text"
                     placeholder="name@email.com"

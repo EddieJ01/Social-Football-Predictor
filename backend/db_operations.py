@@ -12,7 +12,8 @@ def create_user(db: Session, user_data: UserCreate):
         email = user_data.email,
         name = user_data.name,
         hashed_password = hashed_pw,
-        username = user_data.username
+        username = user_data.username,
+        country_code = user_data.country_code
     )
 
     db.add(db_user)
