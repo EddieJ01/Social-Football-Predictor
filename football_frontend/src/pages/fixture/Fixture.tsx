@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import PredictionInput from "../../components/input/PredictionInput";
 import dayjs from "dayjs";
 
@@ -17,6 +17,8 @@ function Fixture() {
 
     const [loading, setLoading] = useState(true);
     const [submitted, setSubmitted] = useState(false);
+
+    const navigate = useNavigate();
 
 
     useEffect(() => {
@@ -102,6 +104,7 @@ function Fixture() {
                 }
             );
             setSubmitted(true);
+            navigate("/predictions")
         } catch (err) {
             console.log("Error submitting prediction", err);
         }
@@ -126,6 +129,7 @@ function Fixture() {
                     }
                 }
             );
+            navigate("/predictions")
 
         } catch (err) {
             console.log("Error submitting prediction", err);

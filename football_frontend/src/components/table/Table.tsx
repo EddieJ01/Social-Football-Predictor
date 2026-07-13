@@ -72,9 +72,9 @@ export function TableRowLive({ team }: tableRowProps) {
             <TableData data={team.won} />
             <TableData data={team.drawn} />
             <TableData data={team.lost} />
-            <TableData data={team.goalsFor} />
-            <TableData data={team.goalsAgainst} />
-            <TableData data={team.goalDifference} />
+            <TableData data={team.goals_for} />
+            <TableData data={team.goals_against} />
+            <TableData data={team.goal_difference} />
             <TableData data={team.points} />
         </tr>
     );

@@ -130,12 +130,12 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                         </p>
 
                         <p className="text-5xl font-black text-white">
-                            {!fixture && (
+                            {!hasResult && (
                                 <span className="rounded-full bg-yellow-500/15 text-yellow-400 px-3 py-1 text-sm font-semibold">
-                                    Pending
+                                    Not yet played
                                 </span>
                             )}
-                            {fixture && (
+                            {hasResult && (
                                 <div>
                                     {fixture?.home_score} - {fixture?.away_score}
                                 </div>

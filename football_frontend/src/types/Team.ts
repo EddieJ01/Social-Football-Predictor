@@ -6,8 +6,8 @@ export interface TeamStats {
     won: number;
     drawn: number
     lost: number
-    goalsFor: number
-    goalsAgainst: number
-    goalDifference: number
+    goals_for: number
+    goals_against: number
+    goal_difference: number
     points: number
 }
