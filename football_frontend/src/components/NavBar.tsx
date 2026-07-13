@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router';
 import type { User } from '../types/User';
 import { useEffect, useRef, useState } from 'react';
+import axios from 'axios';
 
 
 
@@ -8,20 +9,22 @@ function NavBar(
     {
         loggedIn,
         setTokenStatus,
-        user
     }
         :
         {
             loggedIn: boolean,
             setTokenStatus: React.Dispatch<React.SetStateAction<boolean>>,
-            user: User
         }) {
     const navigate = useNavigate();
     const [isOpen, setIsOpen] = useState(false);
-    const menuRef = useRef<HTMLDivElement>(null); // Bug #4 fix: generic type
+
+    const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+    const menuRef = useRef<HTMLDivElement>(null);
+
 
     useEffect(() => {
-        function handleClickOutside(event: MouseEvent) { // Bug #3 fix: typed param
+        function handleClickOutside(event: MouseEvent) {
             if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
                 setIsOpen(false);
             }
@@ -37,6 +40,23 @@ function NavBar(
         navigate('/');
     };
 
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        const getCurrentUser = async () => {
+            const response = await axios.get(
+                "/api/users/me",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
+            setCurrentUser(response.data);
+        }
+        getCurrentUser();
+    }, [])
+
+
     return (
         <>
             <nav className="flex justify-between items-center h-16 pl-4 pr-4 py-8 bg-background">
@@ -49,15 +69,16 @@ function NavBar(
                     <Link to="/groups/me">My Groups</Link>
                 </div>
                 <div className="flex gap-6">
-                    {(loggedIn && user) ? (
-                        <div className="relative" ref={menuRef}> {/* Bug #1 & #2 fix: wraps both, provides relative context */}
+
+                    {(loggedIn && currentUser) ? (
+                        <div className="relative" ref={menuRef}>
                             <div
                                 onClick={() => setIsOpen(!isOpen)}
                                 className="flex items-center justify-center mr-2 text-black 
                             rounded-full w-12 h-12 cursor-pointer
                             bg-gradient-to-br from-[#e7d378] to-[#d1a90a] border-2 border-black"
                             >
-                                <div className="font-bold text-2xl">{Array.from(user.name)[0]}</div>
+                                <div className="font-bold text-2xl">{Array.from(currentUser.name)[0]}</div>
                             </div>
                             {isOpen && (
                                 <div className="absolute right-0 mt-2 w-40 bg-white border border-black 
