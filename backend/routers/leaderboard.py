@@ -23,7 +23,7 @@ def get_global_leaderboard(
     db: Session = Depends(get_db),
 ):
     users = db.query(User).all()
-    stats_by_user = get_bulk_prediction_stats(db)
+    stats_by_user = get_all_prediction_stats(db)
 
     leaderboard: List[LeaderboardResponse] = []
     for user in users:
@@ -96,8 +96,26 @@ def get_all_prediction_stats(db: Session) -> dict[int, dict]:
 
 
 def get_national_prediction_stats(current_user: User, db: Session) -> dict[int, dict]:
-    ## Calculates predictions stats for every person in users based on the current users nationality.
-    pass
-
+    """
+    Calculates prediction stats for every user who shares
+    current_user's country_code.
+    """
+    rows = (
+        db.query(
+            Prediction.user_id,
+            func.count(Prediction.id).label("number_predictions"),
+            func.sum(
+                case((Prediction.is_correct_result == 1, 1), else_=0)
+            ).label("number_correct_result_predictions"),
+            func.sum(
+                case((Prediction.is_correct_score == 1, 1), else_=0)
+            ).label("number_correct_score_predictions"),
+        )
+        .join(User, Prediction.user_id == User.id)
+        .filter(User.country_code == current_user.country_code)
+        .group_by(Prediction.user_id)
+        .all()
+    )
+    return {row.user_id: row._asdict() for row in rows}
 def get_group_prediction_stats(current_user: User, db: Session) -> dict[int, dict]:
     pass

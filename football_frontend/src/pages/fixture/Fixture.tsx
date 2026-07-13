@@ -15,9 +15,6 @@ function Fixture() {
     const [homePrediction, setHomePrediction] = useState(0);
     const [awayPrediction, setAwayPrediction] = useState(0);
 
-
-
-
     const [loading, setLoading] = useState(true);
     const [submitted, setSubmitted] = useState(false);
 
@@ -39,24 +36,31 @@ function Fixture() {
                             headers: {
                                 Authorization: `Bearer ${token}`
                             }
+                        }).catch((err) => {
+                            if (err.response?.status === 404) {
+                                return null;
+                            }
+                            throw err; // re-throw anything that isn't the expected "no prediction" case
                         })
                 ]);
 
 
                 setFixture(fixtureResponse.data);
-                setPrediction(predictionResponse.data);
 
+                if (predictionResponse) {
+                    setPrediction(predictionResponse.data);
+                    if (predictionResponse.data) {
+                        setHomePrediction(
+                            predictionResponse.data.home_score_prediction ?? 0
+                        );
+
+                        setAwayPrediction(
+                            predictionResponse.data.away_score_prediction ?? 0
+                        );
+                    }
+                }
 
                 // Populate inputs with existing prediction
-                if (predictionResponse.data) {
-                    setHomePrediction(
-                        predictionResponse.data.home_score_prediction ?? 0
-                    );
-
-                    setAwayPrediction(
-                        predictionResponse.data.away_score_prediction ?? 0
-                    );
-                }
 
 
             } catch (err) {
