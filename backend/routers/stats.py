@@ -35,8 +35,8 @@ def get_current_user_stats(
     return UserStatsResponse(
         user_id=current_user.id,
         number_predictions=len(stats.predictions),
-        number_correct_result_predictions=len(stats.correct_score_pred),
-        number_correct_score_predictions=len(stats.correct_result_pred),
+        number_correct_result_predictions=len(stats.correct_result_pred),
+        number_correct_score_predictions=len(stats.correct_score_pred),
         avg_accuracy=avg_accuracy,
         avg_points_per_game=avg_points_per_game,
         longest_streak=0,

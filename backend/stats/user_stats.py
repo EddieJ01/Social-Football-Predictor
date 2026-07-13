@@ -31,7 +31,7 @@ class UserStats():
         self.correct_score_pred = self.db.query(
             Prediction.is_correct_result).filter(
                 (Prediction.user_id == self.user.id) & 
-                (Prediction.is_correct_result == 1)).all()
+                (Prediction.is_correct_score == 1)).all()
 
     
     def avg_pts_per_game(self):
