@@ -23,8 +23,12 @@ function ProfileSummary({ user }: ProfileSummaryProps) {
                 bg-gradient-to-br from-[#e7d378] to-[#d1a90a] border-2 border-black">
                     <div className="font-bold text-2xl">{Array.from(user.name)[0]} </div> {/*First letter of name*/}
                 </div>
-                <div className="ml-2 mr-6 text-4xl text-gray-300 font-extrabold">{user.name}</div>
 
+                <div className="flex flex-col items-center">
+                    <div className="text-4xl text-secondary font-extrabold">{(user.name).toUpperCase()}</div>
+                    <div className="mt-2 text-md text-gray-300 font-extralight">Username: {user.username}</div>
+
+                </div>
                 <div className="flex flex-col justify-end items-center">
                     <div className="flex items-center">
                         <div className="text-[#FFD000] text-4xl font-extrabold mt-2 mr-3 ">{user.points}</div>

@@ -72,9 +72,6 @@ function ProfilePage() {
                     <ProfileSummary user={user} />
                 </div>
 
-                <div className="flex-1 flex flex-col items-stretch w-full">
-                    <LeaderboardRank />
-                </div>
                 <div className="flex-1 flex flex-col w-full">
                     <UserStats />
                     <PredictionsList predictions={predictions} />

@@ -4,6 +4,8 @@ import Leaderboard from "./Leaderboard";
 import { useEffect, useState } from "react";
 import type { Group } from "../../types/Groups";
 import axios from "axios";
+
+
 function LeaderboardRank() {
 
     const [scope, setScope] = useState<"global" | "national" | "leagues" | null>(null);
@@ -107,7 +109,7 @@ function LeaderboardRank() {
 
                 {leaderboardLoading && <div>Loading leaderboard...</div>}
                 {!leaderboardLoading && leaderboardData && (
-                    <Leaderboard scope={scope} group={leaderboardData} groupStats={null} />
+                    <Leaderboard leaderboardStats={leaderboardData} />
                 )}
             </div>
         </>
