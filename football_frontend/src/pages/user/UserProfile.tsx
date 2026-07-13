@@ -17,7 +17,7 @@ import ProfileSummary from "../../components/user/ProfileSummary";
 // 3. Component function
 function UserProfile() {
     // 4. State declarations
-    const { user_id } = useParams<{id: string}>();
+    const { user_id } = useParams<{ id: string }>();
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -52,17 +52,15 @@ function UserProfile() {
     if (loading) return <div>Loading...</div>;
     if (error) return <div>{error}</div>;
 
-    // 8. Main JSX return
     return (
         <>
-            <div className="page-container flex justify-around items-center">
-                <div className="flex-1 flex flex-col items-center">
+            <div className="page-container flex flex-col max-w-[50%] mx-auto">
+                <div className="flex flex-col items-center w-full">
                     <ProfileSummary user={user} />
-                    <LeaderboardRank />                    
                 </div>
-                <div className="flex-1 flex flex-col items-center">
+
+                <div className="flex-1 flex flex-col w-full">
                     <UserStats />
-                    <PredictionsList />
                 </div>
             </div>
 

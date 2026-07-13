@@ -16,7 +16,9 @@ function GroupDetail() {
     const [groupStats, setGroupStats] = useState<UserStats[]>([])
 
     const [groupLoading, setGroupLoading] = useState(true);
-    const [statsLoading, setStatsLoading] = useState(true);
+    const [leaderboardLoading, setLeaderboardLoading] = useState(false);
+
+    const [leaderboardData, setLeaderboardData] = useState(null);
 
 
     // axios get request to get all data for specific group
@@ -40,34 +42,31 @@ function GroupDetail() {
         }
     }
 
-    async function fetchGroupStats() {
+    async function fetchLeaderboard() {
+
         const token = localStorage.getItem("token");
+        setLeaderboardLoading(true);
         try {
-            const response = await axios.get(
-                `/api/stats/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+            const url = `/api/leaderboard/group/${id}`;
 
-            )
-
-            setGroupStats(response.data);
+            const response = await axios.get(url, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setLeaderboardData(response.data);
         } catch (err) {
-            console.log("Request error")
+            console.log("Request error");
         } finally {
-            setStatsLoading(false);
+            setLeaderboardLoading(false);
         }
     }
 
     useEffect(() => {
         fetchGroup();
-        fetchGroupStats();
+        fetchLeaderboard();
     }, [])
 
 
-    const loading = groupLoading || statsLoading;
+    const loading = groupLoading || leaderboardLoading;
 
     const leaderboard = group ? sortByPoints(group.members) : [];
     const leader = leaderboard[0] ?? null;
@@ -82,7 +81,7 @@ function GroupDetail() {
                     <div className="leader">Leader: {leader?.username ?? "No members yet"}</div>
                     <div className="date-createed">Created: (date)</div>
 
-                    <Leaderboard group={group} groupStats={groupStats} />
+                    <Leaderboard leaderboardStats={leaderboardData} />
                 </>
             )}
             {!loading && !group && (

@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
 
 
 import './PredictionsList.css'
@@ -7,7 +5,7 @@ import './PredictionsList.css'
 import { TableHead, TableRowPredictions } from "../../components/table/Table";
 import type { Prediction } from "../../types/Predictions";
 
-function PredictionsList({ predictions}) {
+function PredictionsList({ predictions }) {
 
     const headers = ["Kickoff", "Home", "Away", "Result", "Prediction"]
 
@@ -37,9 +35,8 @@ interface PredictionItemProps {
 }
 
 function PredictionItem({ prediction }: PredictionItemProps) {
-   
 
-    
+
     return (
         <TableRowPredictions prediction={prediction}></TableRowPredictions>
     );
