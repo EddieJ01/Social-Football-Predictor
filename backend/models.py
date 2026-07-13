@@ -18,12 +18,14 @@ class User(Base):
     username: Mapped[Optional[str]] = mapped_column(String(30))
     name: Mapped[str] = mapped_column(String(30))
     points: Mapped[Optional[int]] = mapped_column(Integer, server_default="0")
+    country_code: Mapped[str] = mapped_column(String(2), ForeignKey("countries.code"))
 
     group_memberships: Mapped[List["GroupMembership"]] = relationship(back_populates="user")
     
     hashed_password: Mapped[str] = mapped_column(String(255), unique=True, index=True)
 
     predictions: Mapped[Optional[List["Prediction"]]] = relationship(back_populates="user")
+    country: Mapped["Country"] = relationship()
 
 
 class Fixture(Base):
@@ -105,3 +107,10 @@ class GroupMembership(Base):
         UniqueConstraint("user_id", "group_id", name="uq_user_group"),
     )
 
+
+class Country(Base):
+    __tablename__ = "countries"
+
+    code: Mapped[str] = mapped_column(String(2), primary_key=True) # iso 3166 2-alpha code
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    flag_url: Mapped[str | None] = mapped_column(String(50))
