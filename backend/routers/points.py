@@ -34,9 +34,9 @@ def update_points(matchweek: int,
         if prediction is None:
             continue
 
-        if (prediction.correct_score):
+        if (prediction.is_correct_score):
             points_earned += 5
-        elif prediction.correct_result:
+        elif prediction.is_correct_result:
             points_earned += 3
         else: 
             points_earned += 0

@@ -30,7 +30,8 @@ def create_user_prediction(db: Session, prediction_data: PredictionCreate, user_
         fixture_id = prediction_data.fixture_id,
         user_id=user_id,
         home_score_prediction=prediction_data.home_score_prediction,
-        away_score_prediction=prediction_data.away_score_prediction
+        away_score_prediction=prediction_data.away_score_prediction,
+        is_submitted = True
     )
 
     db.add(prediction)

@@ -1,5 +1,7 @@
 import dayjs from "dayjs";
-import { Link } from "react-router";
+import type { TeamStats } from "../../types/Team";
+
+// LEADERBOARD TABLE COMPONENT
 
 
 interface TableRowLeaderboardProps {
@@ -42,7 +44,7 @@ export function TableRowLeaderboard({
 }
 
 export function TableRowPredictions({ prediction }) {
-    const date = dayjs(prediction.fixture.kickoff).format("DD MMMM YYYY");
+    const date = dayjs(prediction.fixture.kickoff_date).format("DD MMMM YYYY");
 
     return (
         <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 h">
@@ -52,6 +54,28 @@ export function TableRowPredictions({ prediction }) {
             <TableData data={`${prediction.fixture.home_score} - ${prediction.fixture.away_score}`} />
 
             <TableData data={`${prediction.home_score_prediction} - ${prediction.away_score_prediction}`} />
+        </tr>
+    );
+}
+
+interface tableRowProps {
+    team: TeamStats
+}
+
+export function TableRowLive({ team }: tableRowProps) {
+
+    return (
+        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 h">
+            <TableData data={team.pos} />
+            <TableData data={team.name} />
+            <TableData data={team.played} />
+            <TableData data={team.won} />
+            <TableData data={team.drawn} />
+            <TableData data={team.lost} />
+            <TableData data={team.goalsFor} />
+            <TableData data={team.goalsAgainst} />
+            <TableData data={team.goalDifference} />
+            <TableData data={team.points} />
         </tr>
     );
 }

@@ -12,11 +12,21 @@ interface FixtureProps {
 
 function PredictionCard({ fixture, prediction }: FixtureProps) {
 
+    let hoverBgClass = "";
+    if (prediction?.is_correct_score) {
+        hoverBgClass = "hover:bg-green-300/30";
+    } else if (prediction?.is_correct_result) {
+        hoverBgClass = "hover:bg-amber-300/30";
+    } else {
+        hoverBgClass = "hover:bg-red-300/30";
+    }
+    const hasResult = fixture.home_score != null; // loose != catches both null and undefined
+
 
     return (
         <Link
             to={`/fixture/${fixture.id}`}
-            className="
+            className={`
                 block
                 rounded-2xl
                 border border-border
@@ -25,10 +35,9 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                 transition-all duration-200 ease-in-out
                 hover:-translate-y-1
                 hover:scale-[1.02]
-                hover:border-secondary/50
-                hover:bg-secondary/10
+                ${hoverBgClass}
                 hover:shadow-lg
-            "
+            `}
         >
             <div className="p-6 space-y-6">
                 {/* Date */}
@@ -36,9 +45,26 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                     <p className="text-sm text-gray-400">
                         {dayjs(fixture.kickoff_date).format("ddd D MMM • HH:mm")}
                     </p>
-                    <span className="rounded-full bg-yellow-500/15 text-yellow-400 px-3 py-1 text-sm font-semibold">
-                        TBD
-                    </span>
+                    {prediction?.is_correct_score && hasResult && (
+                        <span className="rounded-full bg-yellow-500/15 text-green-400 px-3 py-1 text-sm font-semibold">
+                            SCORE CORRECT
+                        </span>
+                    )}
+                    {prediction?.is_correct_result && hasResult && (
+                        <span className="rounded-full bg-yellow-500/15 text-amber-400 px-3 py-1 text-sm font-semibold">
+                            RESULT CORRECT
+                        </span>
+                    )}
+                    {!prediction?.is_correct_result && hasResult && (
+                        <span className="rounded-full bg-yellow-500/15 text-red-400 px-3 py-1 text-sm font-semibold">
+                            INCORRECT
+                        </span>
+                    )}
+                    {!prediction?.is_correct_result && !hasResult && (
+                        <span className="rounded-full bg-yellow-500/15 text-amber-400 px-3 py-1 text-sm font-semibold">
+                            TBD
+                        </span>
+                    )}
                 </div>
 
                 {/* Teams */}
@@ -83,9 +109,15 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                                     {prediction?.home_score_prediction} - {prediction?.away_score_prediction}
                                 </div>
                             )}
-                            {!prediction && (
+                            {!prediction && hasResult && (
+                                <span className="rounded-full bg-yellow-500/15 text-red-400 px-3 py-1 text-sm font-semibold">
+                                    No Prediction Submitted
+                                </span>
+
+                            )}
+                            {!prediction && !hasResult && (
                                 <span className="rounded-full bg-yellow-500/15 text-yellow-400 px-3 py-1 text-sm font-semibold">
-                                    Pending
+                                    Prediction not yet made
                                 </span>
 
                             )}
@@ -98,9 +130,16 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                         </p>
 
                         <p className="text-5xl font-black text-white">
-                            <span className="rounded-full bg-yellow-500/15 text-yellow-400 px-3 py-1 text-sm font-semibold">
-                                Pending
-                            </span>
+                            {!fixture && (
+                                <span className="rounded-full bg-yellow-500/15 text-yellow-400 px-3 py-1 text-sm font-semibold">
+                                    Pending
+                                </span>
+                            )}
+                            {fixture && (
+                                <div>
+                                    {fixture?.home_score} - {fixture?.away_score}
+                                </div>
+                            )}
                         </p>
                     </div>
                 </div>
@@ -111,9 +150,22 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                         Premier League • Matchweek {fixture.matchweek}
                     </p>
 
-                    <span className="rounded-full bg-green-500/15 px-3 py-1 text-sm font-semibold text-green-400">
-                        + 5 Points
-                    </span>
+                    {prediction?.is_correct_score && (
+                        <span className="rounded-full bg-green-500/15 px-3 py-1 text-sm font-semibold text-green-400">
+                            + 5 Points
+                        </span>
+                    )}
+                    {prediction?.is_correct_result && (
+                        <span className="rounded-full bg-green-500/15 px-3 py-1 text-sm font-semibold text-amber-400">
+                            + 3 Points
+                        </span>
+                    )}
+
+                    {!prediction?.is_correct_result && (
+                        <span className="rounded-full bg-green-500/15 px-3 py-1 text-sm font-semibold text-red-400">
+                            + 0 Points
+                        </span>
+                    )}
                 </div>
             </div>
         </Link>

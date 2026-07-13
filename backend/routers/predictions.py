@@ -146,3 +146,67 @@ def update_prediction(prediction_data: PredictionEdit,
     db.commit()
     db.refresh(prediction)
     return prediction
+
+@router.put("/check/{matchweek_id}")
+def check_predictions(matchweek_id: int, db: Session = Depends(get_db)):
+    fixtures = (
+        db.query(Fixture)
+        .filter(Fixture.matchweek == matchweek_id)
+        .all()
+    )
+
+    if not fixtures:
+        raise HTTPException(status_code=404, detail="No fixtures found for this matchweek")
+
+    # Only fixtures with a recorded result can be checked against
+    played_fixtures = {
+        f.id: f for f in fixtures
+        if f.home_score is not None and f.away_score is not None
+    }
+
+    if not played_fixtures:
+        raise HTTPException(status_code=400, detail="No fixtures in this matchweek have recorded scores yet")
+
+    predictions = (
+        db.query(Prediction)
+        .filter(Prediction.fixture_id.in_(played_fixtures.keys()))
+        .all()
+    )
+
+    updated_count = 0
+    for prediction in predictions:
+        fixture = played_fixtures[prediction.fixture_id]
+
+        # Skip predictions the user never actually filled in
+        if prediction.home_score_prediction is None or prediction.away_score_prediction is None:
+            continue
+
+        actual_outcome = get_outcome(fixture.home_score, fixture.away_score) # type: ignore
+        predicted_outcome = get_outcome(
+            prediction.home_score_prediction, prediction.away_score_prediction
+        )
+
+        prediction.is_correct_result = actual_outcome == predicted_outcome
+        prediction.is_correct_score = (
+            prediction.home_score_prediction == fixture.home_score
+            and prediction.away_score_prediction == fixture.away_score
+        )
+        updated_count += 1
+
+    db.commit()
+
+    return {"matchweek_id": matchweek_id, "predictions_updated": updated_count}
+
+from enum import Enum
+
+class MatchOutcome(str, Enum):
+    HOME_WIN = "HOME_WIN"
+    AWAY_WIN = "AWAY_WIN"
+    DRAW = "DRAW"
+
+def get_outcome(home_score: int, away_score: int) -> MatchOutcome:
+    if home_score > away_score:
+        return MatchOutcome.HOME_WIN
+    if home_score < away_score:
+        return MatchOutcome.AWAY_WIN
+    return MatchOutcome.DRAW
