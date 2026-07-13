@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { Group } from "../../types/Groups";
 import axios from "axios";
 function LeaderboardRank() {
+
     const [scope, setScope] = useState<"global" | "national" | "leagues" | null>(null);
     const [userGroups, setUserGroups] = useState<Group[]>([]);
     const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
@@ -82,7 +83,7 @@ function LeaderboardRank() {
                         }}
                     >
                         <UsersRound />
-                        <div className="text-sm text-gray-300 font-extrabold p-4 hover:text-black">My Leagues</div>
+                        <div className="text-sm text-gray-300 font-extrabold p-4 hover:text-black">My Groups</div>
 
                         {dropdownOpen && (
                             <div className="absolute top-full left-0 bg-surface border border-border rounded-xl mt-1 z-10 w-48">

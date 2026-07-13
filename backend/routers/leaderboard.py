@@ -1,17 +1,103 @@
-from fastapi import APIRouter
+from typing import List
+
+from fastapi import APIRouter, Depends
+from sqlalchemy import case, func
+from sqlalchemy.orm import Session
+
+from data_validation.stats_val import UserStatsResponse
+from data_validation.team_val import TeamResponse
+from data_validation.user_val import UserResponse
+from models import Prediction, User
+from data_validation.leaderboard_val import LeaderboardResponse
+
+from database import get_db
+from dependancies import get_current_user
+
+
 
 
 router = APIRouter(prefix="/api/leaderboard", tags=['Leaderboard'])
-@router.get("/global")
-def get_global_leaderboard():
-    pass
+@router.get("/global", response_model=List[LeaderboardResponse])
+def get_global_leaderboard(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    users = db.query(User).all()
+    stats_by_user = get_bulk_prediction_stats(db)
+
+    leaderboard: List[LeaderboardResponse] = []
+    for user in users:
+        
+        stats = stats_by_user.get(user.id, {
+            "number_predictions": 0,
+            "number_correct_result_predictions": 0,
+            "number_correct_score_predictions": 0,
+        })
+
+        number_predictions = stats["number_predictions"]
+        avg_accuracy = (
+            (stats["number_correct_score_predictions"] / number_predictions) * 100
+            if number_predictions else 0
+        )
+        avg_points_per_game = (
+            (user.points / number_predictions)
+            if number_predictions and user.points is not None else 0
+        )
+
+        best_team = TeamResponse(id=1, name="Arsenal", logo_url="logo/url")  # placeholder
+
+        leaderboard.append(
+            LeaderboardResponse(
+                user=UserResponse.model_validate(user),
+                user_stats=UserStatsResponse(
+                    user_id=user.id,
+                    number_predictions=number_predictions,
+                    number_correct_result_predictions=stats["number_correct_result_predictions"],
+                    number_correct_score_predictions=stats["number_correct_score_predictions"],
+                    avg_accuracy=avg_accuracy,
+                    avg_points_per_game=avg_points_per_game,
+                    longest_streak=0,
+                    current_streak=0,
+                    best_week=1,
+                    worst_week=1,
+                    best_team=best_team,
+                    worst_team=best_team,
+                ),
+            )
+        )
+    return leaderboard
 
 @router.get("/national")
-def get_global_leaderboard():
+def get_national_leaderboard(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     pass
 
 @router.get("/group/{group_id}")
-def get_global_leaderboard(group_id: int):
+def get_group_leaderboard(group_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     pass
 
 
+def get_all_prediction_stats(db: Session) -> dict[int, dict]:
+    ## Calculates predictions stats for every person in users.
+    rows = (
+        db.query(
+            Prediction.user_id,
+            func.count(Prediction.id).label("number_predictions"),
+            func.sum(
+                case((Prediction.is_correct_result == 1, 1), else_=0)
+            ).label("number_correct_result_predictions"),
+            func.sum(
+                case((Prediction.is_correct_score == 1, 1), else_=0)
+            ).label("number_correct_score_predictions"),
+        )
+        .group_by(Prediction.user_id)
+        .all()
+    )
+    return {row.user_id: row._asdict() for row in rows}
+
+
+def get_national_prediction_stats(current_user: User, db: Session) -> dict[int, dict]:
+    ## Calculates predictions stats for every person in users based on the current users nationality.
+    pass
+
+def get_group_prediction_stats(current_user: User, db: Session) -> dict[int, dict]:
+    pass

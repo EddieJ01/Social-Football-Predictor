@@ -15,6 +15,7 @@ import GroupDetail from "./pages/group/GroupDetail"
 import UserProfile from "./pages/user/UserProfile"
 import type { User } from "./types/User"
 import Fixture from "./pages/fixture/Fixture"
+import LeaderboardPage from "./pages/leaderboard/LeaderboardPage"
 
 
 function App() {
@@ -43,6 +44,8 @@ function App() {
 
         <Route path="/profile/me" element={<Profile />}></Route>
         <Route path="/users/:user_id" element={<UserProfile />}></Route>
+
+        <Route path="/leaderboard" element={<LeaderboardPage />}></Route>
 
 
         <Route path="/group/new" element={<CreateGroup />}></Route>
