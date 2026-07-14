@@ -22,6 +22,21 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="users/token")
     response_model=UserResponse, 
     status_code=status.HTTP_201_CREATED)
 def register_new_user(user: UserCreate, db: Session = Depends(get_db)):
+    """Register a new user account.
+
+    Creates a new user account after ensuring the supplied email address does not already exist.
+    This endpoint returns the newly created user profile.
+
+    Args:
+        user: The user payload containing the account registration details.
+        db: Database session used to create the user.
+
+    Returns:
+        UserResponse: The newly registered user.
+
+    Raises:
+        HTTPException: 400 if an account with the supplied email already exists.
+    """
     # 1. Check if user already exists
     existing_user = get_user_by_email(db, email=user.email)
     if existing_user:
@@ -35,6 +50,21 @@ def register_new_user(user: UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/token")
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    """Authenticate a user and return an access token.
+
+    Validates the supplied credentials and, if correct, issues a JWT access token
+    for the authenticated user.
+
+    Args:
+        form_data: The OAuth2 form containing the email/username and password.
+        db: Database session used to retrieve the user.
+
+    Returns:
+        dict: A token response containing the access token, token type, and user payload.
+
+    Raises:
+        HTTPException: 401 if the email or password is incorrect.
+    """
     user = db.query(User).filter(User.email == form_data.username).first()
 
     # 2. Check user existence and password validity
@@ -58,6 +88,21 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
 @router.get("/me", response_model=UserResponse)
 # This tells FastAPI where to redirect the Swagger UI authorization padlock button
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
+    """Get the authenticated user from a bearer token.
+
+    Decodes the JWT access token provided in the Authorization header and returns
+    the matching user record from the database.
+
+    Args:
+        token: The bearer token used to authenticate the request.
+        db: Database session used to query the user.
+
+    Returns:
+        User: The authenticated user associated with the token.
+
+    Raises:
+        HTTPException: 401 if the token is missing, invalid, or references a non-existent user.
+    """
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
@@ -82,6 +127,22 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
 
 @router.get("/{user_id}", response_model=UserResponse)
 def get_user(user_id, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Get a user by their ID.
+
+    Retrieves a specific user profile for the supplied user ID. Access is
+    currently not restricted beyond existence checks.
+
+    Args:
+        user_id: The ID of the user to retrieve.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query the user.
+
+    Returns:
+        UserResponse: The requested user profile.
+
+    Raises:
+        HTTPException: 404 if no user with the supplied ID exists.
+    """
     exception = HTTPException(
         status_code=status.HTTP_404_NOT_FOUND,
         detail="User not found",
@@ -99,6 +160,20 @@ def get_user(user_id, current_user: User = Depends(get_current_user), db: Sessio
 
 @router.get("/all", response_model=List[UserResponse])
 def get_all_users(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
+    """Get all registered users.
+
+    Returns every user in the database for the authenticated request context.
+
+    Args:
+        token: The bearer token used to authenticate the request.
+        db: Database session used to query users.
+
+    Returns:
+        List[UserResponse]: A list of all registered users.
+
+    Raises:
+        HTTPException: 401 if the provided token is invalid or missing.
+    """
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
