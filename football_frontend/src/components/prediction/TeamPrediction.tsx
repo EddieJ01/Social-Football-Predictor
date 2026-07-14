@@ -3,7 +3,6 @@ import PredictionInput from "../input/PredictionInput";
 
 function TeamPrediction({ className, prediction, setPrediction, teamLogo, teamName, isHome }) {
 
-    console.log(teamLogo)
     return (
         (isHome) ? (
             <div

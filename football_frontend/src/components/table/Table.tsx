@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import type { TeamStats } from "../../types/Team";
+import type { Prediction } from "../../types/Predictions";
 
 // LEADERBOARD TABLE COMPONENT
 
@@ -43,7 +44,12 @@ export function TableRowLeaderboard({
     );
 }
 
-export function TableRowPredictions({ prediction }) {
+interface tableRowPredictionProps {
+    prediction: Prediction;
+}
+
+
+export function TableRowPredictions({ prediction }: tableRowPredictionProps) {
     const date = dayjs(prediction.fixture.kickoff_date).format("DD MMMM YYYY");
 
     return (
@@ -80,18 +86,21 @@ export function TableRowLive({ team }: tableRowProps) {
     );
 }
 
-export function TableHead({ headers }) {
+interface tableHeadProps {
+    headers: string[]
+}
+
+export function TableHead({ headers }: tableHeadProps) {
     return (
         <thead>
             <tr className="border-b border-border">
                 {headers.map((header) => {
                     return (
                         <th className="text-left text-sm text-secondary font-bold uppercase tracking-wide py-2 px-4">
-                            {header}
+                            {header.toUpperCase()}
                         </th>
                     )
                 })}
-
             </tr>
         </thead>
     )

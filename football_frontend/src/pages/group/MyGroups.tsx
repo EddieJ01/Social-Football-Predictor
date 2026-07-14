@@ -8,7 +8,7 @@ function MyGroups() {
 
     const [loading, setLoading] = useState<boolean>(true);
     const [groups, setGroups] = useState<Group[] | null>(null)
-    
+
     async function fetchGroups() {
         const token = localStorage.getItem("token");
         try {
@@ -21,11 +21,10 @@ function MyGroups() {
                 }
             )
 
-            console.log(response.data);
             if (response) {
                 setGroups(response.data);
             }
-        } catch(err) {
+        } catch (err) {
             console.log("Error");
         } finally {
             setLoading(false);
@@ -35,7 +34,7 @@ function MyGroups() {
     useEffect(() => {
         fetchGroups();
     }, [])
-    
+
     return (
         <>
             {loading && (
@@ -45,12 +44,12 @@ function MyGroups() {
                 <>
                     <div className="ml-4 mt-4 text-2xl text-gray-300 font-extrabold">Your Groups</div>
                     {groups.map((group) => (
-                        <GroupSummary key={group.id} group={group}/>
+                        <GroupSummary key={group.id} group={group} />
                     ))}
                 </>
-                
+
             )}
-        </>    
+        </>
     )
 }
 

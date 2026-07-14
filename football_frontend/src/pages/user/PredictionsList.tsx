@@ -1,11 +1,11 @@
-
-
-import './PredictionsList.css'
-
 import { TableHead, TableRowPredictions } from "../../components/table/Table";
 import type { Prediction } from "../../types/Predictions";
 
-function PredictionsList({ predictions }) {
+interface PredictionsListProps {
+    predictions: Prediction[]
+}
+
+function PredictionsList({ predictions }: PredictionsListProps) {
 
     const headers = ["Kickoff", "Home", "Away", "Result", "Prediction"]
 
@@ -30,13 +30,12 @@ function PredictionsList({ predictions }) {
     );
 }
 
+
 interface PredictionItemProps {
     prediction: Prediction;
 }
 
 function PredictionItem({ prediction }: PredictionItemProps) {
-
-
     return (
         <TableRowPredictions prediction={prediction}></TableRowPredictions>
     );

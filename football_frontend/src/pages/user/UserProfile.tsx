@@ -22,9 +22,6 @@ function UserProfile() {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
-    // 5. Async function definition
-    console.log(`user id: ${user_id}`)
-
     async function fetchProfile() {
         try {
             const token = localStorage.getItem("token")
