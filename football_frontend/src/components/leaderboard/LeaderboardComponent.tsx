@@ -4,15 +4,13 @@ import { TableHead, TableRowLeaderboard } from '../table/Table';
 
 import type { Leaderboard } from '../../types/Leaderboard';
 
-
 interface LeaderboardProps {
     leaderboardStats: Leaderboard[]
 }
 
-function Leaderboard({ leaderboardStats }: LeaderboardProps) {
+function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
 
     const navigate = useNavigate();
-
     const headers = ["Name", "Username", "Num Predictions", "Points", "Avg Accuracy", "Correct Results", "Correct Scores", "Current Streak"];
 
     return (
@@ -23,8 +21,6 @@ function Leaderboard({ leaderboardStats }: LeaderboardProps) {
                     {leaderboardStats.map((row) => {
                         const user = row.user;
                         const stats = row.user_stats;
-
-                        console.log(stats)
 
                         return (
 
@@ -49,4 +45,4 @@ function Leaderboard({ leaderboardStats }: LeaderboardProps) {
     );
 }
 
-export default Leaderboard;
+export default LeaderboardComponent;

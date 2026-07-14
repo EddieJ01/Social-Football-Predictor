@@ -8,3 +8,13 @@ export interface Group {
     owner: User
     members: User[]
 }
+
+interface GroupMemberInput {
+    user_id: number;
+}
+
+export interface GroupCreate {
+    name: string;
+    description: string;
+    initial_members: GroupMemberInput[];
+}

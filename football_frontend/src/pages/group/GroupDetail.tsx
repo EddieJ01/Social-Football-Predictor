@@ -5,7 +5,7 @@ import axios from "axios";
 import type { Group } from "../../types/Groups";
 import type { UserStats } from "../../types/Stats";
 
-import Leaderboard from "../../components/leaderboard/Leaderboard";
+import Leaderboard from "../../components/leaderboard/LeaderboardComponent";
 
 import { sortByPoints } from "../../utils/leaderboard";
 

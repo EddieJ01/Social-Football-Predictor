@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from data_validation.stats_val import UserStatsResponse
 from data_validation.team_val import TeamResponse
 from data_validation.user_val import UserResponse
-from models import GroupMembership, Prediction, User
+from models import GroupMembership, Prediction, Team, User
 from data_validation.leaderboard_val import LeaderboardResponse
 
 from database import get_db
@@ -44,7 +44,7 @@ def get_global_leaderboard(
             if number_predictions and user.points is not None else 0
         )
 
-        best_team = TeamResponse(id=1, name="Arsenal", logo_url="logo/url")  # placeholder
+        best_team = db.query(Team).first()  # placeholder
 
         leaderboard.append(
             LeaderboardResponse(
@@ -91,7 +91,7 @@ def get_national_leaderboard(current_user: User = Depends(get_current_user), db:
             if number_predictions and user.points is not None else 0
         )
 
-        best_team = TeamResponse(id=1, name="Arsenal", logo_url="logo/url")  # placeholder
+        best_team = db.query(Team).first()  # placeholder
 
         leaderboard.append(
             LeaderboardResponse(
@@ -145,7 +145,7 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
             if number_predictions and user.points is not None else 0
         )
 
-        best_team = TeamResponse(id=1, name="Arsenal", logo_url="logo/url")  # placeholder
+        best_team = db.query(Team).first()  # placeholder
 
         leaderboard.append(
             LeaderboardResponse(

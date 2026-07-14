@@ -1,62 +1,73 @@
 import { Globe, Flag, UsersRound } from "lucide-react";
-
-import Leaderboard from "./Leaderboard";
 import { useEffect, useState } from "react";
-import type { Group } from "../../types/Groups";
-import axios from "axios";
 
+import type { Group } from "../../types/Groups";
+import type { Leaderboard } from "../../types/Leaderboard";
+
+import { getCurrentUserGroups } from "../../api/groupService";
+import { getGlobalLeaderboard, getGroupLeaderboard, getNationalLeaderboard } from "../../api/leaderboardService";
+
+import LeaderboardComponent from "./LeaderboardComponent";
 
 function LeaderboardRank() {
 
-    const [scope, setScope] = useState<"global" | "national" | "leagues" | null>(null);
+    const [scope, setScope] = useState<"global" | "national" | "group" | null>(null);
+
     const [userGroups, setUserGroups] = useState<Group[]>([]);
+    const [leaderboardData, setLeaderboardData] = useState<Leaderboard | null>(null);
     const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
     const [dropdownOpen, setDropdownOpen] = useState(false);
-    const [leaderboardData, setLeaderboardData] = useState(null);
-    const [leaderboardLoading, setLeaderboardLoading] = useState(false);
 
-    async function fetchUserGroups() {
-        const token = localStorage.getItem("token");
-        try {
-            const response = await axios.get("/api/groups/me", {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            setUserGroups(response.data);
-        } catch (err) {
-            console.log("Request error");
-        }
-    }
+    const [leaderboardLoading, setLeaderboardLoading] = useState(true);
+    const [userGroupsLoading, setUserGroupsLoading] = useState(true);
 
-    async function fetchLeaderboard() {
-        if (!scope) return;
-        if (scope === "leagues" && !selectedGroupId) return;
+    const [error, setError] = useState<string | null>(null);
 
-        const token = localStorage.getItem("token");
-        setLeaderboardLoading(true);
-        try {
-            let url = "";
-            if (scope === "global") url = "/api/leaderboard/global";
-            if (scope === "national") url = "/api/leaderboard/national";
-            if (scope === "leagues") url = `/api/leaderboard/group/${selectedGroupId}`;
-
-            const response = await axios.get(url, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            setLeaderboardData(response.data);
-        } catch (err) {
-            console.log("Request error");
-        } finally {
-            setLeaderboardLoading(false);
-        }
-    }
 
     useEffect(() => {
-        fetchUserGroups();
+        getCurrentUserGroups()
+            .then((groups) => {
+                setUserGroups(groups)
+            }).catch((err: Error) => {
+                setError(err.message);
+            }).finally(() => {
+                setUserGroupsLoading(false)
+            })
     }, []);
 
     useEffect(() => {
-        fetchLeaderboard();
+        const fetchData = async (): Promise<Leaderboard | undefined> => {
+            switch (scope) {
+                case "global":
+                    return await getGlobalLeaderboard();
+                case "national":
+                    return await getNationalLeaderboard();
+                case "group":
+                    if (selectedGroupId) {
+                        return await getGroupLeaderboard(selectedGroupId);
+                    }
+                    return undefined;
+                case null:
+                    // no scope selected yet; do nothing
+                    return undefined;
+            }
+        };
+        fetchData()
+            .then((leaderboard) => {
+                setLeaderboardData(leaderboard ?? null);
+            })
+            .catch((err: Error) => {
+                setError(err.message);
+            })
+            .finally(() => {
+                setLeaderboardLoading(false);
+            });
     }, [scope, selectedGroupId]);
+
+    const loading = leaderboardLoading || userGroupsLoading;
+
+    if (error) return <div>{error}</div>
+    if (loading) return <div>Loading</div>
 
     return (
         <>
@@ -80,7 +91,7 @@ function LeaderboardRank() {
                     <div
                         className="flex items-center cursor-pointer hover:bg-secondary hover:text-black rounded-full relative"
                         onClick={() => {
-                            setScope("leagues");
+                            setScope("group");
                             setDropdownOpen((prev) => !prev);
                         }}
                     >
@@ -109,7 +120,7 @@ function LeaderboardRank() {
 
                 {leaderboardLoading && <div>Loading leaderboard...</div>}
                 {!leaderboardLoading && leaderboardData && (
-                    <Leaderboard leaderboardStats={leaderboardData} />
+                    <LeaderboardComponent leaderboardStats={leaderboardData} />
                 )}
             </div>
         </>

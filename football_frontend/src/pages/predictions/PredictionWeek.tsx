@@ -1,21 +1,15 @@
-// THIS PAGE IS TO SHOW ALL THE FIXTURES ON A CERTAIN MATCHWEEK
-//  EACH INDIVIDUAL FIXTURE IS ITS OWN FIXTURE COMPONENT
-
-// need to fetch all fixtures and related data for specific matchweek
-// TODO - Update fixtures table to have a matchweek column
-
-// for each returned fixture - map it to a new component
-// For each Fixture component pass a FixtureResponse object prop
-
 import { useEffect, useState } from "react";
-import PredictionCard from "../../components/prediction/PredictionCard";
 
+import PredictionCard from "../../components/prediction/PredictionCard";
+import MatchWeekControl from "../../components/prediction/MatchWeekControl";
 
 import type { Fixture } from "../../types/Fixtures";
-import axios from "axios";
-
-import MatchWeekControl from "../../components/prediction/MatchWeekControl";
 import type { Prediction } from "../../types/Predictions";
+
+import { getCurrentUserMatchweekPredictions } from "../../api/predictionService";
+import { getmatchweekFixtures } from "../../api/fixtureService";
+
+
 
 function PredictionWeek({ matchweek, setMatchweek }) {
 
@@ -29,64 +23,39 @@ function PredictionWeek({ matchweek, setMatchweek }) {
     const [fixturesLoading, setFixturesLoading] = useState<boolean>(true);
 
 
-
     useEffect(() => {
-        const fetchPredictions = async () => {
-            const token = localStorage.getItem("token");
-            if (!token) return;
+        getCurrentUserMatchweekPredictions(matchweek)
+            .then((predictions) => {
+                setPredictions(predictions)
+            }).catch((err: Error) => {
+                setError(err.message)
+            }).finally(() => {
+                setPredictionsLoading(false)
+            })
 
-            const response = await axios.get<Prediction[]>(
-                `/api/predictions/${matchweek}/me`,
-                {
-                    headers: { Authorization: `Bearer ${token}` }
-                }
-            );
-            setPredictions(response.data);
-
-            setPredictionsLoading(false);
-        };
-        fetchPredictions();
-
+        getmatchweekFixtures(matchweek)
+            .then((fixtures) => {
+                setFixtures(fixtures)
+            }).catch((err: Error) => {
+                setError(err.message)
+            }).finally(() => {
+                setFixturesLoading(false)
+            })
     }, [matchweek]);
 
-    useEffect(() => {
-        const fetchFixtures = async () => {
-            try {
-                const token = localStorage.getItem("token");
-                const response = await axios.get(
-                    `/api/fixtures/matchweek/${matchweek}`,
-                    {
-                        headers: { Authorization: `Bearer ${token}` }
-                    }
-                )
-
-
-                setFixtures(response.data);
-            } catch (err) {
-                setError(`Failed to load fixtures for matchweek ${matchweek}`)
-            } finally {
-                setFixturesLoading(false);
-            }
-        }
-        fetchFixtures();
-
-    }, [matchweek])
+    const loading = fixturesLoading || predictionsLoading;
 
     if (error) return <div>{error}</div>
-    if (predictionsLoading && fixturesLoading) {
-        return <div className="loading">Loading</div>;
-    }
+    if (loading) return <div>Loading</div>
 
     return (
         <>
             <MatchWeekControl matchweek={matchweek} setMatchweek={setMatchweek} />
             <div className="grid grid-cols-2 gap-4 items-center max-w-[70%] mx-auto">
-
                 {fixtures.map((fixture) => {
                     const prediction = predictions.find(
                         (p) => p.fixture.id === fixture.id
                     );
-
                     return (
                         <PredictionCard
                             key={fixture.id}
@@ -95,7 +64,6 @@ function PredictionWeek({ matchweek, setMatchweek }) {
                         />
                     );
                 })}
-
             </div>
         </>
     );

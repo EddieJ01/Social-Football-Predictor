@@ -1,9 +1,23 @@
 from fastapi import FastAPI
 from routers import users, teams, predictions, fixtures, points, groups, stats, leaderboard, admin
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI()
+
+
+origins = [
+    "http://localhost:5173",  # React dev server
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.mount("/logos", 
           StaticFiles(directory="data/team_logos"), 

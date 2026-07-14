@@ -1,66 +1,46 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
-
 
 import UserList from "../user/UserList";
 import AuthForm from "../auth/AuthForm";
 import FormInput from "../input/FormInput";
 
+import type { User } from "../../types/User";
+import type { GroupCreate } from "../../types/Groups";
+
+import { getAllUsers } from "../../api/userService";
+import { createGroup } from "../../api/groupService";
 
 function CreateGroup() {
 
-    const [usersAvailable, setUsersAvailable] = useState([]); // Array of users to initially add to new group
-    const [usersSelected, setUsersSelected] = useState([]);
+    const [usersAvailable, setUsersAvailable] = useState<User[]>([]); // Array of users to initially add to new group
+    const [usersSelected, setUsersSelected] = useState<User[]>([]);
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
 
-    async function getAllUsers() { //TODO Change so that the code only gets a subset of users
+    const [error, setError] = useState<string | null>(null);
 
-        try {
-            const token = localStorage.getItem("token");
-            const response = await axios.get(
-                "/api/users/all",
-                {
-                    headers: { Authorization: `Bearer ${token}` }
-                }
-            );
-
-            setUsersAvailable(response.data);
-
-        } catch (err) {
-            console.log("Error");
-        }
-    }
 
     useEffect(() => {
-        getAllUsers();
+        getAllUsers()
+            .then((users) => {
+                setUsersAvailable(users)
+            }).catch((err: Error) => {
+                setError(err.message)
+            })
     }, []);
 
     const handleCreateGroup = async () => {
-
-        const payload = {
+        const payload: GroupCreate = {
             name: name,
             description: description,
             initial_members: usersSelected.map(user => {
-                return {user_id: user.id};
+                return { user_id: user.id };
             })
         };
-
-        console.log(payload)
-        
-        const token = localStorage.getItem("token");
-        const response = await axios.post(
-            "/api/groups/",
-            payload,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
-
-        );
-
+        createGroup(payload)
     }
+
+    if (error) return <div>{error}</div>;
 
     return (
         <>
@@ -83,11 +63,11 @@ function CreateGroup() {
                 <div className="flex justify-start items-start p-5 mt-10">
                     <div className="bg-background w-[400px] max-w-[420px] border border-border shadow-main_card rounded-2xl px-9 py-10">
 
-                        <UserList users={usersSelected} usersSelected={usersSelected} setUsersSelected={setUsersSelected} isAdding={false}/>
+                        <UserList users={usersSelected} usersSelected={usersSelected} setUsersSelected={setUsersSelected} isAdding={false} />
                     </div>
                 </div>
             </div>
-            
+
         </>
     )
 }
