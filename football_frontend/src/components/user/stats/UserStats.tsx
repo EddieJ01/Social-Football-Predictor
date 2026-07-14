@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+
 import type { Team } from "../../../types/Fixtures";
+import type { User } from "../../../types/User";
 
 import StatCard from "./StatCard";
+import { getCurrentUserStats, getUserStats } from "../../../api/statsService";
+
 
 interface StatsType {
     number_predictions: number
@@ -16,38 +19,40 @@ interface StatsType {
     worst_week: number
     best_team: Team
     worst_team: Team
-
 }
 
-function UserStats() {
+interface userStatsProps {
+    user: User | null
+}
+
+function UserStats({ user }: userStatsProps) {
 
     const [stats, setStats] = useState<StatsType | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
 
-    async function getUserStats() {
-        try {
-            const token = localStorage.getItem("token")
-            const response = await axios.get(
-                "/api/stats/me",
-                {
-                    headers: { Authorization: `Bearer ${token}` }
-                }
-            );
-
-            setStats(response.data);
-        } catch (err) {
-            setError("Failed to load profile.");
-        } finally {
-            setLoading(false);
-        }
-    }
-
     useEffect(() => {
-        getUserStats();
+        if (user) {
+            getUserStats(user)
+                .then((userStats) => {
+                    setStats(userStats)
+                }).catch((err: Error) => {
+                    setError(err.message)
+                }).finally(() => {
+                    setLoading(false)
+                })
+        } else {
+            getCurrentUserStats()
+                .then((currentUserStats) => {
+                    setStats(currentUserStats)
+                }).catch((err: Error) => {
+                    setError(err.message)
+                }).finally(() => {
+                    setLoading(false)
+                })
+        }
     }, []);
 
- 
 
     return (
         <div className="min-h-[300px] flex items-center justify-center bg-[#1A1A1A] rounded-lg">

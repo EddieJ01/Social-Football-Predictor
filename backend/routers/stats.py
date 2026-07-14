@@ -57,6 +57,50 @@ def get_current_user_stats(
         worst_team=best_team
     )
 
+
+@router.get("/{user_id}", response_model=UserStatsResponse)
+def get_user_stats(user_id: int, db: Session = Depends(get_db)):
+    """Get statistics for the specified user_id.
+
+    Calculates and returns the current user's prediction performance metrics,
+    including accuracy, average points per game, and summary counts.
+
+    Args:
+        user_id: the id of the user to calculate the stats from
+        db: Database session used to query prediction and team data.
+
+    Returns:
+        UserStatsResponse: The authenticated user's statistical summary.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
+
+    user = db.query(User).filter(User.id == user_id).first()
+
+    ## STATS Calculation
+    stats = UserStats(user, db);
+
+    avg_points_per_game = stats.avg_pts_per_game()
+    avg_accuracy = stats.avg_accuracy()
+
+    best_team = db.query(Team).first()
+    
+    return UserStatsResponse(
+        user_id=user.id,
+        number_predictions=len(stats.predictions),
+        number_correct_result_predictions=len(stats.correct_result_pred),
+        number_correct_score_predictions=len(stats.correct_score_pred),
+        avg_accuracy=avg_accuracy,
+        avg_points_per_game=avg_points_per_game,
+        longest_streak=0,
+        current_streak=0,
+        best_week=1,
+        worst_week=1,
+        best_team=best_team,
+        worst_team=best_team
+    )
+
 @router.get("/{group_id}", response_model=List[UserStatsResponse])
 def get_group_stats(group_id: int,
                     current_user: User = Depends(get_current_user),

@@ -1,7 +1,7 @@
 import axiosInstance from "./axiosInstance";
 
 import type { User } from "../types/User";
-import axios from "axios";
+
 
 export const getCurrentUser = async (): Promise<User> => {
     try {

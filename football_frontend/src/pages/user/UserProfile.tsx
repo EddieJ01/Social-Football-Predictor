@@ -57,7 +57,7 @@ function UserProfile() {
                 </div>
 
                 <div className="flex-1 flex flex-col w-full">
-                    <UserStats />
+                    <UserStats user={user} />
                 </div>
             </div>
 
