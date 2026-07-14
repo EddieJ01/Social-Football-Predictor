@@ -41,7 +41,7 @@ function App() {
         <Route path="/fixture/:fixture_id" element={<Fixture />}></Route>
 
         <Route path="/login" element={<Login setTokenStatus={setTokenStatus} setCurrentUser={setCurrentUser} />}></Route>
-        <Route path="/register" element={<Register setTokenStatus={setTokenStatus} />}></Route>
+        <Route path="/register" element={<Register setTokenStatus={setTokenStatus} setCurrentUser={setCurrentUser} />}></Route>
 
         <Route path="/profile/me" element={<Profile />}></Route>
         <Route path="/users/:user_id" element={<UserProfile />}></Route>

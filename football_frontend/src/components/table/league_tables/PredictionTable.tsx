@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
+
 import type { TeamStats } from "../../../types/Team";
+
 import { TableHead, TableRowLive } from "../Table";
-import axios from "axios";
+
+import { getPredictedStandings } from "../../../api/teamService";
 
 
 
@@ -9,29 +12,27 @@ import axios from "axios";
 function PredictionTable() {
     const headers = ["Pos", "Team", "Pl", "W", "D", "L", "GF", "GA", "GD", "Pts"]
 
-    // call endpoint to get LIVE results data
-    const [predictedStandings, setPredictedStandings] = useState<TeamStats[] | null>(null)
-    const [teamsLoading, setTeamsLoading] = useState(true);
 
+    const [predictedStandings, setPredictedStandings] = useState<TeamStats[] | null>(null)
+
+    const [teamsLoading, setTeamsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null)
 
     useEffect(() => {
-        const fetchPredictedStandings = async () => {
-            const token = localStorage.getItem("token");
-            const response = await axios.get<TeamStats[]>(
-                `/api/teams/predicted/me`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
-            setPredictedStandings(response.data);
-            setTeamsLoading(false);
-        };
-        fetchPredictedStandings();
+        getPredictedStandings()
+            .then((standings) => {
+                setPredictedStandings(standings)
+            }).catch((err: Error) => {
+                setError(err.message)
+            }).finally(() => {
+                setTeamsLoading(false)
+            })
     }, [])
 
-    // CALL ENDPOINT TO get teams but with predicted results.
+    if (teamsLoading) return <div>Loading</div>
+    if (error) return <div>{error}</div>
+
+
     return (
         <div className="flex flex-col flex-1 items-center 
         bg-surface border border-border rounded-2xl shadow-custom 

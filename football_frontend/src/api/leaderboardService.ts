@@ -2,9 +2,9 @@ import type { Leaderboard } from "../types/Leaderboard";
 import axiosInstance from "./axiosInstance";
 
 
-export const getGlobalLeaderboard = async (): Promise<Leaderboard> => {
+export const getGlobalLeaderboard = async (): Promise<Leaderboard[]> => {
     try {
-        const response = await axiosInstance.get<Leaderboard>(
+        const response = await axiosInstance.get<Leaderboard[]>(
             `/api/leaderboard/global`
         );
         return response.data;
@@ -14,9 +14,9 @@ export const getGlobalLeaderboard = async (): Promise<Leaderboard> => {
     }
 }
 
-export const getNationalLeaderboard = async (): Promise<Leaderboard> => {
+export const getNationalLeaderboard = async (): Promise<Leaderboard[]> => {
     try {
-        const response = await axiosInstance.get<Leaderboard>(
+        const response = await axiosInstance.get<Leaderboard[]>(
             `/api/leaderboard/national`
         );
         return response.data;
@@ -26,9 +26,9 @@ export const getNationalLeaderboard = async (): Promise<Leaderboard> => {
     }
 }
 
-export const getGroupLeaderboard = async (group_id: number): Promise<Leaderboard> => {
+export const getGroupLeaderboard = async (group_id: number): Promise<Leaderboard[]> => {
     try {
-        const response = await axiosInstance.get<Leaderboard>(
+        const response = await axiosInstance.get<Leaderboard[]>(
             `/api/leaderboard/group/${group_id}`
         );
         return response.data;

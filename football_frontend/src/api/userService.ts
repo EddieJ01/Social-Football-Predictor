@@ -1,6 +1,6 @@
 import axiosInstance from "./axiosInstance";
 
-import type { User } from "../types/User";
+import type { RegisterUser, User } from "../types/User";
 
 
 export const getCurrentUser = async (): Promise<User> => {
@@ -33,6 +33,36 @@ export const getAllUsers = async (): Promise<User[]> => {
     try {
         const response = await axiosInstance.get<User[]>(
             "/api/users/all"
+        );
+
+        return response.data;
+
+    } catch (error) {
+        throw new Error('Unexpected error fetching users');
+    }
+}
+
+export const loginUser = async (payload: URLSearchParams) => {
+    try {
+        const response = await axiosInstance.post(
+            "/api/users/token",
+            payload,
+            { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
+        );
+
+        return response.data;
+
+    } catch (error) {
+        throw new Error('Unexpected error fetching users');
+    }
+}
+
+export const registerUser = async (payload: RegisterUser): Promise<User> => {
+
+    try {
+        const response = await axiosInstance.post(
+            "/api/users/",
+            payload
         );
 
         return response.data;

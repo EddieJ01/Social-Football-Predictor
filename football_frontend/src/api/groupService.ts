@@ -27,3 +27,15 @@ export const getCurrentUserGroups = async (): Promise<Group[]> => {
         throw new Error('Unexpected error fetching user predictions');
     }
 }
+
+export const getGroup = async (group_id: number): Promise<Group> => {
+    try {
+        const response = await axiosInstance.get<Group>(
+            `/api/groups/${group_id}`
+        );
+
+        return response.data;
+    } catch (error) {
+        throw new Error('Unexpected error fetching user predictions');
+    }
+}

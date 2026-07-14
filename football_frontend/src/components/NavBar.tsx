@@ -1,8 +1,9 @@
 import { Link, useNavigate } from 'react-router';
-import type { User } from '../types/User';
 import { useEffect, useRef, useState } from 'react';
-import axios from 'axios';
 
+import { getCurrentUser } from '../api/userService';
+
+import type { User } from '../types/User';
 
 
 function NavBar(
@@ -19,9 +20,18 @@ function NavBar(
     const [isOpen, setIsOpen] = useState(false);
 
     const [currentUser, setCurrentUser] = useState<User | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
     const menuRef = useRef<HTMLDivElement>(null);
 
+    useEffect(() => {
+        getCurrentUser()
+            .then((user) => {
+                setCurrentUser(user)
+            }).catch((err: Error) => {
+                setError(err.message)
+            })
+    }, [])
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
@@ -40,22 +50,9 @@ function NavBar(
         navigate('/');
     };
 
-    useEffect(() => {
-        const token = localStorage.getItem("token");
-        const getCurrentUser = async () => {
-            const response = await axios.get(
-                "/api/users/me",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            )
-            setCurrentUser(response.data);
-        }
-        getCurrentUser();
-    }, [])
 
+
+    if (error) return <div>{error}</div>
 
     return (
         <>

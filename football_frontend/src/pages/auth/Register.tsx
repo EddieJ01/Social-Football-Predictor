@@ -6,8 +6,12 @@ import AuthForm from '../../components/auth/AuthForm';
 import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
 import CountrySelect from '../../components/auth/CountrySelect';
+import { loginUser, registerUser } from '../../api/userService';
+import type { RegisterUser } from '../../types/User';
 
-function Register({ setTokenStatus }) {
+
+
+function Register({ setTokenStatus, setCurrentUser }) {
 
 
     const [name, setName] = useState("");
@@ -17,56 +21,52 @@ function Register({ setTokenStatus }) {
     const [countryCode, setCountryCode] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("")
 
+    const [error, setError] = useState<string | null>(null);
+
 
     const navigate = useNavigate();
 
     const handleRegisterForm = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+        const payload: RegisterUser = {
+            email: email,
+            name: name,
+            password: password,
+            username: username,
+            country_code: countryCode
+        }
         try {
 
-            const signUpResponse = await axios.post(
-                "/api/users/",
-                {
-                    email: email,
-                    name: name,
-                    password: password,
-                    username: username,
-                    country_code: countryCode
-                }
-            );
+            const registerResponse = await registerUser(payload);
 
             // Sign up successful, log user in and redirect to profile page
             const formData = new URLSearchParams();
             formData.append("username", email); //OAUTH2 expects a "username" parameter - which email is used for
             formData.append("password", password);
 
+            try {
+                const response = await loginUser(formData);
+                const token = response.access_token;
+                localStorage.setItem("token", token);
+                setTokenStatus(true);
+                setCurrentUser(response.user);
+                navigate('/profile');
+            } catch (err) {
+                setError((err as Error).message);
+                setTokenStatus(false);
+            }
+        } catch (err) {
+            setError((err as Error).message)
+            setTokenStatus(false);
+        }
+    }
 
-            const loginResponse = await axios.post(
-                "api/users/token",
-                formData,
-                { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
-            );
+    if (error) return <div>{error}</div>
 
-            // Save the JWT token securely in the browser
-            const token = loginResponse.data.access_token;
-            localStorage.setItem("token", token);
-            setTokenStatus(true);
-
-            navigate("/profile")
-
-
-        } catch (error: any) {
-            console.error(error);
-            const errorMsg = error.response?.data?.detail || "Invalid credentials";
-
-        };
-
-    };
 
     return (
         <>
-
             <AuthForm
                 title="Create Account"
                 subtitle="To get started"

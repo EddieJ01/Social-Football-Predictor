@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
+
 import type { TeamStats } from "../../../types/Team";
+
 import { TableHead, TableRowLive } from "../Table";
-import axios from "axios";
+
+import { getLivePLTableStandings } from "../../../api/teamService";
 
 
 
@@ -11,19 +14,23 @@ function LivePLTable() {
 
     // call endpoint to get LIVE results data
     const [teamsLiveStandings, setTeamsLiveStandings] = useState<TeamStats[] | null>(null)
-    const [teamsLoading, setTeamsLoading] = useState(true);
 
+    const [teamsLoading, setTeamsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null)
 
     useEffect(() => {
-        const fetchLiveTeamStandings = async () => {
-            const response = await axios.get<TeamStats[]>(
-                `/api/teams/teams`
-            );
-            setTeamsLiveStandings(response.data);
-            setTeamsLoading(false);
-        };
-        fetchLiveTeamStandings();
+        getLivePLTableStandings()
+            .then((standings) => {
+                setTeamsLiveStandings(standings)
+            }).catch((err: Error) => {
+                setError(err.message)
+            }).finally(() => {
+                setTeamsLoading(false)
+            })
     }, [])
+
+    if (teamsLoading) return <div>Loading</div>
+    if (error) return <div>{error}</div>
 
     return (
         <div className="flex flex-col flex-1 items-center 

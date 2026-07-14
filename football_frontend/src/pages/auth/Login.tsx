@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
 import axios from 'axios';
@@ -9,42 +9,38 @@ import { Link } from 'react-router';
 import AuthForm from '../../components/auth/AuthForm';
 import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
+import { loginUser } from '../../api/userService';
 
 function Login({ setTokenStatus, setCurrentUser }) {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+    const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
 
     const handleLoginAttempt = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        const formData = new URLSearchParams();
+        formData.append("username", email);
+        formData.append("password", password);
+
         try {
-            const formData = new URLSearchParams();
-            formData.append("username", email);
-            formData.append("password", password);
-
-            const response = await axios.post(
-                "api/users/token", // Match your exact backend route prefix!
-                formData,
-                { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
-            );
-
-            // Save the JWT token securely in the browser
-            const token = response.data.access_token;
+            const response = await loginUser(formData);
+            const token = response.access_token;
             localStorage.setItem("token", token);
-
             setTokenStatus(true);
-            
-            setCurrentUser(response.data.user);
+            setCurrentUser(response.user);
             navigate('/profile');
-
-        } catch (error: any) {
-            console.error(error);
-            const errorMsg = error.response?.data?.detail || "Invalid credentials";
+        } catch (err) {
+            setError((err as Error).message);
             setTokenStatus(false);
+
         }
-    };
+    }
+
+    if (error) return <div>{error}</div>
 
     return (
         <AuthForm

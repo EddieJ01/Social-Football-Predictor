@@ -12,6 +12,7 @@ import UserStats from "../../components/user/stats/UserStats";
 
 import type { User } from "../../types/User";
 import ProfileSummary from "../../components/user/ProfileSummary";
+import { getSpecificUser } from "../../api/userService";
 
 
 // 3. Component function
@@ -22,27 +23,18 @@ function UserProfile() {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
-    async function fetchProfile() {
-        try {
-            const token = localStorage.getItem("token")
-            const response = await axios.get(
-                `/api/users/${user_id}`,
-                {
-                    headers: { Authorization: `Bearer ${token}` }
-                }
-            );
 
-            setUser(response.data);
-        } catch (err) {
-            setError("Failed to load profile.");
-        } finally {
-            setLoading(false);
-        }
-    }
 
     // 6. Effect hook to trigger the call
     useEffect(() => {
-        fetchProfile();
+        getSpecificUser(parseInt(user_id))
+            .then((user) => {
+                setUser(user)
+            }).catch((err: Error) => {
+                setError(err.message)
+            }).finally(() => {
+                setLoading(false)
+            })
     }, []);
 
     // 7. Conditional rendering based on state
