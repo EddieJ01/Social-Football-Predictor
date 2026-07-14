@@ -14,20 +14,35 @@ from database import get_db
 from dependancies import get_current_user
 
 
-
-
 router = APIRouter(prefix="/api/leaderboard", tags=['Leaderboard'])
+
+
 @router.get("/global", response_model=List[LeaderboardResponse])
 def get_global_leaderboard(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Get the global leaderboard.
+
+    Aggregates prediction statistics for all users and returns a leaderboard
+    containing each user's profile and performance summary.
+
+    Args:
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query users and predictions.
+
+    Returns:
+        List[LeaderboardResponse]: A list of leaderboard entries for all users.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
     users = db.query(User).all()
     stats_by_user = get_all_prediction_stats(db)
 
     leaderboard: List[LeaderboardResponse] = []
     for user in users:
-        
+
         stats = stats_by_user.get(user.id, {
             "number_predictions": 0,
             "number_correct_result_predictions": 0,
@@ -67,14 +82,30 @@ def get_global_leaderboard(
         )
     return leaderboard
 
+
 @router.get("/national")
 def get_national_leaderboard(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Get the national leaderboard for the authenticated user's country.
+
+    Retrieves leaderboard entries for users who share the same country code as
+    the current user and includes their prediction statistics.
+
+    Args:
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query users and predictions.
+
+    Returns:
+        List[LeaderboardResponse]: A list of leaderboard entries for users in the same country.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
     users = db.query(User).filter(User.country_code == current_user.country_code).all()
     stats_by_user = get_national_prediction_stats(current_user, db)
 
     leaderboard: List[LeaderboardResponse] = []
     for user in users:
-        
+
         stats = stats_by_user.get(user.id, {
             "number_predictions": 0,
             "number_correct_result_predictions": 0,
@@ -114,21 +145,36 @@ def get_national_leaderboard(current_user: User = Depends(get_current_user), db:
         )
     return leaderboard
 
+
 @router.get("/group/{group_id}")
 def get_group_leaderboard(group_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    
+    """Get the leaderboard for a specific group.
+
+    Returns leaderboard entries for users who belong to the supplied group,
+    along with their prediction statistics.
+
+    Args:
+        group_id: The ID of the group whose leaderboard should be retrieved.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query users and predictions.
+
+    Returns:
+        List[LeaderboardResponse]: A list of leaderboard entries for the specified group.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
     users = db.query(User).join(
         GroupMembership, GroupMembership.user_id == User.id
     ).filter(
         GroupMembership.group_id == group_id
     ).all()
-    
-    
+
     stats_by_user = get_group_prediction_stats(current_user, group_id, db)
 
     leaderboard: List[LeaderboardResponse] = []
     for user in users:
-        
+
         stats = stats_by_user.get(user.id, {
             "number_predictions": 0,
             "number_correct_result_predictions": 0,
@@ -170,7 +216,17 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
 
 
 def get_all_prediction_stats(db: Session) -> dict[int, dict]:
-    ## Calculates predictions stats for every person in users.
+    """Calculate prediction statistics for all users.
+
+    Aggregates prediction counts and correctness totals for every user in the
+    database.
+
+    Args:
+        db: Database session used to query prediction data.
+
+    Returns:
+        dict[int, dict]: A mapping of user IDs to their aggregated prediction statistics.
+    """
     rows = (
         db.query(
             Prediction.user_id,
@@ -189,9 +245,17 @@ def get_all_prediction_stats(db: Session) -> dict[int, dict]:
 
 
 def get_national_prediction_stats(current_user: User, db: Session) -> dict[int, dict]:
-    """
-    Calculates prediction stats for every user who shares
-    current_user's country_code.
+    """Calculate prediction statistics for users in the same country.
+
+    Aggregates prediction counts and correctness totals for every user whose
+    country code matches the authenticated user's country code.
+
+    Args:
+        current_user: The currently authenticated user whose country code is used to filter users.
+        db: Database session used to query prediction data.
+
+    Returns:
+        dict[int, dict]: A mapping of user IDs to their aggregated prediction statistics.
     """
     rows = (
         db.query(
@@ -213,8 +277,18 @@ def get_national_prediction_stats(current_user: User, db: Session) -> dict[int, 
 
 
 def get_group_prediction_stats(current_user: User, group_id: int, db: Session) -> dict[int, dict]:
-    """
-    Calculates prediction stats for every user in group_id
+    """Calculate prediction statistics for users in a specific group.
+
+    Aggregates prediction counts and correctness totals for users associated
+    with the supplied group context.
+
+    Args:
+        current_user: The currently authenticated user, resolved via dependency injection.
+        group_id: The ID of the group whose users should be included in the statistics.
+        db: Database session used to query prediction data.
+
+    Returns:
+        dict[int, dict]: A mapping of user IDs to their aggregated prediction statistics.
     """
     rows = (
         db.query(
