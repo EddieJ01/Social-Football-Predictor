@@ -13,8 +13,8 @@ class UserStatsResponse(BaseModel):
     current_streak: int
     best_week: int | None
     worst_week: int | None
-    best_team: TeamResponse
-    worst_team: TeamResponse
+    best_team: TeamResponse | None = None
+    worst_team: TeamResponse | None = None
 
     model_config = ConfigDict(from_attributes=True)
 

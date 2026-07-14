@@ -176,14 +176,14 @@ class UserStats():
 
         return merged
 
-    def best_team(self):
+    def best_team(self) -> Team | None: 
         stats = self._team_points()
         if not stats:
             return None
         team_id = max(stats, key=lambda t: stats[t]["points"])
         return self.db.query(Team).filter(Team.id == team_id).first()
 
-    def worst_team(self):
+    def worst_team(self) -> Team | None:
         stats = self._team_points()
         if not stats:
             return None

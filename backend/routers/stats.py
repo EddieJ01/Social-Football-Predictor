@@ -39,8 +39,6 @@ def get_current_user_stats(
 
     avg_points_per_game = stats.avg_pts_per_game()
     avg_accuracy = stats.avg_accuracy()
-
-    best_team = db.query(Team).first()
     
     return UserStatsResponse(
         user_id=current_user.id,
