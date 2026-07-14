@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getCurrentUser } from '../api/userService';
 
 import type { User } from '../types/User';
+import LoadingScreen from './ux/LoadingScreen';
 
 
 function NavBar(
@@ -23,14 +24,19 @@ function NavBar(
     const [error, setError] = useState<string | null>(null);
 
     const menuRef = useRef<HTMLDivElement>(null);
+    const [userLoading, setUserLoading] = useState(true);
 
     useEffect(() => {
-        getCurrentUser()
-            .then((user) => {
-                setCurrentUser(user)
-            }).catch((err: Error) => {
-                setError(err.message)
-            })
+        if (loggedIn) {
+            getCurrentUser()
+                .then((user) => {
+                    setCurrentUser(user)
+                }).catch((err: Error) => {
+                    setError(err.message)
+                }).finally(() => {
+                    setUserLoading(false)
+                })
+        }
     }, [])
 
     useEffect(() => {
@@ -50,9 +56,8 @@ function NavBar(
         navigate('/');
     };
 
-
-
     if (error) return <div>{error}</div>
+    if (userLoading && loggedIn) return <LoadingScreen />
 
     return (
         <>

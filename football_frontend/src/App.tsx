@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import NavBar from "./components/NavBar"
 
@@ -17,6 +17,8 @@ import type { User } from "./types/User"
 import Fixture from "./pages/fixture/Fixture"
 import LeaderboardPage from "./pages/leaderboard/LeaderboardPage"
 import TablesPage from "./pages/tables/TablesPage"
+import { getCurrentUser } from "./api/userService"
+import LoadingScreen from "./components/ux/LoadingScreen"
 
 
 function App() {
@@ -27,13 +29,29 @@ function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(null)
   const [matchweek, setMatchweek] = useState(1); // TODO CHANGE default to current week
 
+  const [error, setError] = useState<string | null>(null);
+  const [userLoading, setUserLoading] = useState(true)
 
+  useEffect(() => {
+    if (tokenStatus) {
+      getCurrentUser()
+        .then((user) => {
+          setCurrentUser(user)
+        }).catch((err: Error) => {
+          setError(err.message)
+        }).finally(() => {
+          setUserLoading(false)
+        })
+    }
+  }, [])
+
+  if (error) return <div>{error}</div>
+  if (userLoading && tokenStatus) return <LoadingScreen />
 
 
   return (
     <>
-
-      <NavBar loggedIn={tokenStatus} setTokenStatus={setTokenStatus} user={currentUser} />
+      <NavBar loggedIn={tokenStatus} setTokenStatus={setTokenStatus} />
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
 

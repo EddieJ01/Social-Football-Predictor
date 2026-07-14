@@ -51,7 +51,7 @@ function Register({ setTokenStatus, setCurrentUser }) {
                 localStorage.setItem("token", token);
                 setTokenStatus(true);
                 setCurrentUser(response.user);
-                navigate('/profile');
+                navigate('/profile/me');
             } catch (err) {
                 setError((err as Error).message);
                 setTokenStatus(false);
