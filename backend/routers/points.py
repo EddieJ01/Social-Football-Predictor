@@ -10,11 +10,28 @@ from dependancies import get_current_user
 from data_validation.user_val import UserResponse
 
 router = APIRouter(prefix="/api/points", tags=['Points'])
+
 @router.put("/update/{matchweek}")
 def update_points(matchweek: int,
                    current_user: User = Depends(get_current_user),
                    db: Session = Depends(get_db)):
+    """Update a user's points for a specific matchweek.
 
+    Calculates points earned by the authenticated user for all predictions
+    linked to the supplied matchweek by comparing each prediction to its
+    corresponding fixture result.
+
+    Args:
+        matchweek: The matchweek number whose predictions should be evaluated.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query predictions and fixtures.
+
+    Returns:
+        int: The updated total points for the authenticated user.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
     predictions = (
         db.query(Prediction)
         .join(Fixture, Prediction.fixture_id == Fixture.id)
@@ -38,9 +55,10 @@ def update_points(matchweek: int,
             points_earned += 5
         elif prediction.is_correct_result:
             points_earned += 3
-        else: 
+        else:
             points_earned += 0
-    current_user.points += points_earned # type: ignore
+
+    current_user.points += points_earned  # type: ignore
     db.commit()
     db.refresh(current_user)
     return current_user.points
