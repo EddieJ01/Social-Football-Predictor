@@ -1,5 +1,6 @@
 import { Trophy } from "lucide-react";
 import type { User } from "../../types/User";
+import LoadingScreen from "../ux/LoadingScreen";
 
 
 interface ProfileSummaryProps {
@@ -8,7 +9,7 @@ interface ProfileSummaryProps {
 
 function ProfileSummary({ user }: ProfileSummaryProps) {
 
-    if (!user) return <div>Loading...</div>;
+    if (!user) return <LoadingScreen />
     return (
         <>
             <div className="flex justify-between items-center

@@ -9,6 +9,7 @@ import LeaderboardComponent from "../../components/leaderboard/LeaderboardCompon
 import { sortByPoints } from "../../utils/leaderboard";
 import { getGroup } from "../../api/groupService";
 import { getGroupLeaderboard } from "../../api/leaderboardService";
+import LoadingScreen from "../../components/ux/LoadingScreen";
 
 function GroupDetail() {
 
@@ -51,7 +52,7 @@ function GroupDetail() {
     const leaderboard = group ? sortByPoints(group.members) : [];
     const leader = leaderboard[0] ?? null;
 
-    if (loading) return <div>Loading</div>
+    if (loading) return <LoadingScreen />
     if (error) return <div>{error}</div>
 
 

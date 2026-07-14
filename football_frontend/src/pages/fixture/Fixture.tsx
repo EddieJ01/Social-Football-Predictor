@@ -9,6 +9,7 @@ import { getFixture } from "../../api/fixtureService";
 
 import type { Prediction, predictionCreate } from "../../types/Predictions";
 import type { Fixture } from "../../types/Fixtures";
+import LoadingScreen from "../../components/ux/LoadingScreen";
 
 function Fixture() {
 
@@ -86,7 +87,7 @@ function Fixture() {
     const loading = fixtureLoading || predictionLoading;
 
     // 7. Conditional rendering based on state
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <LoadingScreen />
     if (error) return <div>{error}</div>;
 
     return (

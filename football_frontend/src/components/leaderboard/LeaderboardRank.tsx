@@ -8,6 +8,7 @@ import { getCurrentUserGroups } from "../../api/groupService";
 import { getGlobalLeaderboard, getGroupLeaderboard, getNationalLeaderboard } from "../../api/leaderboardService";
 
 import LeaderboardComponent from "./LeaderboardComponent";
+import LoadingScreen from "../ux/LoadingScreen";
 
 function LeaderboardRank() {
 
@@ -67,7 +68,7 @@ function LeaderboardRank() {
     const loading = leaderboardLoading || userGroupsLoading;
 
     if (error) return <div>{error}</div>
-    if (loading) return <div>Loading</div>
+    if (loading) return <LoadingScreen />
 
     return (
         <>

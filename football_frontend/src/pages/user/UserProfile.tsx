@@ -13,6 +13,7 @@ import UserStats from "../../components/user/stats/UserStats";
 import type { User } from "../../types/User";
 import ProfileSummary from "../../components/user/ProfileSummary";
 import { getSpecificUser } from "../../api/userService";
+import LoadingScreen from "../../components/ux/LoadingScreen";
 
 
 // 3. Component function
@@ -38,7 +39,7 @@ function UserProfile() {
     }, []);
 
     // 7. Conditional rendering based on state
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <LoadingScreen />;
     if (error) return <div>{error}</div>;
 
     return (

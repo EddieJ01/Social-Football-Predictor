@@ -5,6 +5,7 @@ import GroupSummary from "../../components/group/GroupSummary";
 import type { Group } from "../../types/Groups";
 
 import { getCurrentUserGroups } from "../../api/groupService";
+import LoadingScreen from "../../components/ux/LoadingScreen";
 
 
 function MyGroups() {
@@ -30,7 +31,7 @@ function MyGroups() {
     return (
         <>
             {loading && (
-                <div className="h-10 w-10 rounded-full border-4 border-white/20 border-t-yellow-400 animate-spin" />
+                <LoadingScreen />
             )}
             {!loading && (
                 <>

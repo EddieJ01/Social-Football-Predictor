@@ -5,6 +5,7 @@ import type { TeamStats } from "../../../types/Team";
 import { TableHead, TableRowLive } from "../Table";
 
 import { getLivePLTableStandings } from "../../../api/teamService";
+import LoadingScreen from "../../ux/LoadingScreen";
 
 
 
@@ -29,7 +30,7 @@ function LivePLTable() {
             })
     }, [])
 
-    if (teamsLoading) return <div>Loading</div>
+    if (teamsLoading) return <LoadingScreen />
     if (error) return <div>{error}</div>
 
     return (

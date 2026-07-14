@@ -5,6 +5,7 @@ import type { User } from "../../../types/User";
 
 import StatCard from "./StatCard";
 import { getCurrentUserStats, getUserStats } from "../../../api/statsService";
+import LoadingScreen from "../../ux/LoadingScreen";
 
 
 interface StatsType {
@@ -57,7 +58,7 @@ function UserStats({ user }: userStatsProps) {
     return (
         <div className="min-h-[300px] flex items-center justify-center bg-[#1A1A1A] rounded-lg">
             {loading && (
-                <div className="h-10 w-10 rounded-full border-4 border-white/20 border-t-yellow-400 animate-spin" />
+                <LoadingScreen />
             )}
 
             {!loading && error && (

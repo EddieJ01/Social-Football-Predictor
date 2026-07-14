@@ -9,6 +9,7 @@ import type { Prediction } from "../../types/Predictions";
 
 import { getCurrentUser } from "../../api/userService";
 import { getCurrentUserPredictions } from "../../api/predictionService";
+import LoadingScreen from "../../components/ux/LoadingScreen";
 
 
 function ProfilePage() {
@@ -43,7 +44,7 @@ function ProfilePage() {
     const loading = userLoading || predictionsLoading;
 
     // 7. Conditional rendering based on state
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <LoadingScreen />;
     if (error) return <div>{error}</div>;
 
     // 8. Main JSX return

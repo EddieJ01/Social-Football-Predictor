@@ -8,6 +8,7 @@ import type { Prediction } from "../../types/Predictions";
 
 import { getCurrentUserMatchweekPredictions } from "../../api/predictionService";
 import { getmatchweekFixtures } from "../../api/fixtureService";
+import LoadingScreen from "../../components/ux/LoadingScreen";
 
 
 
@@ -46,7 +47,7 @@ function PredictionWeek({ matchweek, setMatchweek }) {
     const loading = fixturesLoading || predictionsLoading;
 
     if (error) return <div>{error}</div>
-    if (loading) return <div>Loading</div>
+    if (loading) return <LoadingScreen />
 
     return (
         <>
