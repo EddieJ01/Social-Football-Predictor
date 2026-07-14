@@ -15,5 +15,6 @@ class UserResponse(BaseModel):
     username: str | None
     name: str
     points: int | None
+    country_code: str
 
     model_config = ConfigDict(from_attributes=True)

@@ -2,10 +2,13 @@ from fastapi import FastAPI
 from routers import users, teams, predictions, fixtures, points, groups, stats, leaderboard, admin
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.testclient import TestClient
 
 
 app = FastAPI()
 
+
+client = TestClient(app)
 
 origins = [
     "http://localhost:5173",  # React dev server
