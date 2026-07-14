@@ -18,7 +18,21 @@ router = APIRouter(prefix="/api/stats", tags=['Stats'])
 def get_current_user_stats(
                         current_user: User = Depends(get_current_user),
                         db: Session = Depends(get_db)):
-    
+    """Get statistics for the authenticated user.
+
+    Calculates and returns the current user's prediction performance metrics,
+    including accuracy, average points per game, and summary counts.
+
+    Args:
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query prediction and team data.
+
+    Returns:
+        UserStatsResponse: The authenticated user's statistical summary.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
 
     ## STATS Calculation
     stats = UserStats(current_user, db);
@@ -28,7 +42,6 @@ def get_current_user_stats(
 
     best_team = db.query(Team).first()
     
-
     return UserStatsResponse(
         user_id=current_user.id,
         number_predictions=len(stats.predictions),
@@ -48,8 +61,22 @@ def get_current_user_stats(
 def get_group_stats(group_id: int,
                     current_user: User = Depends(get_current_user),
                     db: Session = Depends(get_db)):
-    """
-    Returns a userStatsResponse for each member in a group.
+    """Get statistics for all members of a specific group.
+
+    Retrieves a stats summary for each user belonging to the supplied group.
+    The current user must be authenticated and the group must exist.
+
+    Args:
+        group_id: The ID of the group whose members' stats should be retrieved.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query group members and their stats.
+
+    Returns:
+        List[UserStatsResponse]: A list of statistics for each member of the group.
+
+    Raises:
+        HTTPException: 404 if the group does not exist.
+        HTTPException: 401 if the user is not authenticated.
     """
     group: Group | None = db.query(Group).filter(Group.id == group_id).first()
 
@@ -71,11 +98,7 @@ def get_group_stats(group_id: int,
         avg_points_per_game = stats.avg_pts_per_game()
         avg_accuracy = stats.avg_accuracy()
 
-        best_team = TeamResponse( # TODO implement algorithm for calculating a user's best team
-            id=1,
-            name="Arsenal",
-            logo_url="logo/url"
-        )
+        best_team = db.query(Team).first() # TODO implement algorithm for calculating a user's best team
 
         member_stats.append(UserStatsResponse(
             user_id=member.id,
