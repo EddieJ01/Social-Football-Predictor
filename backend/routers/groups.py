@@ -11,31 +11,48 @@ from data_validation.group_val import GroupCreate, GroupResponse, AddMember, Rem
 from data_validation.user_val import UserResponse
 
 router = APIRouter(prefix="/api/groups", tags=['Groups'])
-@router.post("/", response_model= GroupResponse, 
+
+
+@router.post("/", response_model=GroupResponse,
              status_code=status.HTTP_201_CREATED)
-def create_group(group_data: GroupCreate, 
+def create_group(group_data: GroupCreate,
                  current_user: User = Depends(get_current_user),
                  db: Session = Depends(get_db)):
-    
+    """Create a new group for the authenticated user.
 
+    Creates a group with a generated invite code and assigns the current user
+    as both the creator and owner. Any initial members supplied in the request
+    are also added to the new group.
+
+    Args:
+        group_data: The group payload containing the group's name, description,
+            and any initial members to add.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to create the group and memberships.
+
+    Returns:
+        GroupResponse: The newly created group.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
     group = Group(
-        name = group_data.name,
-        description = group_data.description,
-        invite_code = generate_invite_code(),
-        creator_id = current_user.id, 
-        owner_id = current_user.id,
+        name=group_data.name,
+        description=group_data.description,
+        invite_code=generate_invite_code(),
+        creator_id=current_user.id,
+        owner_id=current_user.id,
     )
 
-    
     db.add(group)
-    db.flush() # assigns a group.id without committing
+    db.flush()  # assigns a group.id without committing
 
     initial_members = group_data.initial_members
     member_ids = {member.user_id for member in initial_members} | {current_user.id}
     for member_id in member_ids:
         membership = GroupMembership(
-            user_id = member_id,
-            group_id = group.id
+            user_id=member_id,
+            group_id=group.id
         )
         db.add(membership)
 
@@ -43,12 +60,27 @@ def create_group(group_data: GroupCreate,
     db.refresh(group)
     return group
 
+
 @router.get("/me", response_model=List[GroupResponse])
 def get_current_user_groups(current_user: User = Depends(get_current_user),
-                db: Session = Depends(get_db)):
-    
+                            db: Session = Depends(get_db)):
+    """Get all groups for the authenticated user.
+
+    Returns every group that the current user belongs to, including related
+    creator, owner, and membership information.
+
+    Args:
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query groups.
+
+    Returns:
+        List[GroupResponse]: A list of groups for the authenticated user.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
     groups = db.query(Group).join(
-    GroupMembership, GroupMembership.group_id == Group.id
+        GroupMembership, GroupMembership.group_id == Group.id
     ).filter(
         GroupMembership.user_id == current_user.id
     ).options(
@@ -59,13 +91,29 @@ def get_current_user_groups(current_user: User = Depends(get_current_user),
 
     return groups
 
-    
 
 @router.get("/{group_id}", response_model=GroupResponse)
 def get_group(group_id: int,
               current_user: User = Depends(get_current_user),
               db: Session = Depends(get_db)):
+    """Get a specific group by its ID.
 
+    Retrieves a group and its members for the specified group ID. Access is
+    restricted to users who are members of the group.
+
+    Args:
+        group_id: The ID of the group to retrieve.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query the group.
+
+    Returns:
+        GroupResponse: The requested group with its members.
+
+    Raises:
+        HTTPException: 404 if the group does not exist.
+        HTTPException: 403 if the current user is not a member of the group.
+        HTTPException: 401 if the user is not authenticated.
+    """
     group: Group | None = db.query(Group).filter(Group.id == group_id).first()
 
     if not group:
@@ -91,20 +139,37 @@ def get_group(group_id: int,
     )
 
 
-
 @router.post("/{id}/join", response_model=AddMember)
-def add_member(add_member_data: AddMember, 
-               group_id: int, 
+def add_member(add_member_data: AddMember,
+               group_id: int,
                db: Session = Depends(get_db),
                current_user: User = Depends(get_current_user)):
-    
+    """Add a member to an existing group.
+
+    Adds a user to the specified group. Only the group owner can perform this
+    action, and duplicate memberships are rejected.
+
+    Args:
+        add_member_data: The payload containing the ID of the user to add.
+        group_id: The ID of the group to which the user should be added.
+        db: Database session used to add the membership.
+        current_user: The currently authenticated user, resolved via dependency injection.
+
+    Returns:
+        AddMember: The created group membership record.
+
+    Raises:
+        HTTPException: 403 if the current user is not the group owner or the member already exists.
+        HTTPException: 404 if the group does not exist.
+        HTTPException: 401 if the user is not authenticated.
+    """
     group = db.query(Group).filter(Group.id == group_id).first()
-    
+
     # Check if user being added already exists in the group
     new_member_id = add_member_data.user_id
     membership = db.query(GroupMembership).filter(
-                        GroupMembership.user_id == new_member_id).first()
-    
+        GroupMembership.user_id == new_member_id).first()
+
     if membership:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Member already in group")
 
@@ -114,10 +179,9 @@ def add_member(add_member_data: AddMember,
     if group.owner_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the group owner can add members")
 
-
     membership = GroupMembership(
-        user_id = add_member_data.user_id,
-        group_id = group_id
+        user_id=add_member_data.user_id,
+        group_id=group_id
     )
     db.add(membership)
     db.commit()
@@ -125,13 +189,30 @@ def add_member(add_member_data: AddMember,
     return membership
 
 
-
 @router.delete("/{id}/leave", response_model=RemoveMember)
 def remove_member(remove_member_data: RemoveMember,
-                group_id: int,
-                db: Session = Depends(get_db),
-                current_user: User = Depends(get_current_user)):
-    
+                  group_id: int,
+                  db: Session = Depends(get_db),
+                  current_user: User = Depends(get_current_user)):
+    """Remove a member from an existing group.
+
+    Removes a specified user from the given group. Only the group owner can
+    perform this action.
+
+    Args:
+        remove_member_data: The payload containing the ID of the user to remove.
+        group_id: The ID of the group from which the user should be removed.
+        db: Database session used to remove the membership.
+        current_user: The currently authenticated user, resolved via dependency injection.
+
+    Returns:
+        RemoveMember: The removed group membership record.
+
+    Raises:
+        HTTPException: 403 if the current user is not the group owner.
+        HTTPException: 404 if the group or membership does not exist.
+        HTTPException: 401 if the user is not authenticated.
+    """
     group = db.query(Group).filter(Group.id == group_id).first()
 
     if group is None:
@@ -140,23 +221,39 @@ def remove_member(remove_member_data: RemoveMember,
     if group.owner_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the group owner can add members")
 
-    
     member = db.query(GroupMembership).filter(
-                        GroupMembership.user_id == remove_member_data.user_id).first()
-    
+        GroupMembership.user_id == remove_member_data.user_id).first()
+
     if member is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Member not found in group")
-
 
     db.delete(member)
     db.commit()
     return member
 
+
 @router.patch("/{id}/invite_code", response_model=GroupResponse)
 def update_invite_code(group_id: int,
-                db: Session = Depends(get_db),
-                current_user: User = Depends(get_current_user)):
-    
+                       db: Session = Depends(get_db),
+                       current_user: User = Depends(get_current_user)):
+    """Update the invite code for a group.
+
+    Generates a fresh invite code for the specified group. Only the group
+    owner is allowed to change the invite code.
+
+    Args:
+        group_id: The ID of the group whose invite code should be updated.
+        db: Database session used to update the group.
+        current_user: The currently authenticated user, resolved via dependency injection.
+
+    Returns:
+        GroupResponse: The updated group with its new invite code.
+
+    Raises:
+        HTTPException: 404 if the group does not exist.
+        HTTPException: 403 if the current user is not the group owner.
+        HTTPException: 401 if the user is not authenticated.
+    """
     group = db.query(Group).filter(Group.id == group_id).first()
 
     if group is None:
