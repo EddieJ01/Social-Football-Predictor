@@ -16,6 +16,22 @@ router = APIRouter(prefix="/api/predictions", tags=['Predictions'])
 @router.get("/me", response_model=List[PredictionResponse])
 def get_my_predictions(current_user: User = Depends(get_current_user),
                        db: Session = Depends(get_db)):
+    """Get all predictions submitted by the authenticated user.
+
+    Returns every prediction associated with the currently authenticated user.
+    This endpoint is protected and only exposes data for the user identified
+    by the access token.
+
+    Args:
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query predictions.
+
+    Returns:
+        List[PredictionResponse]: A list of the authenticated user's predictions.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
     # This endpoint is now completely protected! 
     # FastAPI automatically rejects requests without a valid token before this code ever runs.
     predictions = db.query(Prediction).filter(Prediction.user_id == current_user.id).all()
@@ -24,12 +40,25 @@ def get_my_predictions(current_user: User = Depends(get_current_user),
 
 @router.get("/{matchweek}/me", response_model=List[PredictionResponse])
 def get_my_matchweek_predictions(matchweek: int,
-                                db: Session = Depends(get_db),
-                                current_user: User = Depends(get_current_user)):
-    """
-    Gets the predictions made by the current user for a specified matchweek.
-    """
+                                 db: Session = Depends(get_db),
+                                 current_user: User = Depends(get_current_user)):
+    """Get predictions submitted by the authenticated user for a specific matchweek.
 
+    Returns all predictions made by the current user for the supplied
+    matchweek.
+
+    Args:
+        matchweek: The matchweek number for which to retrieve predictions.
+        db: Database session used to query predictions.
+        current_user: The currently authenticated user, resolved via dependency injection.
+
+    Returns:
+        List[PredictionResponse]: The user's predictions for the specified matchweek.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
+    """
+ 
     predictions = db.query(Prediction).join(
         Fixture, Fixture.matchweek == matchweek
     ).filter(Prediction.user_id == current_user.id).all()
@@ -38,13 +67,26 @@ def get_my_matchweek_predictions(matchweek: int,
 
 @router.get("/matchweek/{matchweek}/{user_id}", response_model=List[PredictionResponse])
 def get_user_matchweek_predictions(matchweek: int,
-                                    user_id: int,
-                                    db: Session = Depends(get_db),
-                                    current_user: User = Depends(get_current_user)):
-    """
-    Gets the predictions made by any user for a specific matchweek.
-    constraints: {Current user} must be a friend or in the same group as the {user_id}.
-    
+                                     user_id: int,
+                                     db: Session = Depends(get_db),
+                                     current_user: User = Depends(get_current_user)):
+    """Get predictions submitted by a specific user for a matchweek.
+
+    Returns the predictions made by the requested user for the supplied
+    matchweek. The current user is expected to be authorized to view them,
+    such as being a friend or sharing a group.
+
+    Args:
+        matchweek: The matchweek number for which to retrieve predictions.
+        user_id: The ID of the user whose predictions should be returned.
+        db: Database session used to query predictions.
+        current_user: The currently authenticated user, resolved via dependency injection.
+
+    Returns:
+        List[PredictionResponse]: The requested user's predictions for the specified matchweek.
+
+    Raises:
+        HTTPException: 401 if the user is not authenticated.
     """
     predictions = db.query(Prediction).join(
         Fixture, Fixture.matchweek == matchweek
@@ -58,6 +100,25 @@ def get_fixture_prediction(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Get a user's prediction for a fixture.
+
+    Returns the authenticated user's prediction for the given fixture. If no
+    prediction has been submitted yet, a virtual default prediction (0-0,
+    id=null) is returned instead of a 404, allowing the frontend to render
+    a base state for the user to edit and submit.
+
+    Args:
+        fixture_id: The ID of the fixture to fetch a prediction for.
+        user: The currently authenticated user, resolved via dependency injection.
+
+    Returns:
+        PredictionResponse: The user's existing prediction, or a virtual
+        default if none has been submitted yet.
+
+    Raises:
+        HTTPException: 404 if the fixture itself does not exist.
+        HTTPException: 401 if the user is not authenticated.
+    """
 
     fixture = db.query(Fixture).filter(Fixture.id == fixture_id).first()
 
@@ -94,11 +155,30 @@ def get_fixture_prediction(
 
 @router.post("/create", response_model=PredictionResponse, status_code=status.HTTP_201_CREATED)
 def create_new_prediction(
-                        prediction: PredictionCreate,
-                        current_user: User = Depends(get_current_user),
-                        db: Session = Depends(get_db)
-    ):
+                         prediction: PredictionCreate,
+                         current_user: User = Depends(get_current_user),
+                         db: Session = Depends(get_db)
+     ):
+    """Create a new prediction for a fixture.
 
+    Submits a prediction for the specified fixture on behalf of the
+    authenticated user. A user is prevented from submitting more than one
+    prediction per fixture.
+
+    Args:
+        prediction: The prediction payload containing the fixture ID and score values.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to save the prediction.
+
+    Returns:
+        PredictionResponse: The newly created prediction.
+
+    Raises:
+        HTTPException: 404 if the fixture does not exist.
+        HTTPException: 400 if the user already submitted a prediction for the fixture.
+        HTTPException: 401 if the user is not authenticated.
+    """
+ 
     fixture = db.query(Fixture).filter(Fixture.id == prediction.fixture_id).first()
     if not fixture:
         raise HTTPException(
@@ -124,20 +204,39 @@ def create_new_prediction(
 
 @router.patch("/update", response_model=PredictionResponse)
 def update_prediction(prediction_data: PredictionEdit,
-                    current_user: User = Depends(get_current_user),
-                    db: Session = Depends(get_db)):
-    
+                     current_user: User = Depends(get_current_user),
+                     db: Session = Depends(get_db)):
+    """Update an existing prediction for a fixture.
+
+    Updates the scores for the authenticated user's previously submitted
+    prediction for the given fixture. Updates are rejected once the fixture
+    has already been played.
+
+    Args:
+        prediction_data: The updated prediction payload containing the fixture ID and score values.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to update the prediction.
+
+    Returns:
+        PredictionResponse: The updated prediction.
+
+    Raises:
+        HTTPException: 403 if the fixture has already been played.
+        HTTPException: 404 if no prediction exists for the user and fixture.
+        HTTPException: 401 if the user is not authenticated.
+    """
+     
     fixture = db.query(Fixture).filter(
         Fixture.id == prediction_data.fixture_id
     ).first()
-    
+
     if fixture.home_score is not None or fixture.away_score is not None: # type: ignore
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Fixture has already been played"
         )
-        
     
+
     prediction = db.query(Prediction).filter(
         Prediction.fixture_id == prediction_data.fixture_id,
         Prediction.user_id == current_user.id
@@ -157,6 +256,23 @@ def update_prediction(prediction_data: PredictionEdit,
 
 @router.put("/check/{matchweek_id}")
 def check_predictions(matchweek_id: int, db: Session = Depends(get_db)):
+    """Check and update prediction correctness for a matchweek.
+
+    Evaluates all predictions linked to completed fixtures in the specified
+    matchweek and updates their correctness flags based on the actual
+    fixture results.
+
+    Args:
+        matchweek_id: The matchweek number whose predictions should be checked.
+        db: Database session used to query fixtures and predictions.
+
+    Returns:
+        dict: A dictionary containing the matchweek ID and the number of predictions updated.
+
+    Raises:
+        HTTPException: 404 if no fixtures are found for the matchweek.
+        HTTPException: 400 if no fixtures in the matchweek have recorded scores yet.
+    """
     fixtures = (
         db.query(Fixture)
         .filter(Fixture.matchweek == matchweek_id)
@@ -213,6 +329,17 @@ class MatchOutcome(str, Enum):
     DRAW = "DRAW"
 
 def get_outcome(home_score: int, away_score: int) -> MatchOutcome:
+    """Determine the outcome of a fixture from its scores.
+
+    Converts the home and away scores into a standardized outcome enum value.
+
+    Args:
+        home_score: The home team's score.
+        away_score: The away team's score.
+
+    Returns:
+        MatchOutcome: The enum value representing the fixture outcome.
+    """
     if home_score > away_score:
         return MatchOutcome.HOME_WIN
     if home_score < away_score:
