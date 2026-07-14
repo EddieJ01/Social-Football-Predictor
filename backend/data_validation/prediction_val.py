@@ -7,9 +7,8 @@ class PredictionCreate(BaseModel):
     home_score_prediction: int
     away_score_prediction: int
 
-# What your API returns back as a confirmation
 class PredictionResponse(BaseModel):
-    id: int
+    id: int | None = None
     fixture: FixtureResponse
     user_id: int
     home_score_prediction: int

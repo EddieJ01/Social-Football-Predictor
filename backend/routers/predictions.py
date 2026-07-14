@@ -3,6 +3,7 @@ from typing import List
 from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
+from data_validation.fixture_val import FixtureResponse
 from models import User, Fixture, Prediction
 from dependancies import get_current_user
 from data_validation.prediction_val import PredictionCreate, PredictionResponse, PredictionEdit
@@ -76,9 +77,16 @@ def get_fixture_prediction(
     )
 
     if not prediction:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Prediction not found.",
+        ## if user goes to a fixture, where it checks for a prediction on that fixture. If the prediction doesnt exist, send a default 0-0 prediciton but dont create it.
+        return PredictionResponse(
+            id=None,
+            fixture=FixtureResponse.model_validate(fixture),
+            user_id=user.id,
+            home_score_prediction=0,
+            away_score_prediction=0,
+            is_correct_score=False,
+            is_correct_result=False,
+            is_submitted=False,
         )
 
     return prediction
