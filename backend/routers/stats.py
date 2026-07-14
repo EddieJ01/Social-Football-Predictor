@@ -49,12 +49,12 @@ def get_current_user_stats(
         number_correct_score_predictions=len(stats.correct_score_pred),
         avg_accuracy=avg_accuracy,
         avg_points_per_game=avg_points_per_game,
-        longest_streak=0,
-        current_streak=0,
-        best_week=1,
-        worst_week=1,
-        best_team=best_team,
-        worst_team=best_team
+        longest_streak=stats.longest_streak(),
+        current_streak=stats.current_streak(),
+        best_week=stats.best_week(),
+        worst_week=stats.worst_week(),
+        best_team=stats.best_team(),
+        worst_team=stats.worst_team()
     )
 
 

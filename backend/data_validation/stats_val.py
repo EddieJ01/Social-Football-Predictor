@@ -11,8 +11,8 @@ class UserStatsResponse(BaseModel):
     avg_points_per_game: float
     longest_streak: int
     current_streak: int
-    best_week: int
-    worst_week: int
+    best_week: int | None
+    worst_week: int | None
     best_team: TeamResponse
     worst_team: TeamResponse
 
