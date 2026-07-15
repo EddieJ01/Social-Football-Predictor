@@ -9,6 +9,7 @@ import { getGlobalLeaderboard, getGroupLeaderboard, getNationalLeaderboard } fro
 
 import LeaderboardComponent from "./LeaderboardComponent";
 import LoadingScreen from "../ux/LoadingScreen";
+import PositionSummary from "../user/position/PositionSummary";
 
 function LeaderboardRank() {
 
@@ -65,6 +66,7 @@ function LeaderboardRank() {
             });
     }, [scope, selectedGroupId]);
 
+
     const loading = leaderboardLoading || userGroupsLoading;
 
     if (error) return <div>{error}</div>
@@ -73,7 +75,8 @@ function LeaderboardRank() {
     return (
         <>
             <div className="flex flex-col p-6 mt-4 items-center bg-surface border border-border shadow-custom  rounded-2xl ">
-                <div className="font-bold text-xl mb-4">Leaderboard Rankings</div>
+                <div className="font-bold text-2xl mb-4">{scope} rankings</div>
+                <PositionSummary scope={scope} group_id={selectedGroupId} />
                 <div className="flex items-center justify-evenly bg-surface border border-border rounded-full w-96">
                     <div
                         className="flex items-center cursor-pointer hover:bg-secondary hover:text-black rounded-full"
