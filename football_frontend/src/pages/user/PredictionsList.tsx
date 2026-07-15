@@ -7,7 +7,13 @@ interface PredictionsListProps {
 
 function PredictionsList({ predictions }: PredictionsListProps) {
 
-    const headers = ["Kickoff", "Home", "Away", "Result", "Prediction"]
+    const headers = [
+        { label: "Kickoff", className: "" },
+        { label: "Home", className: "" },
+        { label: "Away", className: "" },
+        { label: "Result", className: "" },
+        { label: "Prediction", className: "" },
+    ];
 
     return (
         <div className="hidden md:flex flex-col bg-surface border border-border rounded-2xl shadow-custom p-8 mr-4 mt-4 w-full">
