@@ -48,7 +48,7 @@ function App() {
       }).finally(() => {
         setUserLoading(false)
       })
-  }, [currentUser])
+  }, [])
 
   if (error) return <div>{error}</div>
   if (userLoading && currentUser) return <LoadingScreen />

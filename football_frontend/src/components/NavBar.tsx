@@ -24,20 +24,6 @@ function NavBar(
     const [error, setError] = useState<string | null>(null);
 
     const menuRef = useRef<HTMLDivElement>(null);
-    const [userLoading, setUserLoading] = useState(true);
-
-    // useEffect(() => {
-    //     if (loggedIn) {
-    //         getCurrentUser()
-    //             .then((user) => {
-    //                 setCurrentUser(user)
-    //             }).catch((err: Error) => {
-    //                 setError(err.message)
-    //             }).finally(() => {
-    //                 setUserLoading(false)
-    //             })
-    //     }
-    // }, [])
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
