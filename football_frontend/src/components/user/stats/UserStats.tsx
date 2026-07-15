@@ -9,6 +9,7 @@ import LoadingScreen from "../../ux/LoadingScreen";
 
 
 interface StatsType {
+    best_rank: number
     number_predictions: number
     number_correct_result_predictions: number
     number_correct_score_predictions: number
@@ -67,11 +68,12 @@ function UserStats({ user }: userStatsProps) {
 
             {!loading && !error && stats && (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 w-full">
+                    <StatCard label="Best Rank" value={stats.best_rank} />
                     <StatCard label="Total Predictions" value={stats.number_predictions} />
                     <StatCard label="Correct Scores" value={stats.number_correct_score_predictions} />
                     <StatCard label="Correct Results" value={stats.number_correct_result_predictions} />
-                    <StatCard label="Average Accuracy" value={`${stats.avg_accuracy}%`} />
-                    <StatCard label="Avg Points / Game" value={stats.avg_points_per_game} />
+                    <StatCard label="Average Accuracy" value={`${(stats.avg_accuracy).toFixed(2)}%`} />
+                    <StatCard label="Avg Points / Game" value={(stats.avg_points_per_game).toFixed(2)} />
                     <StatCard label="Longest Streak" value={stats.longest_streak} />
                     <StatCard label="Current Streak" value={stats.current_streak} accent />
                     <StatCard label="Best Week" value={stats.best_week} />

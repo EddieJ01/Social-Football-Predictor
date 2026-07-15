@@ -60,6 +60,7 @@ def get_global_leaderboard(
         )
 
         best_team = db.query(Team).first()  # placeholder
+        best_rank = 0 #placeholder
 
         leaderboard.append(
             LeaderboardResponse(
@@ -77,6 +78,7 @@ def get_global_leaderboard(
                     worst_week=1,
                     best_team=best_team,
                     worst_team=best_team,
+                    best_rank=best_rank
                 ),
             )
         )
@@ -123,6 +125,7 @@ def get_national_leaderboard(current_user: User = Depends(get_current_user), db:
         )
 
         best_team = db.query(Team).first()  # placeholder
+        best_rank = 0 #placeholder
 
         leaderboard.append(
             LeaderboardResponse(
@@ -140,6 +143,7 @@ def get_national_leaderboard(current_user: User = Depends(get_current_user), db:
                     worst_week=1,
                     best_team=best_team,
                     worst_team=best_team,
+                    best_rank=best_rank
                 ),
             )
         )
@@ -192,6 +196,7 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
         )
 
         best_team = db.query(Team).first()  # placeholder
+        best_rank = 0 #placeholder
 
         leaderboard.append(
             LeaderboardResponse(
@@ -209,6 +214,7 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
                     worst_week=1,
                     best_team=best_team,
                     worst_team=best_team,
+                    best_rank=best_rank
                 ),
             )
         )

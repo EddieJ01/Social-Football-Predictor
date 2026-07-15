@@ -1,7 +1,7 @@
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from data_validation.team_val import TeamResponse
 from database import get_db
@@ -11,6 +11,7 @@ from dependancies import get_current_user, calculate_user_stats
 from stats.user_stats import UserStats
 
 from data_validation.stats_val import UserStatsResponse
+from routers.position import calculate_rank
 
 router = APIRouter(prefix="/api/stats", tags=['Stats'])
 
@@ -39,6 +40,7 @@ def get_current_user_stats(
 
     avg_points_per_game = stats.avg_pts_per_game()
     avg_accuracy = stats.avg_accuracy()
+    best_rank = get_best_rank(db, current_user)
     
     return UserStatsResponse(
         user_id=current_user.id,
@@ -52,7 +54,8 @@ def get_current_user_stats(
         best_week=stats.best_week(),
         worst_week=stats.worst_week(),
         best_team=stats.best_team(),
-        worst_team=stats.worst_team()
+        worst_team=stats.worst_team(),
+        best_rank = best_rank
     )
 
 
@@ -83,6 +86,7 @@ def get_user_stats(user_id: int, db: Session = Depends(get_db)):
     avg_accuracy = stats.avg_accuracy()
 
     best_team = db.query(Team).first()
+    best_rank = get_best_rank(db, user)
     
     return UserStatsResponse(
         user_id=user.id,
@@ -96,10 +100,11 @@ def get_user_stats(user_id: int, db: Session = Depends(get_db)):
         best_week=1,
         worst_week=1,
         best_team=best_team,
-        worst_team=best_team
+        worst_team=best_team,
+        best_rank = best_rank
     )
 
-@router.get("/{group_id}", response_model=List[UserStatsResponse])
+@router.get("/group/{group_id}", response_model=List[UserStatsResponse])
 def get_group_stats(group_id: int,
                     current_user: User = Depends(get_current_user),
                     db: Session = Depends(get_db)):
@@ -154,9 +159,46 @@ def get_group_stats(group_id: int,
             best_week=1,
             worst_week=1,
             best_team=best_team,
-            worst_team=best_team
+            worst_team=best_team,
+            best_rank=get_best_rank(db, member)
         ))
 
     return member_stats
+
+def get_best_rank(db: Session, user: User):
+    scopes = ["national", "group", "global"]
+    groups = groups = db.query(Group).join(
+        GroupMembership, GroupMembership.group_id == Group.id
+    ).filter(
+        GroupMembership.user_id == user.id
+    ).options(
+        joinedload(Group.creator),
+        joinedload(Group.owner),
+        joinedload(Group.memberships).joinedload(GroupMembership.user),
+    ).all()
+    
+    best_rank = 0
+
+    for scope in scopes:
+        if scope == "group":
+            for group in groups:
+                rank = calculate_rank(db, user, scope, group_id=group.id)
+                if best_rank == 0:
+                    best_rank = rank
+                else:
+                    if rank < best_rank:
+                        best_rank = rank
+        else:
+            rank = calculate_rank(db, user, scope)
+            if best_rank == 0:
+                best_rank = rank
+            else:
+                if rank < best_rank:
+                    best_rank = rank
+        
+    return best_rank
+
+
+
 
 

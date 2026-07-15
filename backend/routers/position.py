@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from dependancies import get_current_user
 from data_validation.position_val import UserPositionResponse
 from database import get_db
 from models import Group, GroupMembership, User
@@ -8,15 +9,14 @@ from models import Group, GroupMembership, User
 router = APIRouter(prefix="/api/position", tags=['Position'])
 
 @router.get(
-    "/groups/{group_id}/{user_id}/position",
+    "/groups/{group_id}",
     response_model=UserPositionResponse
 )
 def get_group_position(
     group_id: int,
-    user_id: int,
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    user = db.query(User).filter(User.id == user_id).first()
 
     if not user:
         raise HTTPException(404, "User not found")
@@ -41,10 +41,9 @@ def get_group_position(
     response_model=UserPositionResponse
 )
 def get_national_position(
-    user_id: int,
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    user = db.query(User).filter(User.id == user_id).first()
 
     if not user:
         raise HTTPException(404, "User not found")
@@ -67,10 +66,9 @@ def get_national_position(
     response_model=UserPositionResponse
 )
 def get_global_position(
-    user_id: int,
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    user = db.query(User).filter(User.id == user_id).first()
 
     if not user:
         raise HTTPException(404, "User not found")

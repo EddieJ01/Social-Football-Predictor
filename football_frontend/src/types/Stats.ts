@@ -2,6 +2,7 @@ import type { Team } from "./Fixtures"
 
 export interface UserStats {
     user_id: number
+    best_rank: number
     number_predictions: number
     number_correct_result_predictions: number
     number_correct_score_predictions: number

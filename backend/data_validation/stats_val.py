@@ -15,6 +15,7 @@ class UserStatsResponse(BaseModel):
     worst_week: int | None
     best_team: TeamResponse | None = None
     worst_team: TeamResponse | None = None
+    best_rank: int
 
     model_config = ConfigDict(from_attributes=True)
 
