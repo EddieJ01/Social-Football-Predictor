@@ -6,6 +6,7 @@ import type { Group } from "../../types/Groups";
 
 import { getCurrentUserGroups } from "../../api/groupService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
+import { useNavigate } from "react-router";
 
 
 function MyGroups() {
@@ -14,6 +15,8 @@ function MyGroups() {
     const [groups, setGroups] = useState<Group[] | null>(null)
 
     const [error, setError] = useState<string | null>(null);
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         getCurrentUserGroups()
@@ -36,12 +39,52 @@ function MyGroups() {
             {!loading && (
                 <>
                     <div className="ml-4 mt-4 text-2xl text-gray-300 font-extrabold">Your Groups</div>
+                    <div className="flex mx-4 mt-2 ">
+
+                        <button
+                            onClick={() => navigate('/group/join')}
+                            className="
+                        h-12
+                        mx-4
+                        p-2
+                        bg-secondary
+                        cursor-pointer
+                        rounded-lg
+                        font-semibold
+                        shadow-main_card
+                        text-black
+                        transition-all duration-200 ease-in-out
+                        hover:-translate-y-1
+                        hover:scale-[1.02]
+                        hover:bg-secondary/80
+                        hover:shadow-lg">Join Group</button>
+
+                        <button
+                            onClick={() => navigate('/group/new')}
+                            className="
+                        h-12
+                        mx-4
+                        p-2
+                        bg-secondary 
+                        cursor-pointer 
+                        rounded-lg 
+                        font-semibold 
+                        shadow-main_card 
+                        text-black
+                        transition-all duration-200 ease-in-out
+                        hover:-translate-y-1
+                        hover:scale-[1.02]
+                        hover:bg-secondary/80
+                        hover:shadow-lg ">Create Group</button>
+                    </div>
+
                     {groups?.map((group) => (
                         <GroupSummary key={group.id} group={group} />
                     ))}
                 </>
 
-            )}
+            )
+            }
         </>
     )
 }

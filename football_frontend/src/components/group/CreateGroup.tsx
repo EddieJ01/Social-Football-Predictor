@@ -9,6 +9,7 @@ import type { GroupCreate } from "../../types/Groups";
 
 import { getAllUsers } from "../../api/userService";
 import { createGroup } from "../../api/groupService";
+import { useNavigate } from "react-router";
 
 function CreateGroup() {
 
@@ -18,6 +19,9 @@ function CreateGroup() {
     const [description, setDescription] = useState("");
 
     const [error, setError] = useState<string | null>(null);
+    const [created, setCreated] = useState(false);
+
+    const navigate = useNavigate();
 
 
     useEffect(() => {
@@ -27,6 +31,8 @@ function CreateGroup() {
             }).catch((err: Error) => {
                 setError(err.message)
             })
+
+        setCreated(false)
     }, []);
 
     const handleCreateGroup = async () => {
@@ -37,39 +43,129 @@ function CreateGroup() {
                 return { user_id: user.id };
             })
         };
-        createGroup(payload)
+        const response = await createGroup(payload)
+        if (response) {
+            navigate('/groups/me')
+        }
     }
 
     if (error) return <div>{error}</div>;
 
-    return (
-        <>
-            <div className="flex items-center justify-center ">
-                <AuthForm
-                    title={"New Group"}
-                    subtitle={""}
-                    onSubmit={handleCreateGroup}
-                    children={
-                        <>
-                            <FormInput placeholder={"Name"} onChange={(e) => setName(e.target.value)} required={false} />
-                            <FormInput placeholder={"Description"} onChange={(e) => setDescription(e.target.value)} required={false} />
-                            <UserList users={usersAvailable} usersSelected={usersSelected} setUsersSelected={setUsersSelected} isAdding={true} />
-                        </>
-                    }
-                    footer={<button className="bg-secondary text-black py-2 px-4 rounded-2xl 
-                        font-semibold cursor-pointer hover:bg-background_hov hover:scale-105 
-                        transition-transform duration-150 ease-in-out" onClick={handleCreateGroup}>Create Group</button>}
-                />
-                <div className="flex justify-start items-start p-5 mt-10">
-                    <div className="bg-background w-[400px] max-w-[420px] border border-border shadow-main_card rounded-2xl px-9 py-10">
 
-                        <UserList users={usersSelected} usersSelected={usersSelected} setUsersSelected={setUsersSelected} isAdding={false} />
+    return (
+        <div className="mx-auto w-full max-w-3xl px-4 py-6">
+            {!created ? (
+                <div className="rounded-2xl border border-border bg-background shadow-main_card p-5 md:p-8">
+                    <h1 className="text-2xl font-bold">New Group</h1>
+                    <p className="mt-1 text-sm text-gray-400">
+                        Create a group and choose the members.
+                    </p>
+
+                    <div className="mt-6 space-y-4">
+                        <FormInput
+                            placeholder="Group name"
+                            onChange={(e) => setName(e.target.value)}
+                        />
+
+                        <FormInput
+                            placeholder="Description"
+                            onChange={(e) => setDescription(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="mt-6">
+                        <div className="flex items-center justify-between">
+                            <h2 className="font-semibold">
+                                Members
+                            </h2>
+
+                            <span className="text-sm text-gray-400">
+                                {usersSelected.length} selected
+                            </span>
+                        </div>
+
+                        {usersSelected.length > 0 && (
+                            <div className="mt-3 flex flex-wrap gap-2">
+                                {usersSelected.map((user) => (
+                                    <span
+                                        key={user.id}
+                                        className="rounded-full bg-secondary px-3 py-1 text-sm text-black"
+                                    >
+                                        {user.username}
+                                    </span>
+                                ))}
+                            </div>
+                        )}
+
+                        <div className="mt-4 max-h-96 overflow-y-auto rounded-xl border border-border divide-y divide-border">
+                            {usersAvailable.map((user) => {
+                                const selected = usersSelected.some(
+                                    (u) => u.id === user.id
+                                );
+
+                                return (
+                                    <label
+                                        key={user.id}
+                                        className="flex cursor-pointer items-center gap-3 p-4"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={selected}
+                                            onChange={() => {
+                                                if (selected) {
+                                                    setUsersSelected(
+                                                        usersSelected.filter(
+                                                            (u) => u.id !== user.id
+                                                        )
+                                                    );
+                                                } else {
+                                                    setUsersSelected([
+                                                        ...usersSelected,
+                                                        user,
+                                                    ]);
+                                                }
+                                            }}
+                                            className="h-5 w-5 accent-secondary"
+                                        />
+
+                                        <div className="flex flex-col">
+                                            <span className="font-medium">
+                                                {user.username}
+                                            </span>
+
+                                            {user.email && (
+                                                <span className="text-sm text-gray-400">
+                                                    {user.email}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </label>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    <button
+                        onClick={handleCreateGroup}
+                        className="mt-8 w-full rounded-2xl bg-secondary py-3 font-semibold text-black transition hover:scale-[1.02] hover:bg-background_hov active:scale-100"
+                    >
+                        Create Group
+                    </button>
+                </div>
+            ) : (
+                <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-border bg-background shadow-main_card">
+                    <div className="text-center">
+                        <h2 className="text-2xl font-bold">
+                            🎉 Group Created
+                        </h2>
+                        <p className="mt-2 text-gray-400">
+                            Your new group has been created successfully.
+                        </p>
                     </div>
                 </div>
-            </div>
-
-        </>
-    )
+            )}
+        </div>
+    );
 }
 
 export default CreateGroup;
