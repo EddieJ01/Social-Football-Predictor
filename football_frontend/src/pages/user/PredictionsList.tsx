@@ -10,8 +10,8 @@ function PredictionsList({ predictions }: PredictionsListProps) {
     const headers = ["Kickoff", "Home", "Away", "Result", "Prediction"]
 
     return (
-        <div className="bg-surface border border-border rounded-2xl shadow-custom p-8 mr-4 mt-4 w-full">
-            <div className="flex items-center">
+        <div className="hidden md:flex flex-col bg-surface border border-border rounded-2xl shadow-custom p-8 mr-4 mt-4 w-full">
+            <div className="hidden md:flex items-center">
                 <div className="table-title mr-2">Recent Predictions</div>
                 <div className="ml-2 bg-secondary font-semibold rounded-2xl text-black 
             p-2 mt-2 mb-2 shadow-[0_0_4px_rgba(0,0,0,0.1)] shadow-white

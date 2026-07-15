@@ -1,0 +1,61 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+
+function AuthLinks({ currentUser, setCurrentUser, menuRef }) {
+
+    const [isOpen, setIsOpen] = useState(false);
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        setIsOpen(false);
+        localStorage.removeItem("token");
+        setCurrentUser(null);
+        navigate('/');
+    };
+
+    useEffect(() => {
+        function handleClickOutside(event: MouseEvent) {
+            if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+                setIsOpen(false);
+            }
+        }
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+
+    return (
+        <div className="flex gap-6">
+            {(currentUser) ? (
+                <div className="relative" ref={menuRef}>
+                    <div
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="flex items-center justify-center mr-2 text-black 
+                                        rounded-full w-12 h-12 cursor-pointer
+                                        bg-gradient-to-br from-[#e7d378] to-[#d1a90a] border-2 border-black"
+                    >
+                        <div className="font-bold text-2xl">{Array.from(currentUser.name)[0]}</div>
+                    </div>
+                    {isOpen && (
+                        <div className="absolute right-0 mt-2 w-40 bg-white border border-black 
+                                                        rounded-md shadow-lg z-10">
+                            <button
+                                onClick={handleLogout}
+                                className="w-full text-left px-4 py-2 text-black hover:bg-gray-100 rounded-md"
+                            >
+                                Logout
+                            </button>
+                        </div>
+                    )}
+                </div>
+            ) : (
+                <>
+                    <Link className='text-secondary' to="/login">Login</Link>
+                    <Link className='text-secondary' to="/register">Create Account</Link>
+                </>
+            )}
+        </div>
+    )
+}
+
+export default AuthLinks;

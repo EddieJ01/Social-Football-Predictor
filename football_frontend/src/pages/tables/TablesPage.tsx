@@ -5,7 +5,7 @@ import PredictionTable from "../../components/table/league_tables/PredictionTabl
 
 function TablesPage() {
     return (
-        <div className="flex ">
+        <div className="flex flex-col lg:flex-row">
             <LivePLTable />
             <PredictionTable />
         </div>

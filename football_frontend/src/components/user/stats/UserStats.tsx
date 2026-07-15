@@ -56,7 +56,7 @@ function UserStats({ user }: userStatsProps) {
 
 
     return (
-        <div className="min-h-[300px] flex items-center justify-center bg-[#1A1A1A] rounded-lg">
+        <div className="flex items-center justify-center bg-[#1A1A1A] rounded-lg">
             {loading && (
                 <LoadingScreen />
             )}
@@ -66,7 +66,7 @@ function UserStats({ user }: userStatsProps) {
             )}
 
             {!loading && !error && stats && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-8 w-full">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 w-full">
                     <StatCard label="Total Predictions" value={stats.number_predictions} />
                     <StatCard label="Correct Scores" value={stats.number_correct_score_predictions} />
                     <StatCard label="Correct Results" value={stats.number_correct_result_predictions} />
@@ -76,8 +76,8 @@ function UserStats({ user }: userStatsProps) {
                     <StatCard label="Current Streak" value={stats.current_streak} accent />
                     <StatCard label="Best Week" value={stats.best_week} />
                     <StatCard label="Worst Week" value={stats.worst_week} />
-                    <StatCard label="Best Team" value={stats.best_team.name} />
-                    <StatCard label="Worst Team" value={stats.worst_team.name} />
+                    <StatCard label="Best Team" value={stats.best_team?.name} />
+                    <StatCard label="Worst Team" value={stats.worst_team?.name} />
                 </div>
             )}
         </div>

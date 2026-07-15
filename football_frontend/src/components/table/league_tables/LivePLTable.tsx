@@ -34,26 +34,42 @@ function LivePLTable() {
     if (error) return <div>{error}</div>
 
     return (
-        <div className="flex flex-col flex-1 items-center 
-        bg-surface border border-border rounded-2xl shadow-custom 
-        p-6 m-6
+        <div className="
+        flex 
+        flex-col 
+        flex-1 items-center 
+        bg-surface 
+        border 
+        border-border 
+        rounded-2xl 
+        shadow-custom 
+        p-2 md:p-6 
+        m-2 md:m-6
+        my-4
          ">
-            <div className="text-gray-300 font-extrabold text-3xl my-3">Live PL table</div>
-            <table className="w-full border-collapse">
-                <TableHead headers={headers} />
-                {teamsLiveStandings && (
-                    <tbody>
-                        {teamsLiveStandings.map((team) => {
-                            return (
-                                <TableRowLive
-                                    key={team.id}
-                                    team={team}
-                                />
-                            );
-                        })}
-                    </tbody>
-                )}
-            </table>
+            <div className="
+            text-gray-300 
+            font-extrabold 
+            text-xl md:text-3xl 
+            my-3
+            ">Live PL table</div>
+            <div className="w-full overflow-x-auto">
+                <table className="w-full table-fixed border-collapse ">
+                    <TableHead headers={headers} />
+                    {teamsLiveStandings && (
+                        <tbody>
+                            {teamsLiveStandings.map((team) => {
+                                return (
+                                    <TableRowLive
+                                        key={team.id}
+                                        team={team}
+                                    />
+                                );
+                            })}
+                        </tbody>
+                    )}
+                </table>
+            </div>
         </div>
     )
 }

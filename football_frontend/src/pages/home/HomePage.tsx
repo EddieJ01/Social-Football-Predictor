@@ -35,7 +35,7 @@ function HomePage() {
                         text-secondary 
                         cursor-pointer">
                     <Link
-                        to="/login"
+                        to="/register"
                     > here
                     </Link>
                 </span>

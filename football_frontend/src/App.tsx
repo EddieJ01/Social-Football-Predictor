@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router"
 import { useEffect, useState } from "react"
 
-import NavBar from "./components/NavBar"
+import NavBar from "./components/navbar/NavBar"
 
 import HomePage from "./pages/home/HomePage"
 import Login from "./pages/auth/Login"

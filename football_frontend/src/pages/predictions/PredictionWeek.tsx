@@ -52,7 +52,10 @@ function PredictionWeek({ matchweek, setMatchweek }) {
     return (
         <>
             <MatchWeekControl matchweek={matchweek} setMatchweek={setMatchweek} />
-            <div className="grid grid-cols-2 gap-4 items-center max-w-[70%] mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4
+            px-8
+            w-full max-w-7xl
+            items-center mx-auto">
                 {fixtures.map((fixture) => {
                     const prediction = predictions.find(
                         (p) => p.fixture.id === fixture.id

@@ -11,7 +11,7 @@ import type { RegisterUser } from '../../types/User';
 
 
 
-function Register({ setTokenStatus, setCurrentUser }) {
+function Register({ setCurrentUser }) {
 
 
     const [name, setName] = useState("");
@@ -49,16 +49,15 @@ function Register({ setTokenStatus, setCurrentUser }) {
                 const response = await loginUser(formData);
                 const token = response.access_token;
                 localStorage.setItem("token", token);
-                setTokenStatus(true);
                 setCurrentUser(response.user);
                 navigate('/profile/me');
             } catch (err) {
                 setError((err as Error).message);
-                setTokenStatus(false);
+                setCurrentUser(null)
             }
         } catch (err) {
             setError((err as Error).message)
-            setTokenStatus(false);
+            setCurrentUser(null);
         }
     }
 

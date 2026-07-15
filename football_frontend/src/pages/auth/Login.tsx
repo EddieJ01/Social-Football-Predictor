@@ -1,7 +1,6 @@
-import { use, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Eye, EyeOff } from 'lucide-react';
-import axios from 'axios';
+
 
 
 
@@ -11,7 +10,7 @@ import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
 import { loginUser } from '../../api/userService';
 
-function Login({ setTokenStatus, setCurrentUser }) {
+function Login({ setCurrentUser }) {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -30,12 +29,11 @@ function Login({ setTokenStatus, setCurrentUser }) {
             const response = await loginUser(formData);
             const token = response.access_token;
             localStorage.setItem("token", token);
-            setTokenStatus(true);
             setCurrentUser(response.user);
-            navigate('/profile');
+            navigate('/profile/me');
         } catch (err) {
+            setCurrentUser(null)
             setError((err as Error).message);
-            setTokenStatus(false);
 
         }
     }

@@ -71,17 +71,17 @@ interface tableRowProps {
 export function TableRowLive({ team }: tableRowProps) {
 
     return (
-        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 h">
-            <TableData data={team.pos} />
-            <TableData data={team.name} />
-            <TableData data={team.played} />
-            <TableData data={team.won} />
-            <TableData data={team.drawn} />
-            <TableData data={team.lost} />
-            <TableData data={team.goals_for} />
-            <TableData data={team.goals_against} />
-            <TableData data={team.goal_difference} />
-            <TableData data={team.points} />
+        <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 ">
+            <TableData data={team.pos} className="w-[10%]" />
+            <TableData data={team.name} className="w-auto text-left" />
+            <TableData data={team.played} className="w-[10%]" />
+            <TableData data={team.won} className="w-[10%]" />
+            <TableData data={team.drawn} className="w-[10%]" />
+            <TableData data={team.lost} className="w-[10%]" />
+            <TableData data={team.goals_for} className="hidden md:table-cell" />
+            <TableData data={team.goals_against} className="hidden md:table-cell" />
+            <TableData data={team.goal_difference} className="hidden md:table-cell" />
+            <TableData data={team.points} className="w-[10%]" />
         </tr>
     );
 }
@@ -96,19 +96,40 @@ export function TableHead({ headers }: tableHeadProps) {
             <tr className="border-b border-border">
                 {headers.map((header) => {
                     return (
-                        <th className="text-left text-sm text-secondary font-bold uppercase tracking-wide py-2 px-4">
+                        <th className="
+                        text-left
+                        text-xs md:text-lg 
+                        text-secondary 
+                        font-bold 
+                        uppercase 
+                        tracking-wide 
+                        py-2
+                        "
+
+                        >
                             {header.toUpperCase()}
                         </th>
                     )
                 })}
             </tr>
-        </thead>
+        </thead >
     )
 }
 
-function TableData({ data }) {
-
+function TableData({ data, className = "" }) {
     return (
-        <td className="text-gray-300 font-bold py-3 px-4">{data}</td>
+        <td
+            className={`
+                text-gray-300 
+                font-bold 
+                text-center
+                text-sm md:text-base
+                py-2 px-1
+                md:py-3 md:px-4
+                ${className}
+            `}
+        >
+            {data}
+        </td>
     )
-} 
+}
