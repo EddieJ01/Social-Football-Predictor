@@ -11,10 +11,27 @@ interface LeaderboardProps {
 function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
 
     const navigate = useNavigate();
-    const headers = ["Name", "Username", "Num Predictions", "Points", "Avg Accuracy", "Correct Results", "Correct Scores", "Current Streak"];
+
+    // Including ClassName objects to allow for responsive mobile design
+    const headers = [
+        { label: "Name", className: "" },
+        { label: "Username", className: "hidden sm:table-cell" },
+        { label: "Points", className: "" },
+        { label: "Predictions", className: "md:table-cell" },
+        { label: "Avg Accuracy", className: "hidden lg:table-cell" },
+        { label: "Correct Results", className: "hidden lg:table-cell" },
+        { label: "Correct Scores", className: "hidden xl:table-cell" },
+        { label: "Current Streak", className: "hidden md:table-cell" },
+    ];
 
     return (
-        <div className="bg-surface border border-border rounded-2xl shadow-custom p-6 mt-4">
+        <div className="
+        bg-surface border 
+        border-border 
+        rounded-2xl 
+        shadow-custom 
+        p-6 
+        mt-4">
             <table className="w-full border-collapse">
                 <TableHead headers={headers} />
                 <tbody>
@@ -23,7 +40,6 @@ function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
                         const stats = row.user_stats;
 
                         return (
-
                             <TableRowLeaderboard
                                 key={user.id}
                                 name={user.name}

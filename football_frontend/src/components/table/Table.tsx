@@ -31,14 +31,14 @@ export function TableRowLeaderboard({
     return (
 
         <tr onClick={onClick} className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 cursor-pointer">
-            <TableData data={name} />
-            <TableData data={username} />
-            <TableData data={numPredictions} />
-            <TableData data={points} />
-            <TableData data={accuracy} />
-            <TableData data={correctResults} />
-            <TableData data={correctScores} />
-            <TableData data={currentStreak} />
+            <TableData data={name} className="" />
+            <TableData data={username} className="hidden" />
+            <TableData data={points} className="" />
+            <TableData data={numPredictions} className="sm:table-cell" />
+            <TableData data={accuracy} className="hidden sm:table-cell" />
+            <TableData data={correctResults} className="hidden sm:table-cell" />
+            <TableData data={correctScores} className="hidden sm:table-cell" />
+            <TableData data={currentStreak} className="hidden sm:table-cell" />
         </tr>
 
     );
@@ -85,9 +85,13 @@ export function TableRowLive({ team }: tableRowProps) {
         </tr>
     );
 }
+interface header {
+    label: string;
+    className: string;
+}
 
 interface tableHeadProps {
-    headers: string[]
+    headers: header[]
 }
 
 export function TableHead({ headers }: tableHeadProps) {
@@ -96,23 +100,26 @@ export function TableHead({ headers }: tableHeadProps) {
             <tr className="border-b border-border">
                 {headers.map((header) => {
                     return (
-                        <th className="
-                        text-left
-                        text-xs md:text-lg 
-                        text-secondary 
-                        font-bold 
-                        uppercase 
-                        tracking-wide 
-                        py-2
-                        "
-
+                        <th
+                            key={header.label}
+                            className={`
+                            text-center
+                            text-xs md:text-lg
+                            text-secondary
+                            font-bold
+                            uppercase
+                            tracking-wide
+                            py-2
+                            px-2
+                            ${header.className}
+                        `}
                         >
-                            {header.toUpperCase()}
+                            {header.label.toUpperCase()}
                         </th>
                     )
                 })}
             </tr>
-        </thead >
+        </thead>
     )
 }
 
@@ -122,10 +129,10 @@ function TableData({ data, className = "" }) {
             className={`
                 text-gray-300 
                 font-bold 
-                text-center
+                ${typeof data === "number" ? "text-center" : "text-left"}
                 text-sm md:text-base
-                py-2 px-1
-                md:py-3 md:px-4
+                py-2 md:py-3  
+                px-2 md:px-4
                 ${className}
             `}
         >

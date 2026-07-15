@@ -107,7 +107,7 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                             Your Prediction
                         </p>
 
-                        <p className="text-5xl font-black text-white">
+                        <p className="text-lg md:text-5xl font-black text-white">
                             {prediction && (
                                 <div>
                                     {prediction?.home_score_prediction} - {prediction?.away_score_prediction}
@@ -123,7 +123,6 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                                 <span className="rounded-full bg-yellow-500/15 text-neutral-400 px-1 py-2 md:px-3 md:py-2 text-xs md:text-sm font-semibold">
                                     No Prediction yet
                                 </span>
-
                             )}
                         </p>
                     </div>
@@ -133,7 +132,7 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                             Final Result
                         </p>
 
-                        <p className="text-5xl font-black text-white">
+                        <p className="text-lg md:text-5xl font-black text-white">
                             {!hasResult && (
                                 <span className="rounded-full bg-yellow-500/15 text-neutral-400 px-1 py-2 md:px-3 md:py-2 text-xs md:text-sm font-semibold">
                                     Not yet played
