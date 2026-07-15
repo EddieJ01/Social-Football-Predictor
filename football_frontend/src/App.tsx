@@ -22,9 +22,7 @@ import LoadingScreen from "./components/ux/LoadingScreen"
 
 
 function App() {
-  const [tokenStatus, setTokenStatus] = useState(() => {
-    return localStorage.getItem("token") !== null;
-  });
+
 
   const [currentUser, setCurrentUser] = useState<User | null>(null)
   const [matchweek, setMatchweek] = useState(1); // TODO CHANGE default to current week
@@ -33,33 +31,40 @@ function App() {
   const [userLoading, setUserLoading] = useState(true)
 
   useEffect(() => {
-    if (tokenStatus) {
-      getCurrentUser()
-        .then((user) => {
-          setCurrentUser(user)
-        }).catch((err: Error) => {
-          setError(err.message)
-        }).finally(() => {
-          setUserLoading(false)
-        })
+    // check token exists before attempting a get user call
+    const token = localStorage.getItem("token");
+    if (!token) {
+      setUserLoading(false);
+      return;
     }
-  }, [])
+
+    getCurrentUser()
+      .then((user) => {
+        setCurrentUser(user)
+      }).catch((err: Error) => {
+        // remove expired token
+        localStorage.removeItem("token")
+        setCurrentUser(null)
+      }).finally(() => {
+        setUserLoading(false)
+      })
+  }, [currentUser])
 
   if (error) return <div>{error}</div>
-  if (userLoading && tokenStatus) return <LoadingScreen />
+  if (userLoading && currentUser) return <LoadingScreen />
 
 
   return (
     <>
-      <NavBar loggedIn={tokenStatus} setTokenStatus={setTokenStatus} />
+      <NavBar currentUser={currentUser} setCurrentUser={setCurrentUser} />
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
 
         <Route path="/predictions" element={<PredictionWeek matchweek={matchweek} setMatchweek={setMatchweek} />}></Route>
         <Route path="/fixture/:fixture_id" element={<Fixture />}></Route>
 
-        <Route path="/login" element={<Login setTokenStatus={setTokenStatus} setCurrentUser={setCurrentUser} />}></Route>
-        <Route path="/register" element={<Register setTokenStatus={setTokenStatus} setCurrentUser={setCurrentUser} />}></Route>
+        <Route path="/login" element={<Login setCurrentUser={setCurrentUser} />}></Route>
+        <Route path="/register" element={<Register setCurrentUser={setCurrentUser} />}></Route>
 
         <Route path="/profile/me" element={<Profile />}></Route>
         <Route path="/users/:user_id" element={<UserProfile />}></Route>

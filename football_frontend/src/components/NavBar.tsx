@@ -9,35 +9,35 @@ import LoadingScreen from './ux/LoadingScreen';
 
 function NavBar(
     {
-        loggedIn,
-        setTokenStatus,
+        currentUser,
+        setCurrentUser,
     }
         :
         {
-            loggedIn: boolean,
-            setTokenStatus: React.Dispatch<React.SetStateAction<boolean>>,
+            currentUser: User | null,
+            setCurrentUser: React.Dispatch<React.SetStateAction<User | null>>,
         }) {
+
     const navigate = useNavigate();
     const [isOpen, setIsOpen] = useState(false);
 
-    const [currentUser, setCurrentUser] = useState<User | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     const menuRef = useRef<HTMLDivElement>(null);
     const [userLoading, setUserLoading] = useState(true);
 
-    useEffect(() => {
-        if (loggedIn) {
-            getCurrentUser()
-                .then((user) => {
-                    setCurrentUser(user)
-                }).catch((err: Error) => {
-                    setError(err.message)
-                }).finally(() => {
-                    setUserLoading(false)
-                })
-        }
-    }, [])
+    // useEffect(() => {
+    //     if (loggedIn) {
+    //         getCurrentUser()
+    //             .then((user) => {
+    //                 setCurrentUser(user)
+    //             }).catch((err: Error) => {
+    //                 setError(err.message)
+    //             }).finally(() => {
+    //                 setUserLoading(false)
+    //             })
+    //     }
+    // }, [])
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
@@ -52,12 +52,12 @@ function NavBar(
     const handleLogout = () => {
         setIsOpen(false);
         localStorage.removeItem("token");
-        setTokenStatus(false);
+        setCurrentUser(null);
         navigate('/');
     };
 
     if (error) return <div>{error}</div>
-    if (userLoading && loggedIn) return <LoadingScreen />
+    // if (userLoading && currentUser) return <LoadingScreen />
 
     return (
         <>
@@ -72,7 +72,7 @@ function NavBar(
                 </div>
                 <div className="flex gap-6">
 
-                    {(loggedIn && currentUser) ? (
+                    {(currentUser) ? (
                         <div className="relative" ref={menuRef}>
                             <div
                                 onClick={() => setIsOpen(!isOpen)}
