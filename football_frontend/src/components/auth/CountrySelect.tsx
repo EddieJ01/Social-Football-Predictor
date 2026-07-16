@@ -2,23 +2,43 @@ import countries from "country-list";
 
 const countryOptions = countries.getData(); // [{ code: "US", name: "United States" }, ...]
 
+import { useState, useMemo } from 'react';
+
 function CountrySelect({ value, onChange, required = false }) {
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const filteredOptions = useMemo(() => {
+        return countryOptions.filter((c) =>
+            c.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }, [searchTerm]);
+
     return (
-        <select
-            className="w-full h-12 mb-4 rounded-lg bg-surface border border-border text-white pl-2 text-sm focus:border-secondary outline-none"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            required={required}
-        >
-            <option value="" disabled>
-                Select a country
-            </option>
-            {countryOptions.map((c) => (
-                <option key={c.code} value={c.code}>
-                    {c.name}
+        <div className="mb-4">
+            <input
+                type="text"
+                placeholder="Search country..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full h-10 mb-2 rounded-lg bg-surface border border-border text-white pl-2 text-sm focus:border-secondary outline-none"
+            />
+
+            <select
+                className="w-full h-12 rounded-lg bg-surface border border-border text-white pl-2 text-sm focus:border-secondary outline-none"
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                required={required}
+            >
+                <option value="" disabled>
+                    Select a country
                 </option>
-            ))}
-        </select>
+                {filteredOptions.map((c) => (
+                    <option key={c.code} value={c.code}>
+                        {c.name}
+                    </option>
+                ))}
+            </select>
+        </div>
     );
 }
 

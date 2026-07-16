@@ -60,7 +60,7 @@ function App() {
     <>
       <NavBar currentUser={currentUser} setCurrentUser={setCurrentUser} />
       <Routes>
-        <Route path="/" element={<HomePage />}></Route>
+        <Route path="/" element={<HomePage currentUser={currentUser} />}></Route>
 
         <Route path="/predictions" element={<PredictionWeek matchweek={matchweek} setMatchweek={setMatchweek} />}></Route>
         <Route path="/fixture/:fixture_id" element={<Fixture />}></Route>
