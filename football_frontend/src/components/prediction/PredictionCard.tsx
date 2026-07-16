@@ -74,8 +74,8 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                             src={`/logos/${fixture.home_team.logo_url}`}
                             alt="Arsenal"
                             className="
-                            h-8 md:h-16 
-                            w-8 `md:w-16"
+                            h-8 md:h-20 
+                            w-8 md:w-16"
                         />
                         <p className="font-bold text-sm md:text-lg text-gray-100">
                             {fixture.home_team.name}
@@ -91,7 +91,7 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                             src={`/logos/${fixture.away_team.logo_url}`}
                             alt="Chelsea"
                             className="
-                            h-8 md:h-16 
+                            h-8 md:h-20 
                             w-8 md:w-16"
                         />
                         <p className="font-bold text-xs md:text-lg text-gray-100">

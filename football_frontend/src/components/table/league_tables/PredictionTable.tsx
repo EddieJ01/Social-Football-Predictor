@@ -58,7 +58,7 @@ function PredictionTable() {
       rounded-2xl
       shadow-custom
       p-3 md:p-6
-      m-2
+      m-4
       h-[45vh] md:h-auto
          ">
             <div className="

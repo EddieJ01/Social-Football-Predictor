@@ -81,7 +81,7 @@ function App() {
 
         <Route path="/group/new" element={<CreateGroup />}></Route>
         <Route path="/groups/me" element={<MyGroups />}></Route>
-        <Route path="/groups/:id" element={<GroupDetail />}></Route>
+        <Route path="/groups/:id" element={<GroupDetail currentUser={currentUser} setCurrentUser={setCurrentUser} />}></Route>
       </Routes>
     </>
   )

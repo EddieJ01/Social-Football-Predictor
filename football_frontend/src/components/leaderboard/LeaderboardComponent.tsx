@@ -17,7 +17,7 @@ function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
         { label: "Name", className: "" },
         { label: "Username", className: "hidden sm:table-cell" },
         { label: "Points", className: "" },
-        { label: "Predictions", className: "md:table-cell" },
+        { label: "Predictions", className: "hidden md:table-cell" },
         { label: "Avg Accuracy", className: "hidden lg:table-cell" },
         { label: "Correct Results", className: "hidden lg:table-cell" },
         { label: "Correct Scores", className: "hidden xl:table-cell" },
@@ -30,7 +30,7 @@ function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
         border-border 
         rounded-2xl 
         shadow-custom 
-        p-6 
+        p-2 
         mt-4">
             <table className="w-full border-collapse">
                 <TableHead headers={headers} />
@@ -44,8 +44,8 @@ function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
                                 key={user.id}
                                 name={user.name}
                                 username={user.username}
-                                numPredictions={stats?.number_predictions}
                                 points={user.points}
+                                numPredictions={stats?.number_predictions}
                                 accuracy={stats?.avg_accuracy}
                                 correctResults={stats?.number_correct_result_predictions}
                                 correctScores={stats?.number_correct_score_predictions}

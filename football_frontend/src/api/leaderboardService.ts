@@ -31,6 +31,7 @@ export const getGroupLeaderboard = async (group_id: number): Promise<Leaderboard
         const response = await axiosInstance.get<Leaderboard[]>(
             `/api/leaderboard/group/${group_id}`
         );
+        console.log(response.data)
         return response.data;
 
     } catch (error) {

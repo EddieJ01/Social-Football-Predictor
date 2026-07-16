@@ -30,15 +30,20 @@ export function TableRowLeaderboard({
 }: TableRowLeaderboardProps) {
     return (
 
-        <tr onClick={onClick} className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 cursor-pointer">
+        <tr onClick={onClick} className="border-b 
+        border-border 
+        hover:bg-background_hov/10 
+        transition-colors 
+        duration-150 
+        cursor-pointer">
             <TableData data={name} className="" />
-            <TableData data={username} className="hidden" />
+            <TableData data={username} className="hidden md:table-cell text-xs " />
             <TableData data={points} className="" />
-            <TableData data={numPredictions} className="sm:table-cell" />
-            <TableData data={accuracy} className="hidden sm:table-cell" />
-            <TableData data={correctResults} className="hidden sm:table-cell" />
-            <TableData data={correctScores} className="hidden sm:table-cell" />
-            <TableData data={currentStreak} className="hidden sm:table-cell" />
+            <TableData data={numPredictions} className="hidden sm:table-cell text-xs" />
+            <TableData data={accuracy} className="hidden sm:table-cell text-xs" />
+            <TableData data={correctResults} className="hidden sm:table-cell text-xs" />
+            <TableData data={correctScores} className="hidden sm:table-cell text-xs" />
+            <TableData data={currentStreak} className="hidden sm:table-cell text-xs" />
         </tr>
 
     );
@@ -103,8 +108,8 @@ export function TableHead({ headers }: tableHeadProps) {
                         <th
                             key={header.label}
                             className={`
-                            text-center
-                            text-xs md:text-lg
+                            text-left
+                            text-xs md:text-sm
                             text-secondary
                             font-bold
                             uppercase
@@ -130,7 +135,7 @@ function TableData({ data, className = "" }) {
                 text-gray-300 
                 font-bold 
                 ${typeof data === "number" ? "text-center" : "text-left"}
-                text-sm md:text-base
+                text-sm md:text-sm
                 py-2 md:py-3  
                 px-2 md:px-4
                 ${className}

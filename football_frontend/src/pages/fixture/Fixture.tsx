@@ -111,9 +111,13 @@ function Fixture() {
                     items-center
                     my-10
                 ">
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="flex flex-col items-center gap-3 
+                    ">
                         <img
-                            className="w-24 h-24"
+                            className="
+                            h-8 md:h-20 
+                            w-8 md:w-16
+                            my-4"
                             src={`/logos/${fixture?.home_team.logo_url}`}
                             alt={fixture?.home_team.name}
                         />
@@ -131,13 +135,18 @@ function Fixture() {
                     >
                         VS
                     </div>
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="flex flex-col items-center gap-3 
+                    
+                    ">
                         <img
-                            className="w-24 h-24"
+                            className="
+                            h-8 md:h-20 
+                            w-8 md:w-16
+                            my-4"
                             src={`/logos/${fixture?.away_team.logo_url}`}
                             alt={fixture?.away_team.name}
                         />
-                        <h2 className="text-2xl font-bold">
+                        <h2 className="text-2xl font-bold text-center">
                             {fixture?.away_team.name}
                         </h2>
                     </div>

@@ -7,6 +7,7 @@ function MatchWeekControl({ matchweek, setMatchweek }) {
 
         <div className="flex justify-between items-center md:w-[100%] 
         border border-border 
+        text-center
         rounded-2xl 
         shadow-custom 
         max-w-6xl
@@ -20,8 +21,8 @@ function MatchWeekControl({ matchweek, setMatchweek }) {
 
                 className="
                     mx-6
-                    w-12 md:w-32
-                    h-12 md:h-32
+                    w-12 md:w-16
+                    h-12 md:h-16
                     cursor-pointer
                     text-gray-300
                     md:hover:text-secondary
@@ -37,8 +38,8 @@ function MatchWeekControl({ matchweek, setMatchweek }) {
 
                 className="
                     mx-6
-                    w-12 md:w-32
-                    h-12 md:h-32
+                    w-12 md:w-16
+                    h-12 md:h-16
                     cursor-pointer
                     text-gray-300
                     md:hover:text-secondary
