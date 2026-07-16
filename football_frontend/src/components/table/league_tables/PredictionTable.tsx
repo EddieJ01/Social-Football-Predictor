@@ -11,7 +11,18 @@ import LoadingScreen from "../../ux/LoadingScreen";
 
 
 function PredictionTable() {
-    const headers = ["Pos", "Team", "Pl", "W", "D", "L", "GF", "GA", "GD", "Pts"]
+    const headers = [
+        { label: "Pos", className: "md:table-cell" },
+        { label: "Team", className: "md:table-cell" },
+        { label: "Pl", className: "hidden md:table-cell" },
+        { label: "W", className: "hidden md:table-cell" },
+        { label: "D", className: "hidden md:table-cell" },
+        { label: "L", className: "hidden md:table-cell" },
+        { label: "GF", className: "hidden md:table-cell" },
+        { label: "GA", className: "hidden md:table-cell" },
+        { label: "GD", className: "hidden md:table-cell" },
+        { label: "Pts", className: "md:table-cell" }
+    ];
 
 
     const [predictedStandings, setPredictedStandings] = useState<TeamStats[] | null>(null)
@@ -35,26 +46,39 @@ function PredictionTable() {
 
 
     return (
-        <div className="flex flex-col flex-1 items-center 
-        bg-surface border border-border rounded-2xl shadow-custom 
-        p-6 m-6
+        <div className="flex 
+         flex-col
+      bg-surface
+      border border-border
+      rounded-2xl
+      shadow-custom
+      p-3 md:p-6
+      my-2
+      h-[45vh] md:h-auto
          ">
-            <div className="text-gray-300 font-extrabold text-3xl my-3">Predicted PL Table</div>
-            <table className="w-full border-collapse">
-                <TableHead headers={headers} />
-                {predictedStandings && (
-                    <tbody>
-                        {predictedStandings.map((team) => {
-                            return (
-                                <TableRowLive
-                                    key={team.id}
-                                    team={team}
-                                />
-                            );
-                        })}
-                    </tbody>
-                )}
-            </table>
+            <div className="
+            text-gray-300 
+            font-extrabold 
+            text-xl md:text-3xl 
+            my-3">Predicted PL Table</div>
+            <div className="w-full overflow-x-auto">
+                <table className="w-full ">
+                    <TableHead headers={headers} />
+                    {predictedStandings && (
+                        <tbody>
+                            {predictedStandings.map((team) => {
+                                return (
+                                    <TableRowLive
+                                        key={team.id}
+                                        team={team}
+                                    />
+                                );
+                            })}
+                        </tbody>
+                    )}
+                </table>
+
+            </div>
         </div>
     )
 }

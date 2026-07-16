@@ -22,10 +22,10 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
 
     return (
         <>
-            <nav className="bg-background border-border">
-                <div className="mx-auto flex h-16 items-center justify-start p-4">
+            <nav className="bg-background border-">
+                <div className="sticky mx-auto flex h-16 items-center justify-start p-4">
                     {/* Desktop layout */}
-                    <div className="hidden md:flex justify-between w-[100%] ">
+                    <div className="hidden md:flex items-center justify-between w-[100%] ">
                         <div className="flex gap-6">
                             <Link to="/">Home</Link>
                             <Link to="/predictions">Your Predictions</Link>
@@ -39,8 +39,8 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
                     </div>
 
                     {/* Mobile layout */}
-                    <div className="md:hidden flex items-center justify-between w-[100%] p-2 ">
-                        <div className="flex">
+                    <div className="fixed bg-background top-0 left-0 right-0 z-50 md:hidden flex items-center justify-between w-[100%] p-2 ">
+                        <div className="flex ">
                             <button onClick={() => setHamburgerOpen(!hamburgerOpen)}>
                                 <Menu />
                             </button>
@@ -58,6 +58,8 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
                         <Link to="/leaderboard">Leaderboard</Link>
                         <Link to="/profile/me">Profile</Link>
                         <Link to="/groups/me">My Groups</Link>
+                        <Link to="/login">Login</Link>
+                        <Link to="/register">Register</Link>
                     </div>
                 )}
             </nav>

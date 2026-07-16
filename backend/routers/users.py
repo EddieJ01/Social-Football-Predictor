@@ -125,38 +125,6 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         
     return user
 
-@router.get("/{user_id}", response_model=UserResponse)
-def get_user(user_id, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    """Get a user by their ID.
-
-    Retrieves a specific user profile for the supplied user ID. Access is
-    currently not restricted beyond existence checks.
-
-    Args:
-        user_id: The ID of the user to retrieve.
-        current_user: The currently authenticated user, resolved via dependency injection.
-        db: Database session used to query the user.
-
-    Returns:
-        UserResponse: The requested user profile.
-
-    Raises:
-        HTTPException: 404 if no user with the supplied ID exists.
-    """
-    exception = HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail="User not found",
-    )
-
-    # TODO check if current_user has permission to view this user's profile
-    # Fetch the user from database
-    user = db.query(User).filter(User.id == int(user_id)).first()
-    if user is None:
-        raise exception
-        
-    return user
-
-
 
 @router.get("/all", response_model=List[UserResponse])
 def get_all_users(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
@@ -194,3 +162,36 @@ def get_all_users(token: str = Depends(oauth2_scheme), db: Session = Depends(get
         raise credentials_exception
         
     return users
+
+@router.get("/{user_id}", response_model=UserResponse)
+def get_user(user_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Get a user by their ID.
+
+    Retrieves a specific user profile for the supplied user ID. Access is
+    currently not restricted beyond existence checks.
+
+    Args:
+        user_id: The ID of the user to retrieve.
+        current_user: The currently authenticated user, resolved via dependency injection.
+        db: Database session used to query the user.
+
+    Returns:
+        UserResponse: The requested user profile.
+
+    Raises:
+        HTTPException: 404 if no user with the supplied ID exists.
+    """
+    exception = HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="User not found",
+    )
+
+    # TODO check if current_user has permission to view this user's profile
+    # Fetch the user from database
+    user = db.query(User).filter(User.id == int(user_id)).first()
+    if user is None:
+        raise exception
+        
+    return user
+
+

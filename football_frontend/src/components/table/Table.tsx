@@ -72,16 +72,16 @@ export function TableRowLive({ team }: tableRowProps) {
 
     return (
         <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 ">
-            <TableData data={team.pos} className="w-[10%]" />
-            <TableData data={team.name} className="w-auto text-left" />
-            <TableData data={team.played} className="w-[10%]" />
-            <TableData data={team.won} className="w-[10%]" />
-            <TableData data={team.drawn} className="w-[10%]" />
-            <TableData data={team.lost} className="w-[10%]" />
+            <TableData data={team.pos} className="md:table-cell" />
+            <TableData data={team.name} className="table-cell" />
+            <TableData data={team.played} className="hidden md:table-cell" />
+            <TableData data={team.won} className="hidden md:table-cell" />
+            <TableData data={team.drawn} className="hidden md:table-cell" />
+            <TableData data={team.lost} className="hidden md:table-cell" />
             <TableData data={team.goals_for} className="hidden md:table-cell" />
             <TableData data={team.goals_against} className="hidden md:table-cell" />
             <TableData data={team.goal_difference} className="hidden md:table-cell" />
-            <TableData data={team.points} className="w-[10%]" />
+            <TableData data={team.points} className="table-cell" />
         </tr>
     );
 }

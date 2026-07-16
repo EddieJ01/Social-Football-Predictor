@@ -4,49 +4,63 @@ import type { Group } from "../../pages/group/MyGroups";
 interface GroupSummaryProps {
     group: Group
 }
-
 function GroupSummary({ group }: GroupSummaryProps) {
     return (
-        <div className="flex items-center">
-            <Link to={`/groups/${group.id}`} className="flex flex-2">
-                <div
-                    className="group hover:bg-surface/30 bg-surface border border-border shadow-custom p-6 m-4 rounded-2xl 
-                        flex justify-between transition-all duration-200 ease-out hover:-translate-y-1 cursor-pointer w-[400px]"
-                >
-                    <div className="flex flex-col justify-evenly 
-                    group-hover:text-black 
-                    w-[50%]">
-                        <div className="font-extrabold text-gray-300 text-md  mr-2">
-                            {group.name}
-                        </div>
-                        <div className="font-medium text-gray-300 text-xs mt-2 ">
-                            Owner: {group.owner.name}
-                        </div>
-                        <Link to={`/group/${group.id}/edit`} className=" 
-                        bg-secondary 
-                        text-black 
-                        py-2 px-4 
-                        mt-3
-                        rounded-2xl 
-                        font-semibold 
-                        cursor-pointer 
-                        hover:bg-background_hov hover:scale-105 transition-transform duration-150 ease-in-out ">
-                            Edit Group
-                        </Link>
-                    </div>
-                    <div >
-                        <div className="my-2">Your Position: 12</div>
-                        <div className="my-2">Leader:  </div>
-                        <div className="my-2">National Rank: </div>
-                        <div className="my-2">Global Rank: </div>
-                    </div>
+        <div className="mx-auto w-full max-w-2xl p-4">
+            <div className="rounded-2xl border border-border bg-surface shadow-custom transition-all duration-200 hover:-translate-y-1 hover:bg-surface/30">
 
+                <Link
+                    to={`/groups/${group.id}`}
+                    className="block p-5 md:p-6"
+                >
+                    <div className="flex flex-col gap-6 md:flex-row md:justify-between">
+
+                        <div className="flex-1">
+                            <h2 className="text-xl font-bold text-gray-200">
+                                {group.name}
+                            </h2>
+
+                            <p className="mt-1 text-sm text-gray-400">
+                                Owner: {group.owner.name}
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:text-right">
+                            <div>
+                                <p className="text-gray-400">Your Position</p>
+                                <p className="font-semibold">-</p>
+                            </div>
+
+                            <div>
+                                <p className="text-gray-400">Leader</p>
+                                <p className="font-semibold">—</p>
+                            </div>
+
+                            <div>
+                                <p className="text-gray-400">National Rank</p>
+                                <p className="font-semibold">—</p>
+                            </div>
+
+                            <div>
+                                <p className="text-gray-400">Global Rank</p>
+                                <p className="font-semibold">—</p>
+                            </div>
+                        </div>
+                    </div>
+                </Link>
+
+                <div className="border-t border-border px-5 py-4 md:px-6">
+                    <Link
+                        to={`/group/${group.id}/edit`}
+                        className="inline-flex rounded-xl bg-secondary px-4 py-2 font-semibold text-black transition hover:scale-105 hover:bg-background_hov"
+                    >
+                        Edit Group
+                    </Link>
                 </div>
 
-            </Link>
-
+            </div>
         </div>
-
     );
 }
+
 export default GroupSummary;

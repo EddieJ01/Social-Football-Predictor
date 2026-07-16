@@ -50,7 +50,9 @@ function PredictionWeek({ matchweek, setMatchweek }) {
     if (loading) return <LoadingScreen />
 
     return (
-        <>
+        <div className="flex flex-col items-center">
+
+
             <MatchWeekControl matchweek={matchweek} setMatchweek={setMatchweek} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4
             px-8
@@ -69,7 +71,8 @@ function PredictionWeek({ matchweek, setMatchweek }) {
                     );
                 })}
             </div>
-        </>
+        </div>
+
     );
 }
 

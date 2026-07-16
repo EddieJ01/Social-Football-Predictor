@@ -19,8 +19,8 @@ function Fixture() {
     const [fixture, setFixture] = useState<Fixture | null>(null);
     const [prediction, setPrediction] = useState<Prediction | null>(null);
 
-    const [homePrediction, setHomePrediction] = useState(0);
-    const [awayPrediction, setAwayPrediction] = useState(0);
+    const [homePrediction, setHomePrediction] = useState<number>(0);
+    const [awayPrediction, setAwayPrediction] = useState<number>(0);
 
     const [fixtureLoading, setFixtureLoading] = useState(true);
     const [predictionLoading, setPredictionLoading] = useState(true);

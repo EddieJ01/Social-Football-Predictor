@@ -11,7 +11,19 @@ import LoadingScreen from "../../ux/LoadingScreen";
 
 function LivePLTable() {
 
-    const headers = ["Pos", "Team", "Pl", "W", "D", "L", "GF", "GA", "GD", "Pts"]
+
+    const headers = [
+        { label: "Pos", className: "md:table-cell" },
+        { label: "Team", className: "md:table-cell" },
+        { label: "Pl", className: "hidden md:table-cell" },
+        { label: "W", className: "hidden md:table-cell" },
+        { label: "D", className: "hidden md:table-cell" },
+        { label: "L", className: "hidden md:table-cell" },
+        { label: "GF", className: "hidden md:table-cell" },
+        { label: "GA", className: "hidden md:table-cell" },
+        { label: "GD", className: "hidden md:table-cell" },
+        { label: "Pts", className: "md:table-cell" }
+    ];
 
     // call endpoint to get LIVE results data
     const [teamsLiveStandings, setTeamsLiveStandings] = useState<TeamStats[] | null>(null)
@@ -33,19 +45,18 @@ function LivePLTable() {
     if (teamsLoading) return <LoadingScreen />
     if (error) return <div>{error}</div>
 
+
     return (
         <div className="
         flex 
-        flex-col 
-        flex-1 items-center 
-        bg-surface 
-        border 
-        border-border 
-        rounded-2xl 
-        shadow-custom 
-        p-2 md:p-6 
-        m-2 md:m-6
-        my-4
+        flex-col
+        bg-surface
+        border border-border
+        rounded-2xl
+        shadow-custom
+        p-3 md:p-6
+        my-2
+        h-[45vh] md:h-auto
          ">
             <div className="
             text-gray-300 
@@ -54,7 +65,7 @@ function LivePLTable() {
             my-3
             ">Live PL table</div>
             <div className="w-full overflow-x-auto">
-                <table className="w-full table-fixed border-collapse ">
+                <table className="w-full border-collapse ">
                     <TableHead headers={headers} />
                     {teamsLiveStandings && (
                         <tbody>

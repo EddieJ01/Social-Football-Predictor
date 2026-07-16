@@ -30,9 +30,13 @@ function AuthLinks({ currentUser, setCurrentUser, menuRef }) {
                 <div className="relative" ref={menuRef}>
                     <div
                         onClick={() => setIsOpen(!isOpen)}
-                        className="flex items-center justify-center mr-2 text-black 
-                                        rounded-full w-12 h-12 cursor-pointer
-                                        bg-gradient-to-br from-[#e7d378] to-[#d1a90a] border-2 border-black"
+                        className="  p-6 
+                        text-black 
+                        flex items-center justify-center
+                        rounded-full 
+                        w-12 h-12 
+                        cursor-pointer
+                        bg-gradient-to-br from-[#e7d378] to-[#d1a90a] border-2 border-black"
                     >
                         <div className="font-bold text-2xl">{Array.from(currentUser.name)[0]}</div>
                     </div>
@@ -49,10 +53,10 @@ function AuthLinks({ currentUser, setCurrentUser, menuRef }) {
                     )}
                 </div>
             ) : (
-                <>
-                    <Link className='text-secondary' to="/login">Login</Link>
-                    <Link className='text-secondary' to="/register">Create Account</Link>
-                </>
+                <div>
+                    <Link className='text-secondary mx-2' to="/register">Create Account</Link>
+                    <Link className='text-secondary mx-2' to="/login">Login</Link>
+                </div>
             )}
         </div>
     )

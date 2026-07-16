@@ -1,15 +1,14 @@
 import { Link } from "react-router";
+import About from "./About";
 
 function HomePage() {
     return (
-        <div className="flex flex-col items-center justify-start h-[100vh]">
-            <div className="mt-48 text-gray-300 font-bold text-5xl">
+        <div className="flex flex-col items-center justify-start ">
+            <div className="mt-8 text-gray-300 font-bold text-lg md:text-5xl">
                 Welcome to the Social Football Predictor.
             </div>
-
-
             <div className="
-            reg-link mt-12 
+            reg-link mt-8 
             text-gray-300 
             font-bold 
             text-2xl"
@@ -23,10 +22,8 @@ function HomePage() {
                     </Link>
                 </span>
             </div>
-
-
             <div className="
-            reg-link mt-6 
+            reg-link mt-2 
             text-gray-300 
             font-bold 
             text-2xl"
@@ -40,7 +37,9 @@ function HomePage() {
                     </Link>
                 </span>
             </div>
-
+            <div className="m-4 mt-8">
+                <About />
+            </div>
         </div >
     )
 }

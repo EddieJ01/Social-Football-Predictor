@@ -72,7 +72,7 @@ function Register({ setCurrentUser }) {
                 onSubmit={handleRegisterForm}
                 footer={
                     <h6 className="text-center text-gray-300 text-sm mt-5 font-normal">
-                        Already have an account??{" "}
+                        Already have an account?{" "}
                         <Link className="font-bold text-secondary text-sm" to="/login">
                             Login
                         </Link>
