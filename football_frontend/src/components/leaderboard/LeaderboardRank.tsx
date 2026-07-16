@@ -104,7 +104,7 @@ function LeaderboardRank() {
                         <div className="text-sm text-gray-300 font-extrabold p-4 hover:text-black">My Groups</div>
 
                         {dropdownOpen && (
-                            <div className="absolute top-full left-0 bg-surface border border-border rounded-xl mt-1 z-10 w-48">
+                            <div className="absolute top-full left-0 bg-surface border border-border rounded-xl mt-1 z-10 w-48 text-white">
                                 {userGroups.map((g) => (
                                     <div
                                         key={g.id}
