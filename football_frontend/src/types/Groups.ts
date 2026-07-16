@@ -7,6 +7,7 @@ export interface Group {
     creator: User
     owner: User
     members: User[]
+    invite_code: string
 }
 
 interface GroupMemberInput {

@@ -136,6 +136,7 @@ def get_group(group_id: int,
         creator=UserResponse.model_validate(group.creator),
         owner=UserResponse.model_validate(group.owner),
         members=[UserResponse.model_validate(m) for m in members],
+        invite_code=group.invite_code
     )
 
 

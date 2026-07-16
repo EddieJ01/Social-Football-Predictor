@@ -11,14 +11,16 @@ import { getGroup } from "../../api/groupService";
 import { getGroupLeaderboard } from "../../api/leaderboardService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
+import { getCurrentUser } from "../../api/userService";
 
-function GroupDetail() {
+function GroupDetail({ currentUser, setCurrentUser }) {
 
     const { id } = useParams<{ id: string }>()
     const [group, setGroup] = useState<Group | null>(null)
 
     const [groupLoading, setGroupLoading] = useState(true);
     const [leaderboardLoading, setLeaderboardLoading] = useState(true);
+    const [userLoading, setUserLoading] = useState(true);
 
     const [leaderboardData, setLeaderboardData] = useState<Leaderboard[] | null>(null);
 
@@ -45,10 +47,29 @@ function GroupDetail() {
                     setLeaderboardLoading(false)
                 })
         }
+
+
     }, [])
 
+    useEffect(() => {
+        console.log("getting current User")
+        if (!currentUser) {
+            getCurrentUser()
+                .then((currentUser) => {
+                    setCurrentUser(currentUser)
+                }).catch((err: Error) => {
+                    setError(err.message)
+                }).finally(() => {
+                    setUserLoading(false)
+                })
+        } {
+            setUserLoading(false);
+        }
+    }, [currentUser, setCurrentUser])
 
-    const loading = groupLoading || leaderboardLoading;
+
+
+    const loading = groupLoading || leaderboardLoading || userLoading;
 
     const leaderboard = group ? sortByPoints(group.members) : [];
     const leader = leaderboard[0] ?? null;
@@ -56,19 +77,40 @@ function GroupDetail() {
     if (loading) return <LoadingScreen />
     if (error) return <ErrorMessageCard message={error} />
 
+    const isOwner = (group?.owner.id == currentUser.id);
 
     return (
         <>
             {!loading && group && (
-                <>
-                    <div className="">Group: {group.name} </div>
-                    <div className="creator">Created by: {group.creator.name}</div>
-                    <div>Number of Members: {group.members.length}</div>
-                    <div className="leader">Leader: {leader?.username ?? "No members yet"}</div>
-                    <div className="date-createed">Created: (date)</div>
+                <div className="flex 
+                flex-col 
+                bg-surface 
+                border border-border 
+                shadow-custom  
+                rounded-2xl 
+                my-8 
+                p-8
+                md:max-w-[50%]
+                mx-2 md:mx-auto">
 
+                    <div className="flex flex-col md:flex-row justify-evenly mb-8">
+                        <div className="left flex flex-col">
+                            {isOwner && (
+                                <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Invite Code:</span><span className="underline text-secondary text-sm md:text-xl">{group.invite_code}</span></div>
+                            )}
+                            <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Name:</span><span className="text-secondary text-sm md:text-base">{group.name}</span> </div>
+                            <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Created by</span><span className="text-secondary"> {group.creator.username}</span></div>
+
+                        </div>
+                        <div className="flex flex-col justify-center">
+
+                            <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Number of Members:</span><span className="text-secondary text-sm md:text-3xl">{group.members.length}</span></div>
+                            <div className="my-1 md:my-4"><span className=" text-lg md:text-3xl mr-2">1st Place</span><span className="text-secondary text-md md:text-3xl"> {leader?.username ?? "No members yet"} ({leader?.points} pts)</span></div>
+
+                        </div>
+                    </div>
                     <LeaderboardComponent leaderboardStats={leaderboardData} />
-                </>
+                </div>
             )}
             {!loading && !group && (
                 <div className="">Group not found.</div>

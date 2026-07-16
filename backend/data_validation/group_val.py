@@ -18,6 +18,7 @@ class GroupResponse(BaseModel):
     creator: UserResponse
     owner: UserResponse
     members: List[UserResponse]
+    invite_code: str
 
     model_config = ConfigDict(from_attributes=True)
 
