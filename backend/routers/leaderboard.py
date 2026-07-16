@@ -13,6 +13,12 @@ from data_validation.leaderboard_val import LeaderboardResponse
 from database import get_db
 from dependancies import get_current_user
 
+import logging
+
+
+logging.basicConfig(level=logging.DEBUG)
+logger = logging.getLogger(__name__)
+
 
 router = APIRouter(prefix="/api/leaderboard", tags=['Leaderboard'])
 
@@ -203,6 +209,7 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
                 user=UserResponse.model_validate(user),
                 user_stats=UserStatsResponse(
                     user_id=user.id,
+                    best_rank=best_rank,
                     number_predictions=number_predictions,
                     number_correct_result_predictions=stats["number_correct_result_predictions"],
                     number_correct_score_predictions=stats["number_correct_score_predictions"],
@@ -213,8 +220,7 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
                     best_week=1,
                     worst_week=1,
                     best_team=best_team,
-                    worst_team=best_team,
-                    best_rank=best_rank
+                    worst_team=best_team
                 ),
             )
         )
@@ -295,7 +301,7 @@ def get_group_prediction_stats(current_user: User, group_id: int, db: Session) -
 
     Returns:
         dict[int, dict]: A mapping of user IDs to their aggregated prediction statistics.
-    """
+    """   
     rows = (
         db.query(
             Prediction.user_id,
@@ -309,6 +315,7 @@ def get_group_prediction_stats(current_user: User, group_id: int, db: Session) -
         )
         .join(User, Prediction.user_id == User.id)
         .join(GroupMembership, User.id == GroupMembership.user_id)
+        .filter(GroupMembership.group_id == group_id)
         .group_by(Prediction.user_id)
         .all()
     )
