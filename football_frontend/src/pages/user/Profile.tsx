@@ -10,6 +10,7 @@ import type { Prediction } from "../../types/Predictions";
 import { getCurrentUser } from "../../api/userService";
 import { getCurrentUserPredictions } from "../../api/predictionService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
+import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 
 
 function ProfilePage() {
@@ -45,7 +46,7 @@ function ProfilePage() {
 
     // 7. Conditional rendering based on state
     if (loading) return <LoadingScreen />;
-    if (error) return <div>{error}</div>;
+    if (error) return <ErrorMessageCard message="You must be signed in to view your profile" />
 
     // 8. Main JSX return
     return (

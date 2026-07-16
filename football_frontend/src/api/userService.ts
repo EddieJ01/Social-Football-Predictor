@@ -53,7 +53,7 @@ export const loginUser = async (payload: URLSearchParams) => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching users');
+        throw new Error('Incorrect Login details');
     }
 }
 

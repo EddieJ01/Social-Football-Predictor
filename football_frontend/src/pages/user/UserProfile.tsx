@@ -14,6 +14,7 @@ import type { User } from "../../types/User";
 import ProfileSummary from "../../components/user/ProfileSummary";
 import { getSpecificUser } from "../../api/userService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
+import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 
 
 // 3. Component function
@@ -40,7 +41,7 @@ function UserProfile() {
 
     // 7. Conditional rendering based on state
     if (loading) return <LoadingScreen />;
-    if (error) return <div>{error}</div>;
+    if (error) return <ErrorMessageCard message={error} />
 
     return (
         <>

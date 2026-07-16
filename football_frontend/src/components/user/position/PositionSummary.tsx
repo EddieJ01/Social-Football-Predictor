@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getGlobalPosition, getGroupPosition, getNationalPosition, type UserPosition } from "../../../api/positionService";
 import LoadingScreen from "../../ux/LoadingScreen";
+import ErrorMessageCard from "../../error/ErrorMessageCard";
 
 function PositionSummary({ scope, group_id }) {
 
@@ -43,7 +44,7 @@ function PositionSummary({ scope, group_id }) {
 
 
     if (positionLoading) return <LoadingScreen />
-    if (error) return <div>{error}</div>
+    if (error) return <ErrorMessageCard message="Error Registering user - please try again" />
 
 
     return (

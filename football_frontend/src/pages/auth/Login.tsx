@@ -9,6 +9,7 @@ import AuthForm from '../../components/auth/AuthForm';
 import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
 import { loginUser } from '../../api/userService';
+import ErrorMessageCard from '../../components/error/ErrorMessageCard';
 
 function Login({ setCurrentUser }) {
 
@@ -38,7 +39,7 @@ function Login({ setCurrentUser }) {
         }
     }
 
-    if (error) return <div>{error}</div>
+    if (error) return <ErrorMessageCard message={error} />
 
     return (
         <AuthForm

@@ -6,6 +6,7 @@ import { TableHead, TableRowLive } from "../Table";
 
 import { getPredictedStandings } from "../../../api/teamService";
 import LoadingScreen from "../../ux/LoadingScreen";
+import ErrorMessageCard from "../../error/ErrorMessageCard";
 
 
 
@@ -42,7 +43,11 @@ function PredictionTable() {
     }, [])
 
     if (teamsLoading) return <LoadingScreen />
-    if (error) return <div>{error}</div>
+    if (error) return (
+        <div className="mx-32">
+            <ErrorMessageCard message="You must be signed in to view your predicted pl table" />
+        </div >
+    )
 
 
     return (
@@ -53,14 +58,14 @@ function PredictionTable() {
       rounded-2xl
       shadow-custom
       p-3 md:p-6
-      my-2
+      m-2
       h-[45vh] md:h-auto
          ">
             <div className="
             text-gray-300 
             font-extrabold 
             text-xl md:text-3xl 
-            my-3">Predicted PL Table</div>
+            m-3">Predicted PL Table</div>
             <div className="w-full overflow-x-auto">
                 <table className="w-full ">
                     <TableHead headers={headers} />

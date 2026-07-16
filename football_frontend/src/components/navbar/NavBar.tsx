@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { User } from '../../types/User';
 import { Menu } from 'lucide-react';
 import AuthLinks from './AuthLinks';
+import ErrorMessageCard from '../error/ErrorMessageCard';
 
 interface NavBarProps {
     currentUser: User | null,
@@ -18,7 +19,7 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
     const [error, setError] = useState<string | null>(null);
 
 
-    if (error) return <div>{error}</div>
+    if (error) return <ErrorMessageCard message={error} />
 
     return (
         <>

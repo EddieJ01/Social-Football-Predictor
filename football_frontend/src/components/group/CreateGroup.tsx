@@ -10,6 +10,7 @@ import type { GroupCreate } from "../../types/Groups";
 import { getAllUsers } from "../../api/userService";
 import { createGroup } from "../../api/groupService";
 import { useNavigate } from "react-router";
+import ErrorMessageCard from "../error/ErrorMessageCard";
 
 function CreateGroup() {
 
@@ -49,7 +50,7 @@ function CreateGroup() {
         }
     }
 
-    if (error) return <div>{error}</div>;
+    if (error) return <ErrorMessageCard message={error} />
 
 
     return (

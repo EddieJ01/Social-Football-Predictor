@@ -9,6 +9,7 @@ import type { Prediction } from "../../types/Predictions";
 import { getCurrentUserMatchweekPredictions } from "../../api/predictionService";
 import { getmatchweekFixtures } from "../../api/fixtureService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
+import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 
 
 
@@ -46,7 +47,7 @@ function PredictionWeek({ matchweek, setMatchweek }) {
 
     const loading = fixturesLoading || predictionsLoading;
 
-    if (error) return <div>{error}</div>
+    if (error) return <ErrorMessageCard message="You must be signed in to see your predictions" />
     if (loading) return <LoadingScreen />
 
     return (

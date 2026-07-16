@@ -8,6 +8,7 @@ import PasswordInput from '../../components/input/PasswordInput';
 import CountrySelect from '../../components/auth/CountrySelect';
 import { loginUser, registerUser } from '../../api/userService';
 import type { RegisterUser } from '../../types/User';
+import ErrorMessageCard from '../../components/error/ErrorMessageCard';
 
 
 
@@ -61,7 +62,7 @@ function Register({ setCurrentUser }) {
         }
     }
 
-    if (error) return <div>{error}</div>
+    if (error) return <ErrorMessageCard message={error} />
 
 
     return (

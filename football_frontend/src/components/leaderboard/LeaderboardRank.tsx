@@ -10,6 +10,7 @@ import { getGlobalLeaderboard, getGroupLeaderboard, getNationalLeaderboard } fro
 import LeaderboardComponent from "./LeaderboardComponent";
 import LoadingScreen from "../ux/LoadingScreen";
 import PositionSummary from "../user/position/PositionSummary";
+import ErrorMessageCard from "../error/ErrorMessageCard";
 
 function LeaderboardRank() {
 
@@ -69,7 +70,7 @@ function LeaderboardRank() {
 
     const loading = leaderboardLoading || userGroupsLoading;
 
-    if (error) return <div>{error}</div>
+    if (error) return <ErrorMessageCard message="You must be signed in to view this leaderboard" />
     if (loading) return <LoadingScreen />
 
     return (

@@ -10,6 +10,7 @@ import { getFixture } from "../../api/fixtureService";
 import type { Prediction, predictionCreate } from "../../types/Predictions";
 import type { Fixture } from "../../types/Fixtures";
 import LoadingScreen from "../../components/ux/LoadingScreen";
+import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 
 function Fixture() {
 
@@ -88,7 +89,7 @@ function Fixture() {
 
     // 7. Conditional rendering based on state
     if (loading) return <LoadingScreen />
-    if (error) return <div>{error}</div>;
+    if (error) return <ErrorMessageCard message={error} />
 
     return (
 

@@ -7,6 +7,7 @@ import type { Group } from "../../types/Groups";
 import { getCurrentUserGroups } from "../../api/groupService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import { useNavigate } from "react-router";
+import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 
 
 function MyGroups() {
@@ -29,7 +30,7 @@ function MyGroups() {
             })
     }, [])
 
-    if (error) return <div>{error}</div>
+    if (error) return <ErrorMessageCard message="You must be signed in to view your groups" />
 
     return (
         <>

@@ -52,7 +52,7 @@ function App() {
       })
   }, [])
 
-  if (error) return <div>{error}</div>
+
   if (userLoading && currentUser) return <LoadingScreen />
 
 

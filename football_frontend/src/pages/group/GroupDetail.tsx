@@ -10,6 +10,7 @@ import { sortByPoints } from "../../utils/leaderboard";
 import { getGroup } from "../../api/groupService";
 import { getGroupLeaderboard } from "../../api/leaderboardService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
+import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 
 function GroupDetail() {
 
@@ -53,7 +54,7 @@ function GroupDetail() {
     const leader = leaderboard[0] ?? null;
 
     if (loading) return <LoadingScreen />
-    if (error) return <div>{error}</div>
+    if (error) return <ErrorMessageCard message={error} />
 
 
     return (
