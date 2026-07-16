@@ -26,7 +26,7 @@ class User(Base):
 
     predictions: Mapped[Optional[List["Prediction"]]] = relationship(back_populates="user")
     country: Mapped["Country"] = relationship()
-
+    
 
 class Fixture(Base):
     __tablename__ = "fixtures"
@@ -125,3 +125,15 @@ class Country(Base):
     code: Mapped[str] = mapped_column(String(2), primary_key=True) # iso 3166 2-alpha code
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     flag_url: Mapped[str | None] = mapped_column(String(50))
+
+
+class PasswordResetToken(Base):
+    __tablename__ = "password_reset_tokens"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False)
+    token_hash: Mapped[str] = mapped_column(String, unique=True, index=True, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    user: Mapped["User"] = relationship()

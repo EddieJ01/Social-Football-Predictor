@@ -16,7 +16,7 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
 
     const [hamburgerOpen, setHamburgerOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const menuRef = useRef<HTMLDivElement>(null);
+
 
     if (error) return <div>{error}</div>
 
@@ -34,7 +34,7 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
                             <Link to="/profile/me">Profile</Link>
                             <Link to="/groups/me">My Groups</Link>
                         </div>
-                        <AuthLinks currentUser={currentUser} setCurrentUser={setCurrentUser} menuRef={menuRef} />
+                        <AuthLinks currentUser={currentUser} setCurrentUser={setCurrentUser} />
 
                     </div>
 
@@ -46,7 +46,7 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
                             </button>
                             <div className="mx-2">Predictor!</div>
                         </div>
-                        <AuthLinks currentUser={currentUser} setCurrentUser={setCurrentUser} menuRef={menuRef} />
+                        <AuthLinks currentUser={currentUser} setCurrentUser={setCurrentUser} />
                     </div>
 
                 </div>

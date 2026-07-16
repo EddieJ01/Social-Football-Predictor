@@ -19,6 +19,8 @@ import LeaderboardPage from "./pages/leaderboard/LeaderboardPage"
 import TablesPage from "./pages/tables/TablesPage"
 import { getCurrentUser } from "./api/userService"
 import LoadingScreen from "./components/ux/LoadingScreen"
+import ResetPassword from "./components/auth/password/ResetPassword"
+import ForgotPassword from "./components/auth/password/ForgotPassword"
 
 
 function App() {
@@ -65,6 +67,9 @@ function App() {
 
         <Route path="/login" element={<Login setCurrentUser={setCurrentUser} />}></Route>
         <Route path="/register" element={<Register setCurrentUser={setCurrentUser} />}></Route>
+        <Route path="/reset-password" element={<ResetPassword />}></Route>
+        <Route path="/forgot-password" element={<ForgotPassword />}></Route>
+
 
         <Route path="/profile/me" element={<Profile />}></Route>
         <Route path="/users/:user_id" element={<UserProfile />}></Route>

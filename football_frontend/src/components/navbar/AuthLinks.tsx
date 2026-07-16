@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 
-function AuthLinks({ currentUser, setCurrentUser, menuRef }) {
+function AuthLinks({ currentUser, setCurrentUser }) {
 
     const [isOpen, setIsOpen] = useState(false);
     const navigate = useNavigate();
+    const menuRef = useRef<HTMLDivElement>(null);
 
     const handleLogout = () => {
+        console.log("clicked")
         setIsOpen(false);
         localStorage.removeItem("token");
         setCurrentUser(null);
@@ -19,9 +21,10 @@ function AuthLinks({ currentUser, setCurrentUser, menuRef }) {
                 setIsOpen(false);
             }
         }
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
+        document.addEventListener('click', handleClickOutside);
+        return () => document.removeEventListener('click', handleClickOutside);
     }, []);
+
 
 
     return (
@@ -42,7 +45,7 @@ function AuthLinks({ currentUser, setCurrentUser, menuRef }) {
                     </div>
                     {isOpen && (
                         <div className="absolute right-0 mt-2 w-40 bg-white border border-black 
-                                                        rounded-md shadow-lg z-10">
+                                  rounded-md shadow-lg z-10">
                             <button
                                 onClick={handleLogout}
                                 className="w-full text-left px-4 py-2 text-black hover:bg-gray-100 rounded-md"

@@ -3,7 +3,8 @@ backend/app.db
 backend/test.db
 backend/app.db-journal
 
-
+backend/.env
+FEATURES.md
 
 # Logs
 football_frontend/logs

@@ -1,3 +1,8 @@
+from datetime import datetime, timedelta
+import secrets
+import hashlib
+from services.email_service import send_reset_email
+from security import hash_password
 from typing import List
 
 from fastapi import APIRouter, Depends, status, HTTPException
@@ -5,12 +10,12 @@ from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 import jwt
 
-from models import User
+from models import PasswordResetToken, User
 from security import verify_password, create_access_token, SECRET_KEY, ALGORITHM
 from database import get_db
 from db_operations import get_user_by_email, create_user
 
-from data_validation.user_val import UserCreate, UserResponse
+from data_validation.user_val import ForgotPasswordRequest, ResetPasswordRequest, UserCreate, UserResponse
 
 router = APIRouter(prefix="/api/users", tags=['Users'])
 
@@ -194,4 +199,47 @@ def get_user(user_id: int, current_user: User = Depends(get_current_user), db: S
         
     return user
 
+@router.post("/forgot-password")
+def forgot_password(payload: ForgotPasswordRequest, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.email == payload.email).first()
 
+    # Always return 200 regardless of whether user exists
+    if user:
+        raw_token = secrets.token_urlsafe(32)
+        token_hash = hash_token(raw_token)
+        db.add(PasswordResetToken(
+            user_id=user.id,
+            token_hash=token_hash,
+            expires_at=datetime.utcnow() + timedelta(minutes=30)
+        ))
+        db.commit()
+        send_reset_email(user.email, raw_token)
+
+    return {"message": "If that email exists, a reset link has been sent."}
+
+
+def hash_token(raw_token: str) -> str:
+    return hashlib.sha256(raw_token.encode()).hexdigest()
+
+
+@router.post("/reset-password")
+def reset_password(payload: ResetPasswordRequest, db: Session = Depends(get_db)):
+    token_hash = hash_token(payload.token)
+    record = db.query(PasswordResetToken).filter(
+        PasswordResetToken.token_hash == token_hash,
+        PasswordResetToken.used == False,
+        PasswordResetToken.expires_at > datetime.utcnow()
+    ).first()
+
+    if not record:
+        raise HTTPException(status_code=400, detail="Invalid or expired token")
+
+    user = db.query(User).filter(User.id == record.user_id).first()
+    # if user is None:
+    #     return {"message": "Password updated successfully"}
+    
+    user.hashed_password = hash_password(payload.new_password)
+    record.used = True
+    db.commit()
+
+    return {"message": "Password updated successfully"}

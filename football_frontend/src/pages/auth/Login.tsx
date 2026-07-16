@@ -63,7 +63,7 @@ function Login({ setCurrentUser }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
-            <a className="self-end text-gray-300 text-sm mb-5 hover:text-secondary" href="">
+            <a className="self-end text-gray-300 text-sm mb-5 hover:text-secondary" href="" onClick={() => { navigate('/forgot-password') }}>
                 Forgot Password?
             </a>
             <button className="w-full h-12 bg-secondary cursor-pointer rounded-lg font-semibold shadow-main_card text-black">
