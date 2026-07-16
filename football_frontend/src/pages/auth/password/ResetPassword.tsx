@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
+import AuthForm from "../../../components/auth/AuthForm";
+import FormInput from "../../../components/input/FormInput";
+import PasswordInput from "../../../components/input/PasswordInput";
 
 function ResetPassword() {
     const [searchParams] = useSearchParams();
@@ -9,6 +12,8 @@ function ResetPassword() {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
+
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -37,34 +42,38 @@ function ResetPassword() {
     };
 
     if (success) {
-        return <p>Password updated. You can now log in.</p>;
+        return (
+            <div className="flex flex-col justify-center items-center mt-2.5">
+                <p className="text-primary text-3xl mt-20">Password Reset</p>
+                <p className="text-secondary text-3xl my-2 cursor-pointer" onClick={() => navigate("/login")}>Log in now</p>
+
+            </div>
+        )
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <label>
-                New password:
-                <input
-                    type="password"
+        <>
+            <AuthForm
+                title="Reset Password"
+                subtitle="Enter email to reset"
+                onSubmit={handleSubmit}
+                footer={""}
+            >
+                <PasswordInput
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-
-                    required
                 />
-            </label>
-            <label>
-                Confirm password:
-                <input
-                    type="password"
+                <PasswordInput
+                    placeholder="Confirm password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-
-                    required
                 />
-            </label>
-            {error && <p style={{ color: "red" }}>{error}</p>}
-            <button type="submit">Reset Password</button>
-        </form>
+                <button className="w-full h-12 bg-secondary cursor-pointer rounded-lg font-semibold shadow-main_card text-black">
+                    Reset Password
+                </button>
+            </AuthForm>
+        </>
+
     );
 }
 

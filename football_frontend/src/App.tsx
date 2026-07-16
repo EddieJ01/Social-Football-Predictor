@@ -19,8 +19,8 @@ import LeaderboardPage from "./pages/leaderboard/LeaderboardPage"
 import TablesPage from "./pages/tables/TablesPage"
 import { getCurrentUser } from "./api/userService"
 import LoadingScreen from "./components/ux/LoadingScreen"
-import ResetPassword from "./components/auth/password/ResetPassword"
-import ForgotPassword from "./components/auth/password/ForgotPassword"
+import ResetPassword from "./pages/auth/password/ResetPassword"
+import ForgotPassword from "./pages/auth/password/ForgotPassword"
 
 
 function App() {
