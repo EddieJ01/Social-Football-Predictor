@@ -28,24 +28,23 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
                     {/* Desktop layout */}
                     <div className="hidden md:flex items-center justify-between w-[100%] ">
                         <div className="flex gap-6">
-                            <Link to="/">Home</Link>
-                            <Link to="/predictions">Your Predictions</Link>
-                            <Link to="/tables">Tables</Link>
-                            <Link to="/leaderboard">Leaderboard</Link>
-                            <Link to="/profile/me">Profile</Link>
-                            <Link to="/groups/me">My Groups</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/"> Home</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/predictions">Your Predictions</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/tables">Tables</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/leaderboard">Leaderboard</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/profile/me">Profile</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/groups/me">My Groups</Link>
                         </div>
                         <AuthLinks currentUser={currentUser} setCurrentUser={setCurrentUser} />
 
                     </div>
 
                     {/* Mobile layout */}
-                    <div className="fixed bg-background top-0 left-0 right-0 z-50 md:hidden flex items-center justify-between w-[100%] p-2 ">
+                    <div className="fixed bg-background  left-0 right-0 z-50 md:hidden flex items-center justify-between w-[100%] p-4 ">
                         <div className="flex ">
                             <button onClick={() => setHamburgerOpen(!hamburgerOpen)}>
                                 <Menu />
                             </button>
-                            <div className="mx-2">Predictor!</div>
                         </div>
                         <AuthLinks currentUser={currentUser} setCurrentUser={setCurrentUser} />
                     </div>

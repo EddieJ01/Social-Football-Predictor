@@ -57,8 +57,8 @@ function AuthLinks({ currentUser, setCurrentUser }) {
                 </div>
             ) : (
                 <div>
-                    <Link className='text-secondary mx-2' to="/register">Create Account</Link>
-                    <Link className='text-secondary mx-2' to="/login">Login</Link>
+                    <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 mx-2" to="/register">Create Account</Link>
+                    <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 mx-2" to="/login">Login</Link>
                 </div>
             )}
         </div>
