@@ -3,8 +3,8 @@
 ### Profile page
 - [x] username
 - [x] Current points
-- [ ] Global position
-- [ ] National position
+- [x ] Global position
+- [x] National position
 - [X] Joined Leagues
 - [x] Predictions made 
 - [x] Prediction accuracy stats
@@ -20,18 +20,18 @@
 - [x] Score
 
 ### Predictions page: 
-- [ ] Can only predict before game ko
+- [x] Can only predict before game ko
 - [x] able to edit prediction before ko
 - [x] Prevent duplicate predictions
 
 ### Predictions history page
 - [ ] Show list of all past predicitons
-- [ ] Stats summayr
+- [x] Stats summayr
 
 ## League/Group page
-- [ ] League info (number of members, date created, name etc)
-- [ ] Joined members
-- [ ] leaderboard
+- [x] League info (number of members, date created, name etc)
+- [x] Joined members
+- [x] leaderboard
 - [ ] recent activity
 - [ ] Social feed
 
@@ -40,22 +40,22 @@
 - [ ] highest scoring week
 - [ ] most active member
 ### Leaderboard
-- [ ] Rank, user, points, correct scores, correct outcomes, Accuracy %, Predictions made
-- [ ] global, national, league
+- [x] Rank, user, points, correct scores, correct outcomes, Accuracy %, Predictions made
+- [x] global, national, league
 - [ ] sorting
 - [ ] Each group could have a leaderboard rank (based on avg predition of that group)
 
 ### Profile statistics component
-- [ ] Total Predictions
-- [ ] correct predictions 
-- [ ] correct scores
-- [ ] accuracy
-- [ ] Avg points per game
-- [ ] longest streak
-- [ ] current streak 
-- [ ] best week
-- [ ] worst week
-- [ ] best team
+- [x] Total Predictions
+- [x] correct predictions 
+- [x] correct scores
+- [x] accuracy
+- [x] Avg points per game
+- [x] longest streak
+- [x] current streak 
+- [x] best week
+- [x] worst week
+- [x] best team
 
 
 ### Global stats: 
@@ -64,8 +64,8 @@
 - [ ] avg accuracy per week
   
 ### League table component
-- [ ] Show real league table
-- [ ] Show predicted real league table side by side 
+- [x] Show real league table
+- [x] Show predicted real league table side by side 
 
 
 

@@ -1,18 +1,20 @@
 from fastapi import FastAPI
-from routers import users, teams, predictions, fixtures, points, groups, stats, leaderboard, admin
+from routers import users, teams, position, predictions, fixtures, points, groups, stats, leaderboard, admin
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.testclient import TestClient
 
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+origins = os.getenv("ORIGINS", "").split(",")
+
 
 app = FastAPI()
-
-
 client = TestClient(app)
 
-origins = [
-    "http://localhost:5173",  # React dev server
-]
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,6 +36,7 @@ app.include_router(fixtures.router)
 app.include_router(points.router)
 app.include_router(groups.router)
 app.include_router(leaderboard.router)
+app.include_router(position.router)
 
 app.include_router(admin.router)
 
