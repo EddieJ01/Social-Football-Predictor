@@ -7,7 +7,7 @@ from database import get_db
 from models import Group, User, GroupMembership
 from dependancies import get_current_user, generate_invite_code
 
-from data_validation.group_val import GroupCreate, GroupResponse, AddMember, RemoveMember
+from data_validation.group_val import GroupCreate, GroupResponse, AddMember, JoinGroupRequest, RemoveMember
 from data_validation.user_val import UserResponse
 
 router = APIRouter(prefix="/api/groups", tags=['Groups'])
@@ -140,9 +140,10 @@ def get_group(group_id: int,
     )
 
 
-@router.post("/{id}/join", response_model=AddMember)
-def add_member(add_member_data: AddMember,
-               group_id: int,
+
+
+@router.post("/join", response_model=GroupResponse)
+def join_group(join_request: JoinGroupRequest,
                db: Session = Depends(get_db),
                current_user: User = Depends(get_current_user)):
     """Add a member to an existing group.
@@ -164,30 +165,42 @@ def add_member(add_member_data: AddMember,
         HTTPException: 404 if the group does not exist.
         HTTPException: 401 if the user is not authenticated.
     """
-    group = db.query(Group).filter(Group.id == group_id).first()
+    group = db.query(Group).filter(Group.invite_code == join_request.invite_code).first()
 
+    if group is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Wrong invite code")
+    
     # Check if user being added already exists in the group
-    new_member_id = add_member_data.user_id
     membership = db.query(GroupMembership).filter(
-        GroupMembership.user_id == new_member_id).first()
+        GroupMembership.user_id == current_user.id, 
+        GroupMembership.group_id == group.id).first()
+    
+    # check invite code matches the group invite code
 
     if membership:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Member already in group")
 
-    if group is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+    
 
-    if group.owner_id != current_user.id:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the group owner can add members")
 
     membership = GroupMembership(
-        user_id=add_member_data.user_id,
-        group_id=group_id
+        user_id=current_user.id,
+        group_id=group.id
     )
     db.add(membership)
     db.commit()
     db.refresh(membership)
-    return membership
+
+    response = GroupResponse(
+        id=group.id,
+        name = group.name,
+        description=group.description,
+        creator=group.creator,
+        owner=group.owner,
+        members=group.members,
+        invite_code=group.invite_code
+    )
+    return response
 
 
 @router.delete("/{id}/leave", response_model=RemoveMember)

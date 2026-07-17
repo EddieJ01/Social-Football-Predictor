@@ -103,10 +103,8 @@ function GroupDetail({ currentUser, setCurrentUser }) {
 
                         </div>
                         <div className="flex flex-col justify-center">
-
                             <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Number of Members:</span><span className="text-secondary text-sm md:text-3xl">{group.members.length}</span></div>
                             <div className="my-1 md:my-4"><span className=" text-lg md:text-3xl mr-2">1st Place</span><span className="text-secondary text-md md:text-3xl"> {leader?.username ?? "No members yet"} ({leader?.points} pts)</span></div>
-
                         </div>
                     </div>
                     <LeaderboardComponent leaderboardStats={leaderboardData} />

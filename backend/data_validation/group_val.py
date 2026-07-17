@@ -28,3 +28,6 @@ class AddMember(BaseModel):
 
 class RemoveMember(BaseModel):
     user_id: int
+
+class JoinGroupRequest(BaseModel):
+    invite_code: str

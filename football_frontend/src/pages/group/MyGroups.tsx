@@ -4,16 +4,24 @@ import GroupSummary from "../../components/group/GroupSummary";
 
 import type { Group } from "../../types/Groups";
 
-import { getCurrentUserGroups } from "../../api/groupService";
+import { getCurrentUserGroups, joinGroup } from "../../api/groupService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import { useNavigate } from "react-router";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
+import Modal from "../../components/ux/Modal";
+import JoinGroup from "../../components/group/JoinGroup";
+
+export interface JoinGroupRequest {
+    invite_code: string
+}
 
 
 function MyGroups() {
 
     const [loading, setLoading] = useState<boolean>(true);
     const [groups, setGroups] = useState<Group[] | null>(null)
+    const [showJoinModal, setShowJoinModal] = useState(false);
+    const [joined, setJoined] = useState(false);
 
     const [error, setError] = useState<string | null>(null);
 
@@ -32,6 +40,17 @@ function MyGroups() {
 
     if (error) return <ErrorMessageCard message="You must be signed in to view your groups" />
 
+    const handleJoinSubmit = async (code) => {
+        // call your join-group API here
+        const request: JoinGroupRequest = { invite_code: code }
+        const response = await joinGroup(request)
+        console.log('Joining with code:', code);
+        if (response) {
+            setJoined(true)
+            setShowJoinModal(false);
+        }
+    };
+
     return (
         <>
             {loading && (
@@ -43,23 +62,14 @@ function MyGroups() {
                     <div className="flex mx-4 mt-2 ">
 
                         <button
-                            onClick={() => navigate('/group/join')}
+                            onClick={() => setShowJoinModal(true)}
                             className="
-                        h-12
-                        mx-4
-                        p-2
-                        bg-secondary
-                        cursor-pointer
-                        rounded-lg
-                        font-semibold
-                        shadow-main_card
-                        text-black
-                        transition-all duration-200 ease-in-out
-                        hover:-translate-y-1
-                        hover:scale-[1.02]
-                        hover:bg-secondary/80
-                        hover:shadow-lg">Join Group</button>
-
+                h-12 mx-4 p-2 bg-secondary cursor-pointer rounded-lg font-semibold
+                shadow-main_card text-black transition-all duration-200 ease-in-out
+                hover:-translate-y-1 hover:scale-[1.02] hover:bg-secondary/80 hover:shadow-lg"
+                        >
+                            Join Group
+                        </button>
                         <button
                             onClick={() => navigate('/group/new')}
                             className="
@@ -84,8 +94,16 @@ function MyGroups() {
                     ))}
                 </>
 
-            )
-            }
+            )}
+            {showJoinModal && (
+                <Modal onClose={() => setShowJoinModal(false)}>
+                    <JoinGroup
+                        onClose={() => setShowJoinModal(false)}
+                        onSubmit={handleJoinSubmit}
+                    />
+                </Modal>
+            )}
+
         </>
     )
 }
