@@ -9,6 +9,7 @@ import CountrySelect from '../../components/auth/CountrySelect';
 import { loginUser, registerUser } from '../../api/userService';
 import type { RegisterUser } from '../../types/User';
 import ErrorMessageCard from '../../components/error/ErrorMessageCard';
+import PasswordRequirements from '../../components/auth/Requirement';
 
 
 
@@ -105,6 +106,7 @@ function Register({ setCurrentUser }) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
+                <PasswordRequirements password={password} />
                 <PasswordInput
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
