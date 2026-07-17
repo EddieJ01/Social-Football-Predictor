@@ -10,21 +10,56 @@ File is for Strictly defining SCLAlchemy ORM models.
 Defines structure and the schema of the database
 """
 
+from sqlalchemy import Boolean, DateTime, func
+
 class User(Base):
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    email: Mapped[str] = mapped_column(String(50))
-    username: Mapped[Optional[str]] = mapped_column(String(30), unique=True)
+
+    email: Mapped[str] = mapped_column(
+        String(255),
+        unique=True,
+        index=True,
+        nullable=False,
+    )
+
+    username: Mapped[Optional[str]] = mapped_column(
+        String(30),
+        unique=True,
+    )
+
     name: Mapped[str] = mapped_column(String(30))
-    points: Mapped[Optional[int]] = mapped_column(Integer, server_default="0")
-    country_code: Mapped[str] = mapped_column(String(2), ForeignKey("countries.code"))
+
+    points: Mapped[int] = mapped_column(
+        Integer,
+        server_default="0",
+        nullable=False,
+    )
+
+    country_code: Mapped[str] = mapped_column(
+        String(2),
+        ForeignKey("countries.code"),
+    )
+
+    hashed_password: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False,
+    )
+
+    # email_verified: Mapped[bool] = mapped_column(
+    #     Boolean,
+    #     default=False,
+    #     nullable=False,
+    # )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
 
     group_memberships: Mapped[List["GroupMembership"]] = relationship(back_populates="user")
-    
-    hashed_password: Mapped[str] = mapped_column(String(255), unique=True, index=True)
-
-    predictions: Mapped[Optional[List["Prediction"]]] = relationship(back_populates="user")
+    predictions: Mapped[List["Prediction"]] = relationship(back_populates="user")
     country: Mapped["Country"] = relationship()
     
 
@@ -137,3 +172,15 @@ class PasswordResetToken(Base):
     used: Mapped[bool] = mapped_column(Boolean, default=False)
 
     user: Mapped["User"] = relationship()
+
+
+## COMMENTING OUT FOR NOW - USE THIS FOR FUTURE MIGRATION WHEN ADDING A EMAIL VERIFIED COLUMN AND VERIFCATION PROCESS IN APP IF NEEDED.
+# class EmailVerificationToken(Base):
+#     __tablename__ = "email_verification_tokens"
+
+#     id: Mapped[int] = mapped_column(primary_key=True)
+
+#     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+#     token_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+#     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+#     used_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

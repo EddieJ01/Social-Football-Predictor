@@ -1,6 +1,6 @@
 from datetime import datetime
-from typing import Annotated
-from pydantic import BaseModel, ConfigDict, Field, EmailStr, StringConstraints, field_validator
+
+from pydantic import BaseModel, ConfigDict, Field, EmailStr, field_validator
 import re
 
 
