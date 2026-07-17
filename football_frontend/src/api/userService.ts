@@ -1,6 +1,7 @@
 import axiosInstance from "./axiosInstance";
 
 import type { RegisterUser, User } from "../types/User";
+import axios from "axios";
 
 
 export const getCurrentUser = async (): Promise<User> => {
@@ -68,6 +69,12 @@ export const registerUser = async (payload: RegisterUser): Promise<User> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching users');
+        if (axios.isAxiosError(error)) {
+            throw new Error(
+                error.response?.data?.detail ?? error
+            );
+        }
+
+        throw error;
     }
 }

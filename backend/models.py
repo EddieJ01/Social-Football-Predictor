@@ -15,7 +15,7 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(50))
-    username: Mapped[Optional[str]] = mapped_column(String(30))
+    username: Mapped[Optional[str]] = mapped_column(String(30), unique=True)
     name: Mapped[str] = mapped_column(String(30))
     points: Mapped[Optional[int]] = mapped_column(Integer, server_default="0")
     country_code: Mapped[str] = mapped_column(String(2), ForeignKey("countries.code"))

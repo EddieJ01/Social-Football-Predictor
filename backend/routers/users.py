@@ -13,7 +13,7 @@ import jwt
 from models import PasswordResetToken, User
 from security import verify_password, create_access_token, SECRET_KEY, ALGORITHM
 from database import get_db
-from db_operations import get_user_by_email, create_user
+from db_operations import get_user_by_email, create_user, get_user_by_username
 
 from data_validation.user_val import ForgotPasswordRequest, ResetPasswordRequest, UserCreate, UserResponse
 
@@ -48,6 +48,13 @@ def register_new_user(user: UserCreate, db: Session = Depends(get_db)):
         raise HTTPException(
             status_code=400, 
             detail="An account with this email already exists."
+        )
+    
+    existing_username = get_user_by_username(db, username=user.username)
+    if existing_username:
+        raise HTTPException(
+            status_code=400,
+            detail="Username already taken"
         )
     
     # 2. Create and return the user
