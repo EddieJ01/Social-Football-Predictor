@@ -39,7 +39,7 @@ function Login({ setCurrentUser }) {
         }
     }
 
-    if (error) return <ErrorMessageCard message={error} />
+
 
     return (
         <AuthForm
@@ -55,6 +55,14 @@ function Login({ setCurrentUser }) {
                 </h6>
             }
         >
+            {
+                error && (
+                    <div className="flex justify-center text-center my-4 text-red-500">
+                        Incorrect Email or password
+                    </div>
+                )
+
+            }
             <FormInput
                 type="text"
                 placeholder="name@email.com"
@@ -70,6 +78,7 @@ function Login({ setCurrentUser }) {
             <button className="w-full h-12 bg-secondary cursor-pointer rounded-lg font-semibold shadow-main_card text-black">
                 Continue
             </button>
+
         </AuthForm>
     );
 

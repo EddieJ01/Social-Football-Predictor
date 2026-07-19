@@ -78,7 +78,8 @@ export function TableRowLive({ team }: tableRowProps) {
     return (
         <tr className="border-b border-border hover:bg-background_hov/10 transition-colors duration-150 ">
             <TableData data={team.pos} className="md:table-cell" />
-            <TableData data={team.name} className="table-cell" />
+            <TableData data={[team.name, team.logo_url]} className="team-name-logo table-cell" />
+            {/* <TableData data={team.name} className="table-cell" /> */}
             <TableData data={team.played} className="hidden md:table-cell" />
             <TableData data={team.won} className="hidden md:table-cell" />
             <TableData data={team.drawn} className="hidden md:table-cell" />
@@ -129,6 +130,24 @@ export function TableHead({ headers }: tableHeadProps) {
 }
 
 function TableData({ data, className = "" }) {
+
+
+    if (typeof (data) == "object") {
+        return (
+            <td
+                className={`
+                text-gray-300 
+                font-bold 
+                text-sm md:text-sm
+                py-2 md:py-3  
+                px-2 md:px-4
+                ${className}
+                `}
+            >
+                <img src={`/logos/${data[1]}`} className="inline h-7 w-6 md:h-12 md:w-10 mx-2" /> {data[0]}
+            </td>
+        )
+    }
     return (
         <td
             className={`
