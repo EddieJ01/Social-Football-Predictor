@@ -37,7 +37,6 @@ app.include_router(points.router)
 app.include_router(groups.router)
 app.include_router(leaderboard.router)
 app.include_router(position.router)
-
 app.include_router(admin.router)
 
 

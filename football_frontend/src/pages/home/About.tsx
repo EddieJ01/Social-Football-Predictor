@@ -3,11 +3,11 @@ import { Trophy, Users, Target, CheckCircle2 } from "lucide-react";
 function About() {
     return (
         <div className="w-full rounded-2xl border border-border bg-background p-6 shadow-main_card">
-            <h2 className="text-2xl font-bold">⚽ How It Works</h2>
+            <h2 className="text-2xl font-bold">How It Works</h2>
 
             <p className="mt-2 text-sm text-gray-400">
                 Predict Premier League matches, compete against your friends,
-                and climb the leaderboard every gameweek.
+                and climb the leaderboard every matchweek.
             </p>
 
             <div className="mt-6 space-y-5">

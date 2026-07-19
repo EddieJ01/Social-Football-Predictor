@@ -14,9 +14,16 @@ interface NavBarProps {
 
 function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
 
-
+    const navigate = useNavigate();
     const [hamburgerOpen, setHamburgerOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    const handleLogout = () => {
+        console.log("clicked")
+        localStorage.removeItem("token");
+        setCurrentUser(null);
+        navigate('/');
+    };
 
 
     if (error) return <ErrorMessageCard message={error} />
@@ -51,15 +58,17 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
 
                 </div>
                 {hamburgerOpen && (
-                    <div className="md:hidden flex flex-col gap-4 p-4" onClick={() => setHamburgerOpen(!hamburgerOpen)}>
+                    <div className="md:hidden flex flex-col gap-4 px-4 py-2" onClick={() => setHamburgerOpen(!hamburgerOpen)}>
                         <Link to="/">Home</Link>
                         <Link to="/predictions">Your Predictions</Link>
                         <Link to="/tables">Tables</Link>
                         <Link to="/leaderboard">Leaderboard</Link>
                         <Link to="/profile/me">Profile</Link>
                         <Link to="/groups/me">My Groups</Link>
-                        <Link to="/login">Login</Link>
-                        <Link to="/register">Register</Link>
+
+                        {currentUser && (
+                            <button className='text-left text-secondary' onClick={handleLogout}>Logout</button>
+                        )}
                     </div>
                 )}
             </nav>

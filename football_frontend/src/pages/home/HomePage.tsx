@@ -4,9 +4,7 @@ import About from "./About";
 function HomePage({ currentUser }) {
     return (
         <div className="flex flex-col items-center justify-start ">
-            <div className="mt-8 text-gray-300 font-bold text-lg md:text-5xl">
-                Welcome to the Social Football Predictor.
-            </div>
+
             {!currentUser && (
                 <>
                     <div className="
