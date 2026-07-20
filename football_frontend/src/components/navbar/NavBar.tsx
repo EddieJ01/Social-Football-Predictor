@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 
 import type { User } from '../../types/User';
-import { Menu } from 'lucide-react';
+import { Menu, Volleyball } from 'lucide-react';
 import AuthLinks from './AuthLinks';
 import ErrorMessageCard from '../error/ErrorMessageCard';
 
@@ -35,12 +35,18 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
                     {/* Desktop layout */}
                     <div className="hidden md:flex items-center justify-between w-[100%] ">
                         <div className="flex gap-6">
-                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/"> Home</Link>
-                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/predictions">Your Predictions</Link>
-                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/tables">Tables</Link>
-                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/leaderboard">Leaderboard</Link>
-                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/profile/me">Profile</Link>
-                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/groups/me">My Groups</Link>
+                            <Link className='inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5' to="/" >
+                                <div className='flex hover:text-secondary cursor-pointer'>
+                                    <Volleyball color="#ffd000" />
+                                    <div className="font-extrabold ml-1">ScoreClub</div>
+                                </div>
+                            </Link>
+                            {/* <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5" to="/"> Home</Link> */}
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 font-extrabold" to="/predictions">Your Predictions</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 font-extrabold" to="/tables">Tables</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 font-extrabold" to="/leaderboard">Leaderboard</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 font-extrabold" to="/profile/me">Profile</Link>
+                            <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 font-extrabold" to="/groups/me">My Groups</Link>
                         </div>
                         <AuthLinks currentUser={currentUser} setCurrentUser={setCurrentUser} />
 
@@ -56,7 +62,7 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
                         <AuthLinks currentUser={currentUser} setCurrentUser={setCurrentUser} />
                     </div>
 
-                </div>
+                </div >
                 {hamburgerOpen && (
                     <div className="md:hidden flex flex-col gap-4 px-4 py-2" onClick={() => setHamburgerOpen(!hamburgerOpen)}>
                         <Link to="/">Home</Link>
@@ -70,8 +76,9 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
                             <button className='text-left text-secondary' onClick={handleLogout}>Logout</button>
                         )}
                     </div>
-                )}
-            </nav>
+                )
+                }
+            </nav >
         </>
     );
 }

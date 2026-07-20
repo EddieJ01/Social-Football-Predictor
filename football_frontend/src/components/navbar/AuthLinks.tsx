@@ -45,10 +45,10 @@ function AuthLinks({ currentUser, setCurrentUser }) {
                     </div>
                     {isOpen && (
                         <div className="absolute right-0 mt-2 w-40 bg-white border border-black 
-                                  rounded-md shadow-lg z-10">
+                                  rounded-md shadow-lg z-10 ">
                             <button
                                 onClick={handleLogout}
-                                className="w-full text-left px-4 py-2 text-black hover:bg-gray-100 rounded-md"
+                                className="w-full text-left px-4 py-2 text-black hover:bg-gray-100 rounded-md font-extrabold"
                             >
                                 Logout
                             </button>
@@ -57,8 +57,8 @@ function AuthLinks({ currentUser, setCurrentUser }) {
                 </div>
             ) : (
                 <div>
-                    <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 mx-2" to="/register">Create Account</Link>
-                    <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 mx-2" to="/login">Login</Link>
+                    <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 mx-2 font-extrabold" to="/register">Create Account</Link>
+                    <Link className="inline-block transition-all duration-200 hover:text-secondary hover:-translate-y-0.5 mx-2 font-extrabold" to="/login">Login</Link>
                 </div>
             )}
         </div>
