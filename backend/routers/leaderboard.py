@@ -244,10 +244,10 @@ def get_all_prediction_stats(db: Session) -> dict[int, dict]:
             Prediction.user_id,
             func.count(Prediction.id).label("number_predictions"),
             func.sum(
-                case((Prediction.is_correct_result == 1, 1), else_=0)
+                case((Prediction.is_correct_result.is_(True), 1), else_=0)
             ).label("number_correct_result_predictions"),
             func.sum(
-                case((Prediction.is_correct_score == 1, 1), else_=0)
+                case((Prediction.is_correct_score.is_(True), 1), else_=0)
             ).label("number_correct_score_predictions"),
         )
         .group_by(Prediction.user_id)
@@ -274,10 +274,10 @@ def get_national_prediction_stats(current_user: User, db: Session) -> dict[int, 
             Prediction.user_id,
             func.count(Prediction.id).label("number_predictions"),
             func.sum(
-                case((Prediction.is_correct_result == 1, 1), else_=0)
+                case((Prediction.is_correct_result.is_(True), 1), else_=0)
             ).label("number_correct_result_predictions"),
             func.sum(
-                case((Prediction.is_correct_score == 1, 1), else_=0)
+                case((Prediction.is_correct_score.is_(True), 1), else_=0)
             ).label("number_correct_score_predictions"),
         )
         .join(User, Prediction.user_id == User.id)
@@ -307,10 +307,10 @@ def get_group_prediction_stats(current_user: User, group_id: int, db: Session) -
             Prediction.user_id,
             func.count(Prediction.id).label("number_predictions"),
             func.sum(
-                case((Prediction.is_correct_result == 1, 1), else_=0)
+                case((Prediction.is_correct_result.is_(True), 1), else_=0)
             ).label("number_correct_result_predictions"),
             func.sum(
-                case((Prediction.is_correct_score == 1, 1), else_=0)
+                case((Prediction.is_correct_score.is_(True), 1), else_=0)
             ).label("number_correct_score_predictions"),
         )
         .join(User, Prediction.user_id == User.id)

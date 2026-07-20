@@ -29,12 +29,12 @@ class UserStats():
         self.correct_result_pred = self.db.query(
             Prediction.is_correct_result).filter(
                 (Prediction.user_id == self.user.id) & 
-                (Prediction.is_correct_result == 1)
+                (Prediction.is_correct_result.is_(True)) # UPDATING check to True as PostGres uses real BOOLEAN datatypes instead of INTEGERs.
                 ).all()
         self.correct_score_pred = self.db.query(
             Prediction.is_correct_result).filter(
                 (Prediction.user_id == self.user.id) & 
-                (Prediction.is_correct_score == 1)).all()
+                (Prediction.is_correct_score.is_(True))).all()
 
     def _ordered_predictions(self):
         """
