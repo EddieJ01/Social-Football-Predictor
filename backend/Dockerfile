@@ -17,5 +17,6 @@ COPY . .
 EXPOSE 8000
 
 # command to be run when the container starts
-CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8000"]
+CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8000","--reload"]
+
 

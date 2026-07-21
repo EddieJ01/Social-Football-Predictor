@@ -1,0 +1,56 @@
+# THIS IS A DEVELOPMENT docker compose file, will build a compose file for production that may use different db server names, and wont use vite
+
+services:
+
+  frontend:
+    build:
+      context: ./football_frontend
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./football_frontend:/app
+      - /app/node_modules
+
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+
+    depends_on:
+      - backend
+
+  backend:
+    # build from the ./backend directory
+    build:
+      context: ./backend
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./backend:/app
+
+    env_file:
+      - ./backend/.env
+
+    depends_on:
+      - postgres
+
+  postgres:
+    # use postgres 17 and pull from dockerhub
+    image: postgres:17
+
+    # setup postgres environment variables
+    env_file:
+      - .env
+
+    # setup ports - format is YOUR COMPUTER : CONTAINER. so this is localhost:5432 : Postgres container port 5432
+    ports:
+      - "5432:5432"
+
+    # Adds database persistence
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

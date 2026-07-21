@@ -1,4 +1,7 @@
 *.pyc
+
+.env
+
 backend/app.db
 backend/tests/test.db
 backend/app.db-journal
@@ -6,6 +9,9 @@ backend/app.db-journal
 backend/.env
 backend/.env.test
 FEATURES.md
+
+football_frontend/.env.development
+football_frontend/.env.production
 
 # Logs
 football_frontend/logs
@@ -31,3 +37,6 @@ football_frontend/*.ntvs*
 football_frontend/*.njsproj
 football_frontend/*.sln
 football_frontend/*.sw?
+
+# developer only notes
+docs/dev_notes/*
