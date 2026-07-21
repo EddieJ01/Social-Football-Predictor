@@ -1,4 +1,6 @@
 
+from pydantic import ValidationError
+
 from models.models import User
 from data_validation.user_val import UserCreate, UserResponse
 
@@ -11,7 +13,7 @@ def test_register_new_user_succeeds_with_valid_data(client):
             email="test1@example.com",
             username="test1User",
             name="Eddie",
-            password="Password",
+            password="Password1234!", 
             country_code="GB"
         )
     
@@ -30,6 +32,21 @@ def test_register_new_user_succeeds_with_valid_data(client):
     assert body["country_code"] == user.country_code
     assert "password" not in body
 
+
+def test_user_create_rejects_weak_password():
+    with pytest.raises(ValidationError) as exc_info:
+        UserCreate(
+            email="test1@example.com",
+            username="test1User",
+            name="Eddie",
+            password="Password",
+            country_code="GB",
+        )
+
+    errors = exc_info.value.errors()
+    assert any(err["loc"] == ("password",) for err in errors)
+
+  
 def test_register_new_user_fails_when_email_already_exists(client, db_session):
     # Arrange: insert a user directly into the test database first
     existing_user = User(
@@ -47,7 +64,7 @@ def test_register_new_user_fails_when_email_already_exists(client, db_session):
         "email": "test1@example.com",
         "username": "test1User",
         "name": "Eddie",
-        "password": "Password123",
+        "password": "Password1234!",
         "country_code": "GB",
     }
     
