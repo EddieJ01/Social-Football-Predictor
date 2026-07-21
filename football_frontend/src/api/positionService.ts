@@ -16,7 +16,7 @@ export const getGroupPosition = async (group_id: number): Promise<UserPosition> 
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('Error getting group Position');
     }
 }
 
@@ -29,7 +29,7 @@ export const getNationalPosition = async (): Promise<UserPosition> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('Error getting national position');
     }
 }
 
@@ -42,6 +42,6 @@ export const getGlobalPosition = async (): Promise<UserPosition> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('Error getting global position');
     }
 }

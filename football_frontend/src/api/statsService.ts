@@ -12,7 +12,7 @@ export const getCurrentUserStats = async (): Promise<UserStats> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('Error getting current user stats');
     }
 }
 export const getUserStats = async (user: User): Promise<UserStats> => {
@@ -24,6 +24,6 @@ export const getUserStats = async (user: User): Promise<UserStats> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('Error getting user stats');
     }
 }

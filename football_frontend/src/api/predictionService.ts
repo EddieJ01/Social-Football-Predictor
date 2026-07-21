@@ -24,7 +24,7 @@ export const getCurrentUserMatchweekPredictions = async (matchweek: number): Pro
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Unexpected error fetching user matchweek predictions');
     }
 }
 
@@ -37,7 +37,7 @@ export const getCurrentUserFixturePrediction = async (fixture_id: number): Promi
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Unexpected error fetching fixture predictions');
     }
 }
 
@@ -51,7 +51,7 @@ export const createPrediction = async (payload: predictionCreate): Promise<Predi
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Error creating prediction');
     }
 }
 
@@ -65,7 +65,7 @@ export const updatePrediction = async (payload: predictionCreate): Promise<Predi
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Error updating prediction');
     }
 }
 

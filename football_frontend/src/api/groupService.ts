@@ -13,7 +13,7 @@ export const createGroup = async (payload: GroupCreate): Promise<Group> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Error Creating group');
     }
 }
 
@@ -25,7 +25,7 @@ export const getCurrentUserGroups = async (): Promise<Group[]> => {
 
         return response.data;
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Error getting current users groups');
     }
 }
 
@@ -37,7 +37,7 @@ export const getGroup = async (group_id: number): Promise<Group> => {
 
         return response.data;
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Error getting group');
     }
 }
 
@@ -53,6 +53,6 @@ export const joinGroup = async (payload: JoinGroupRequest): Promise<Group> => {
 
         return response.data;
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Error joining group');
     }
 }

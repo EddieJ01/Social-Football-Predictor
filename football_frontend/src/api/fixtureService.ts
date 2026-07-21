@@ -11,7 +11,7 @@ export const getFixture = async (fixture_id: number): Promise<Fixture> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Error getting fixture');
     }
 }
 
@@ -23,6 +23,6 @@ export const getmatchweekFixtures = async (matchweek: number): Promise<Fixture[]
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user predictions');
+        throw new Error('Error getting matchweek fixtures');
     }
 }

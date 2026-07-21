@@ -11,7 +11,7 @@ export const getLivePLTableStandings = async (): Promise<TeamStats> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('error getting live standings');
     }
 }
 
@@ -24,6 +24,6 @@ export const getPredictedStandings = async (): Promise<TeamStats[]> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('Erro getting predicted standings');
     }
 }

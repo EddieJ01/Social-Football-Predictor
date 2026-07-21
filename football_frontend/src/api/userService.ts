@@ -13,7 +13,7 @@ export const getCurrentUser = async (): Promise<User> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('Erro getting current user');
     }
 }
 
@@ -26,7 +26,7 @@ export const getSpecificUser = async (user_id: number): Promise<User> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching user');
+        throw new Error('Error getting user');
     }
 }
 
@@ -39,7 +39,7 @@ export const getAllUsers = async (): Promise<User[]> => {
         return response.data;
 
     } catch (error) {
-        throw new Error('Unexpected error fetching users');
+        throw new Error('Error fetching users');
     }
 }
 
