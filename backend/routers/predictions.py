@@ -175,7 +175,9 @@ def create_new_prediction(
 
     Raises:
         HTTPException: 404 if the fixture does not exist.
-        HTTPException: 400 if the user already submitted a prediction for the fixture.
+        HTTPException: 400 
+            - if the user already submitted a prediction for the fixture.
+            - If invalid data is passed, such as negative numbers
         HTTPException: 401 if the user is not authenticated.
     """
  
@@ -187,6 +189,11 @@ def create_new_prediction(
         )
     
 
+    if prediction.home_score_prediction < 0 or prediction.away_score_prediction < 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Negative values not allowed"
+        )
 
     # Check if this user has already predicted this specific fixture
     existing_prediction = db.query(Prediction).filter(

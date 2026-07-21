@@ -4,9 +4,15 @@ function PredictionInput({ prediction, setPrediction }) {
     return (
         <input
             type="number"
+            min={0}
             value={prediction}
             onFocus={(e) => e.target.select()}
-            onChange={(e) => setPrediction(e.target.value)}
+            onChange={(e) => {
+                const value = e.target.value;
+                if (value === "" || Number(value) >= 0) {
+                    setPrediction(value);
+                }
+            }}
             className="
                 bg-background
                 w-20 h-20

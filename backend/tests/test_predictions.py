@@ -1,3 +1,5 @@
+from pydantic import ValidationError
+
 from models.models import Prediction, Fixture, Team
 from data_validation.prediction_val import PredictionCreate, PredictionEdit, PredictionResponse
 
@@ -60,3 +62,18 @@ def test_new_prediction_succeeds_with_valid_data(authenticated_client, db_sessio
     assert body["is_submitted"] is True
 
 
+def test_new_prediction_fails_with_invalid_minus_values(authenticated_client, db_session, test_fixture):
+
+    
+    prediction = PredictionCreate(
+        fixture_id=test_fixture.id,
+        home_score_prediction=-2,
+        away_score_prediction=-12
+    )
+
+    response = authenticated_client.post(
+        "/api/predictions/create/",
+        json=prediction.model_dump()
+    )
+
+    assert response.status_code == 400
