@@ -96,4 +96,11 @@ There are a number of improvements I still want to make, a few include.
 This repository is primarily a personal portfolio project and is not currently accepting external contributions.
 If you discover a bug or have suggestions for improvements, feel free to open an Issue.
 
+A better name suggestion would be appreciated :)
+
 ## Screenshots
+
+![Prediction page snippet](docs/screenshots/predict.png)
+![Leaderboard page snippet](docs/screenshots/leaderboard.png)
+![Profile page snippet](docs/screenshots/profile.png)
+![Tables page snippet](docs/screenshots/tables.png)
