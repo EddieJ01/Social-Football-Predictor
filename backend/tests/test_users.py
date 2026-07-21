@@ -6,7 +6,8 @@ from data_validation.user_val import UserCreate, UserResponse
 
 import pytest
 
-
+#--------------------------------------------------------------------------------
+# TEST USER REGISTRATION
 def test_register_new_user_succeeds_with_valid_data(client):
     # Test data for a new user
     user = UserCreate(
@@ -25,7 +26,7 @@ def test_register_new_user_succeeds_with_valid_data(client):
     assert response.status_code == 201
 
     body = response.json()
-    print(body)
+    # print(body)
     assert body["email"] == user.email
     assert body["username"] == user.username
     assert body["name"] == user.name
@@ -107,3 +108,5 @@ def test_register_new_user_rejects_invalid_email_format(client, invalid_email):
     }
     response = client.post("/api/users/", json=payload)
     assert response.status_code == 422
+
+# ---------------------------------------------------------------------------------

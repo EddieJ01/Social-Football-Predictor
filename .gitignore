@@ -1,9 +1,10 @@
 *.pyc
 backend/app.db
-backend/test.db
+backend/tests/test.db
 backend/app.db-journal
 
 backend/.env
+backend/.env.test
 FEATURES.md
 
 # Logs

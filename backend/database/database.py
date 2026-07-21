@@ -5,11 +5,17 @@ from dotenv import load_dotenv
 import os
 
 
-load_dotenv()
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-)
 
+if os.getenv("ENVIRONMENT") == "test":
+    load_dotenv(".env.test")
+else:
+    load_dotenv(".env")
+
+DATABASE_URL = (
+    os.getenv("TEST_DATABASE_URL")
+    if os.getenv("ENVIRONMENT") == "test"
+    else os.getenv("DATABASE_URL")
+)
 
 
 engine = create_engine(
@@ -24,12 +30,12 @@ def get_db():
     with SessionLocal() as db: 
         yield db
 
-# def init_db():
-#     import backend.models.models as models
-#     Base.metadata.create_all(bind=engine)
+def init_db():
+    import models.models as models
+    Base.metadata.create_all(bind=engine)
 
 
-# if __name__ == "__main__":
-#     print("Creating database and setting up tables...")
-#     init_db()
-#     print("Database created successfully as 'app.db'")
+if __name__ == "__main__":
+    print("Creating database and setting up tables...")
+    init_db()
+    print("Database created successfully as 'test.db'")

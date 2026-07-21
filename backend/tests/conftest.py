@@ -4,12 +4,21 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from fastapi.testclient import TestClient
 
+from models.models import User
 from main import app
-from database.database import Base, get_db
+from database.database import  get_db
+from models.base import Base
+from utils.dependancies import get_current_user
 
-SQLALCHEMY_TEST_DATABASE_URL = "sqlite:///./test.db"
+from dotenv import load_dotenv
+import os
+
+load_dotenv(".env.test")
+TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
+
+
 engine = create_engine(
-    SQLALCHEMY_TEST_DATABASE_URL, connect_args={"check_same_thread": False}
+    TEST_DATABASE_URL, connect_args={"check_same_thread": False}
 )
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -25,6 +34,8 @@ def db_session():
         Base.metadata.drop_all(bind=engine)
 
 
+## base client with no authentication
+## used for testing endpoints with no get_current_user auth.
 @pytest.fixture(scope="function")
 def client(db_session):
     def override_get_db():
@@ -36,3 +47,28 @@ def client(db_session):
     app.dependency_overrides[get_db] = override_get_db
     yield TestClient(app)
     app.dependency_overrides.clear()
+
+## Depends on the client so the override_get_db is still called
+@pytest.fixture(scope="function")
+def authenticated_client(client, db_session):
+    user = User(
+        id=123,
+        name="testuser",
+        username="testuser",
+        email="test@example.com",
+        hashed_password="Password123!",
+        country_code="GB"
+    )
+    db_session.add(user)
+    db_session.commit()
+    db_session.refresh(user)
+
+    def fake_current_user():
+        return user
+
+    app.dependency_overrides[get_current_user] = fake_current_user
+
+    yield client
+
+    app.dependency_overrides.pop(get_current_user, None)
+
