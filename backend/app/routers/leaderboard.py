@@ -4,14 +4,14 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
-from data_validation.stats_val import UserStatsResponse
-from data_validation.team_val import TeamResponse
-from data_validation.user_val import UserResponse
-from models.models import GroupMembership, Prediction, Team, User
-from data_validation.leaderboard_val import LeaderboardResponse
+from app.data_validation.stats_val import UserStatsResponse
+from app.data_validation.team_val import TeamResponse
+from app.data_validation.user_val import UserResponse
+from app.models.models import GroupMembership, Prediction, Team, User
+from app.data_validation.leaderboard_val import LeaderboardResponse
 
-from database.database import get_db
-from utils.dependancies import get_current_user
+from app.database.database import get_db
+from app.utils.dependancies import get_current_user
 
 import logging
 

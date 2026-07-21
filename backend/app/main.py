@@ -1,5 +1,6 @@
 from fastapi import FastAPI
-from routers import users, teams, position, predictions, fixtures, points, groups, stats, leaderboard, admin
+from app.routers import admin, fixtures, groups, leaderboard, points, position, predictions, stats, teams
+from app.routers import users
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.testclient import TestClient

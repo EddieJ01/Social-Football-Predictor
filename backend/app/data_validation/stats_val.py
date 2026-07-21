@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 
-from data_validation.team_val import TeamResponse
+from app.data_validation.team_val import TeamResponse
 
 class UserStatsResponse(BaseModel):
     user_id: int

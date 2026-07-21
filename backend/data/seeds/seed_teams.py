@@ -16,8 +16,8 @@ sys.path.append(
     )
 )
 
-from models.models import Team
-from database.database import SessionLocal
+from app.models.models import Team
+from app.database.database import SessionLocal
 
 
 def seed_teams():

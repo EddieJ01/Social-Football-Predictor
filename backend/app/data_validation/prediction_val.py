@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from data_validation.fixture_val import FixtureResponse
+from app.data_validation.fixture_val import FixtureResponse
 
 class PredictionCreate(BaseModel):
     fixture_id: int

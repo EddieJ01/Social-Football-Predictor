@@ -1,8 +1,8 @@
 from datetime import datetime, timedelta
 import secrets
 import hashlib
-from services.email_service import send_reset_email
-from utils.security import hash_password
+from app.services.email_service import send_reset_email
+from app.utils.security import hash_password
 from typing import List
 
 from fastapi import APIRouter, Depends, status, HTTPException
@@ -10,12 +10,12 @@ from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 import jwt
 
-from models.models import PasswordResetToken, User
-from utils.security import verify_password, create_access_token, SECRET_KEY, ALGORITHM
-from database.database import get_db
-from database.user_queries import get_user_by_email, create_user, get_user_by_username
+from app.models.models import PasswordResetToken, User
+from app.utils.security import verify_password, create_access_token, SECRET_KEY, ALGORITHM
+from app.database.database import get_db
+from app.database.user_queries import get_user_by_email, create_user, get_user_by_username
 
-from data_validation.user_val import ForgotPasswordRequest, ResetPasswordRequest, UserCreate, UserResponse
+from app.data_validation.user_val import ForgotPasswordRequest, ResetPasswordRequest, UserCreate, UserResponse
 
 router = APIRouter(prefix="/api/users", tags=['Users'])
 

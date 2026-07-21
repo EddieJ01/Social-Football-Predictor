@@ -3,15 +3,15 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session, joinedload
 
-from data_validation.team_val import TeamResponse
-from database.database import get_db
-from models.models import Group, GroupMembership, Team, User, Prediction
-from utils.dependancies import get_current_user
+from app.data_validation.team_val import TeamResponse
+from app.database.database import get_db
+from app.models.models import Group, GroupMembership, Team, User, Prediction
+from app.utils.dependancies import get_current_user
 
-from stats.user_stats import UserStats
+from app.stats.user_stats import UserStats
 
-from data_validation.stats_val import UserStatsResponse
-from routers.position import calculate_rank
+from app.data_validation.stats_val import UserStatsResponse
+from app.routers.position import calculate_rank
 
 router = APIRouter(prefix="/api/stats", tags=['Stats'])
 

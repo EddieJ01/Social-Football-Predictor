@@ -10,10 +10,10 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from data_validation.fixture_val import FixtureResponse
-from utils.dependancies import get_db
-from services.simulation.scores import generate_score
-from models.models import Fixture, Team
+from app.data_validation.fixture_val import FixtureResponse
+from app.utils.dependancies import get_db
+from app.services.simulation.scores import generate_score
+from app.models.models import Fixture, Team
 
 router = APIRouter(prefix="/api/admin", tags=['Admin'])
 

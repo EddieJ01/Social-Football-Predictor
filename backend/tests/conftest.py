@@ -4,11 +4,11 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from fastapi.testclient import TestClient
 
-from models.models import User
-from main import app
-from database.database import  get_db
-from models.base import Base
-from utils.dependancies import get_current_user
+from app.models.models import User
+from app.main import app
+from app.database.database import  get_db
+from app.models.base import Base
+from app.utils.dependancies import get_current_user
 
 from dotenv import load_dotenv
 import os

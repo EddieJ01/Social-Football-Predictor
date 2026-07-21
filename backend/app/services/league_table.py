@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
 
-from models.models import Fixture, Prediction, Team
+from app.models.models import Fixture, Prediction, Team
 from sqlalchemy.orm import joinedload
 
 def update_league_table(teams: list[Team], db: Session) -> None:

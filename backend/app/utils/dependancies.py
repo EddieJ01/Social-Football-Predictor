@@ -5,11 +5,11 @@ from fastapi.security import OAuth2PasswordBearer
 import jwt
 from sqlalchemy.orm import Session
 
-from data_validation.team_val import TeamResponse
-from data_validation.stats_val import UserStatsResponse
-from database.database import get_db
-from models.models import Prediction, User
-from utils.security import SECRET_KEY, ALGORITHM
+from app.data_validation.team_val import TeamResponse
+from app.data_validation.stats_val import UserStatsResponse
+from app.database.database import get_db
+from app.models.models import Prediction, User
+from app.utils.security import SECRET_KEY, ALGORITHM
 
 import secrets
 import string

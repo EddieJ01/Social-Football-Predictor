@@ -3,12 +3,12 @@ from typing import List
 from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
-from data_validation.fixture_val import FixtureResponse
-from models.models import User, Fixture, Prediction
-from utils.dependancies import get_current_user
-from data_validation.prediction_val import PredictionCreate, PredictionResponse, PredictionEdit
-from database.database import get_db
-from database.user_queries import create_user_prediction
+from app.data_validation.fixture_val import FixtureResponse
+from app.models.models import User, Fixture, Prediction
+from app.utils.dependancies import get_current_user
+from app.data_validation.prediction_val import PredictionCreate, PredictionResponse, PredictionEdit
+from app.database.database import get_db
+from app.database.user_queries import create_user_prediction
 
 
 router = APIRouter(prefix="/api/predictions", tags=['Predictions'])

@@ -2,7 +2,7 @@ from typing import List
 
 from pydantic import BaseModel, ConfigDict
 
-from data_validation.user_val import UserResponse
+from app.data_validation.user_val import UserResponse
 
 
 class GroupCreate(BaseModel):

@@ -1,7 +1,7 @@
 from pydantic import ValidationError
 
-from models.models import Prediction, Fixture, Team
-from data_validation.prediction_val import PredictionCreate, PredictionEdit, PredictionResponse
+from app.models.models import Prediction, Fixture, Team
+from app.data_validation.prediction_val import PredictionCreate, PredictionEdit, PredictionResponse
 
 import pytest
 from datetime import datetime

@@ -2,7 +2,7 @@ from pydantic import BaseModel, ConfigDict
 from typing import Optional
 from datetime import datetime
 
-from data_validation.team_val import TeamResponse
+from app.data_validation.team_val import TeamResponse
 
 
 class FixtureResponse(BaseModel):

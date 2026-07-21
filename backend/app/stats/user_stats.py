@@ -5,9 +5,9 @@ from typing import List
 from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
-from database.database import get_db
-from utils.dependancies import get_current_user
-from models.models import Fixture, Prediction, Team, User
+from app.database.database import get_db
+from app.utils.dependancies import get_current_user
+from app.models.models import Fixture, Prediction, Team, User
 
 
 class UserStats():

@@ -3,9 +3,9 @@ from typing import List
 from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
-from data_validation.fixture_val import FixtureResponse
-from database.database import get_db
-from models.models import Fixture
+from app.data_validation.fixture_val import FixtureResponse
+from app.database.database import get_db
+from app.models.models import Fixture
 
 
 router = APIRouter(prefix="/api/fixtures", tags=['Fixtures'])
