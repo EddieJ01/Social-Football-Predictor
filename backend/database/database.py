@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
-from base import Base
+from models.base import Base
 from dotenv import load_dotenv
 import os
 
@@ -25,7 +25,7 @@ def get_db():
         yield db
 
 def init_db():
-    import models
+    import backend.models.models as models
     Base.metadata.create_all(bind=engine)
 
 

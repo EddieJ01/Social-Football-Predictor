@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from dependancies import get_current_user
+from utils.dependancies import get_current_user
 from data_validation.position_val import UserPositionResponse
-from database import get_db
-from models import Group, GroupMembership, User
+from database.database import get_db
+from models.models import Group, GroupMembership, User
 
 router = APIRouter(prefix="/api/position", tags=['Position'])
 

@@ -4,9 +4,9 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session, joinedload
 
 from data_validation.team_val import TeamResponse
-from database import get_db
-from models import Group, GroupMembership, Team, User, Prediction
-from dependancies import get_current_user, calculate_user_stats
+from database.database import get_db
+from models.models import Group, GroupMembership, Team, User, Prediction
+from utils.dependancies import get_current_user
 
 from stats.user_stats import UserStats
 

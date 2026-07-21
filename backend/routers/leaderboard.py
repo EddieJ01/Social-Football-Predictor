@@ -7,11 +7,11 @@ from sqlalchemy.orm import Session
 from data_validation.stats_val import UserStatsResponse
 from data_validation.team_val import TeamResponse
 from data_validation.user_val import UserResponse
-from models import GroupMembership, Prediction, Team, User
+from models.models import GroupMembership, Prediction, Team, User
 from data_validation.leaderboard_val import LeaderboardResponse
 
-from database import get_db
-from dependancies import get_current_user
+from database.database import get_db
+from utils.dependancies import get_current_user
 
 import logging
 

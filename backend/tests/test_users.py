@@ -1,5 +1,5 @@
 
-from models import User
+from models.models import User
 from data_validation.user_val import UserCreate, UserResponse
 
 import pytest

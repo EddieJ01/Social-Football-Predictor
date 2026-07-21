@@ -3,7 +3,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, relationship, mapped_column
 from typing import List, Optional
 from datetime import datetime
 
-from database import Base
+from database.database import Base
 
 """
 File is for Strictly defining SCLAlchemy ORM models.

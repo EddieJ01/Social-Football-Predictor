@@ -4,9 +4,9 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
-from models import User, Fixture, Prediction
-from database import get_db
-from dependancies import get_current_user
+from models.models import User, Fixture, Prediction
+from database.database import get_db
+from utils.dependancies import get_current_user
 from data_validation.user_val import UserResponse
 
 router = APIRouter(prefix="/api/points", tags=['Points'])

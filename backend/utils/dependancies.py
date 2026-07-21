@@ -7,9 +7,9 @@ from sqlalchemy.orm import Session
 
 from data_validation.team_val import TeamResponse
 from data_validation.stats_val import UserStatsResponse
-from database import get_db
-from models import Prediction, User
-from security import SECRET_KEY, ALGORITHM
+from database.database import get_db
+from models.models import Prediction, User
+from utils.security import SECRET_KEY, ALGORITHM
 
 import secrets
 import string
@@ -44,23 +44,3 @@ def generate_invite_code(length: int = 12) -> str:
     alphabet = string.ascii_uppercase + string.digits
     return ''.join(secrets.choice(alphabet) for _ in range(length))
 
-def calculate_user_stats(predictions: List[Prediction]) -> UserStatsResponse:
-    number_predictions = len(predictions)
-
-
-    number_correct_result_predictions = 0
-    number_correct_score_predictions = 0
-    avg_points_per_game = 0
-    best_team = TeamResponse(
-        id=1,
-        name="Arsenal",
-        logo_url="logo/url"
-    )
-
-    return UserStatsResponse(
-        number_predictions=number_predictions,
-        number_correct_result_predictions=number_correct_result_predictions,
-        number_correct_score_predictions=number_correct_score_predictions,
-        avg_points_per_game=avg_points_per_game,
-        best_team=best_team
-    )

@@ -2,11 +2,11 @@ from fastapi import APIRouter, HTTPException, Depends
 from typing import List
 from sqlalchemy.orm import Session
 
-from dependancies import get_current_user
+from utils.dependancies import get_current_user
 from services.league_table import calculate_predicted_table, update_league_table
-from models import Team, User
+from models.models import Team, User
 from data_validation.team_val import TeamResponse
-from database import get_db
+from database.database import get_db
 
 router = APIRouter(prefix="/api/teams", tags=['Teams'])
 

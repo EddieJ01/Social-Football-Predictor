@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
-from models import User, Prediction
-from security import hash_password
+from models.models import User, Prediction
+from utils.security import hash_password
 
 from data_validation.prediction_val import PredictionCreate
 from data_validation.user_val import UserCreate

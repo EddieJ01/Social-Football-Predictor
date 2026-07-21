@@ -4,11 +4,11 @@ from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
 from data_validation.fixture_val import FixtureResponse
-from models import User, Fixture, Prediction
-from dependancies import get_current_user
+from models.models import User, Fixture, Prediction
+from utils.dependancies import get_current_user
 from data_validation.prediction_val import PredictionCreate, PredictionResponse, PredictionEdit
-from database import get_db
-from db_operations import create_user_prediction
+from database.database import get_db
+from database.user_queries import create_user_prediction
 
 
 router = APIRouter(prefix="/api/predictions", tags=['Predictions'])

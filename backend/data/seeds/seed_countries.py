@@ -11,8 +11,8 @@ sys.path.append(
     )
 )
 
-from database import SessionLocal
-from models import Country
+from database.database import SessionLocal
+from models.models import Country
 
 countries = pycountry.countries
 

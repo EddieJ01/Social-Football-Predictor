@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 import secrets
 import hashlib
 from services.email_service import send_reset_email
-from security import hash_password
+from utils.security import hash_password
 from typing import List
 
 from fastapi import APIRouter, Depends, status, HTTPException
@@ -10,10 +10,10 @@ from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 import jwt
 
-from models import PasswordResetToken, User
-from security import verify_password, create_access_token, SECRET_KEY, ALGORITHM
-from database import get_db
-from db_operations import get_user_by_email, create_user, get_user_by_username
+from models.models import PasswordResetToken, User
+from utils.security import verify_password, create_access_token, SECRET_KEY, ALGORITHM
+from database.database import get_db
+from database.user_queries import get_user_by_email, create_user, get_user_by_username
 
 from data_validation.user_val import ForgotPasswordRequest, ResetPasswordRequest, UserCreate, UserResponse
 

@@ -11,9 +11,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from data_validation.fixture_val import FixtureResponse
-from dependancies import get_db
+from utils.dependancies import get_db
 from services.simulation.scores import generate_score
-from models import Fixture, Team
+from models.models import Fixture, Team
 
 router = APIRouter(prefix="/api/admin", tags=['Admin'])
 

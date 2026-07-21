@@ -3,9 +3,9 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session, joinedload
 
-from database import get_db
-from models import Group, User, GroupMembership
-from dependancies import get_current_user, generate_invite_code
+from database.database import get_db
+from models.models import Group, User, GroupMembership
+from utils.dependancies import get_current_user, generate_invite_code
 
 from data_validation.group_val import GroupCreate, GroupResponse, AddMember, JoinGroupRequest, RemoveMember
 from data_validation.user_val import UserResponse

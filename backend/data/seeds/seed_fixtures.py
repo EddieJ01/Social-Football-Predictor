@@ -17,8 +17,8 @@ sys.path.append(
     )
 )
 
-from database import SessionLocal
-from models import Fixture, Team
+from database.database import SessionLocal
+from models.models import Fixture, Team
 
 import json
 
