@@ -148,7 +148,7 @@ function TableData({ data, className = "" }: TableDataProps) {
                 ${className}
                 `}
             >
-                <img src={`${import.meta.env.VITE_API_URL}/logos/${data ? data[1] : ""}`} className="inline h-7 w-6 md:h-12 md:w-10 mx-2" /> {data ? data[0] : ""}
+                <img src={`${import.meta.env.VITE_API_URL}logos/${data ? data[1] : ""}`} className="inline h-7 w-6 md:h-12 md:w-10 mx-2" /> {data ? data[0] : ""}
             </td>
         )
     }

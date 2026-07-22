@@ -71,7 +71,7 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-6">
                     <div className="flex flex-col items-center gap-2 mt-4">
                         <img
-                            src={`${import.meta.env.VITE_API_URL}/logos/${fixture.home_team.logo_url}`}
+                            src={`${import.meta.env.VITE_API_URL}logos/${fixture.home_team.logo_url}`}
                             alt="Arsenal"
                             className="
                             h-8 md:h-20 
@@ -88,7 +88,7 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
 
                     <div className="flex flex-col items-center gap-2">
                         <img
-                            src={`${import.meta.env.VITE_API_URL}/logos/${fixture.away_team.logo_url}`}
+                            src={`${import.meta.env.VITE_API_URL}logos/${fixture.away_team.logo_url}`}
                             alt="Chelsea"
                             className="
                             h-8 md:h-20 
