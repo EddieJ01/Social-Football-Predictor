@@ -118,7 +118,7 @@ function Fixture() {
                             h-8 md:h-20 
                             w-8 md:w-16
                             my-4"
-                            src={`/logos/${fixture?.home_team.logo_url}`}
+                            src={`${import.meta.env.VITE_API_URL}/logos/${fixture?.home_team.logo_url}`}
                             alt={fixture?.home_team.name}
                         />
                         <h2 className="text-2xl font-bold">
@@ -143,7 +143,7 @@ function Fixture() {
                             h-8 md:h-20 
                             w-8 md:w-16
                             my-4"
-                            src={`/logos/${fixture?.away_team.logo_url}`}
+                            src={`${import.meta.env.VITE_API_URL}/logos/${fixture?.away_team.logo_url}`}
                             alt={fixture?.away_team.name}
                         />
                         <h2 className="text-2xl font-bold text-center">
