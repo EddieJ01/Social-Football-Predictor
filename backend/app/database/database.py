@@ -18,6 +18,26 @@ DATABASE_URL = (
 )
 
 
+
+# Railway provides DATABASE_URL in the form:
+#   postgresql://...
+#
+# With SQLAlchemy, that defaults to the psycopg2 dialect. This project
+# uses psycopg (v3), so we rewrite the URL to explicitly select the
+# correct driver.
+#
+# Local development already uses "postgresql+psycopg://", so this only
+# affects environments where the URL has been rewritten (by railway or other deployment tools).
+
+# this overwrrites that so that sqlalchemy uses psycopg3 .
+if DATABASE_URL and DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg://",
+        1,
+    )
+
+
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True
