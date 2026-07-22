@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import PredictionCard from "../../components/prediction/PredictionCard";
 import MatchWeekControl from "../../components/prediction/MatchWeekControl";
 
-import type { Fixture } from "../../types/Fixtures";
+import type { FixtureType } from "../../types/Fixtures";
 import type { Prediction } from "../../types/Predictions";
 
 import { getCurrentUserMatchweekPredictions } from "../../api/predictionService";
@@ -17,7 +17,7 @@ function PredictionWeek({ matchweek, setMatchweek }) {
 
     // Get all fixtures for matchweek 1
 
-    const [fixtures, setFixtures] = useState<Fixture[]>([])
+    const [fixtures, setFixtures] = useState<FixtureType[]>([])
     const [predictions, setPredictions] = useState<Prediction[]>([]);
 
     const [error, setError] = useState<string | null>(null);

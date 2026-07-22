@@ -1,12 +1,12 @@
 
-import type { Fixture } from "../../types/Fixtures";
+import type { FixtureType } from "../../types/Fixtures";
 import type { Prediction } from "../../types/Predictions";
 
 import { Link } from "react-router";
 import dayjs from "dayjs";
 
 interface FixtureProps {
-    fixture: Fixture;
+    fixture: FixtureType;
     prediction?: Prediction
 }
 

@@ -1,10 +1,10 @@
 import axiosInstance from "./axiosInstance";
 
-import type { Fixture } from "../types/Fixtures";
+import type { FixtureType } from "../types/Fixtures";
 
-export const getFixture = async (fixture_id: number): Promise<Fixture> => {
+export const getFixture = async (fixture_id: number): Promise<FixtureType> => {
     try {
-        const response = await axiosInstance.get<Fixture>(
+        const response = await axiosInstance.get<FixtureType>(
             `/api/fixtures/${fixture_id}`
         );
 
@@ -15,9 +15,9 @@ export const getFixture = async (fixture_id: number): Promise<Fixture> => {
     }
 }
 
-export const getmatchweekFixtures = async (matchweek: number): Promise<Fixture[]> => {
+export const getmatchweekFixtures = async (matchweek: number): Promise<FixtureType[]> => {
     try {
-        const response = await axiosInstance.get<Fixture[]>(
+        const response = await axiosInstance.get<FixtureType[]>(
             `/api/fixtures/matchweek/${matchweek}`
         );
         return response.data;

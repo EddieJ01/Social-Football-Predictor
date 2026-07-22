@@ -4,7 +4,7 @@ export interface Team {
     logo_url: string
 }
 
-export interface Fixture {
+export interface FixtureType {
     id: number;
     home_team: Team;
     away_team: Team;

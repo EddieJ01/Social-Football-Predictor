@@ -2,25 +2,27 @@ import { Routes, Route } from "react-router"
 import { useEffect, useState } from "react"
 
 import NavBar from "./components/navbar/NavBar"
+import CreateGroup from "./components/group/CreateGroup"
+import LoadingScreen from "./components/ux/LoadingScreen"
 
 import HomePage from "./pages/home/HomePage"
 import Login from "./pages/auth/Login"
 import Register from "./pages/auth/Register"
 import Profile from "./pages/user/Profile"
 import PredictionWeek from "./pages/predictions/PredictionWeek"
-
-import CreateGroup from "./components/group/CreateGroup"
 import MyGroups from "./pages/group/MyGroups"
 import GroupDetail from "./pages/group/GroupDetail"
 import UserProfile from "./pages/user/UserProfile"
-import type { User } from "./types/User"
-import Fixture from "./pages/fixture/Fixture"
 import LeaderboardPage from "./pages/leaderboard/LeaderboardPage"
 import TablesPage from "./pages/tables/TablesPage"
-import { getCurrentUser } from "./api/userService"
-import LoadingScreen from "./components/ux/LoadingScreen"
+import Fixture from "./pages/fixture/Fixture"
 import ResetPassword from "./pages/auth/password/ResetPassword"
 import ForgotPassword from "./pages/auth/password/ForgotPassword"
+
+import { getCurrentUser } from "./api/userService"
+
+import type { User } from "./types/User"
+import ErrorMessageCard from "./components/error/ErrorMessageCard"
 
 
 function App() {
@@ -47,12 +49,13 @@ function App() {
         // remove expired token
         localStorage.removeItem("token")
         setCurrentUser(null)
+        setError(err.message)
       }).finally(() => {
         setUserLoading(false)
       })
   }, [])
 
-
+  if (error) return <ErrorMessageCard message="Error" />
   if (userLoading && currentUser) return <LoadingScreen />
 
 

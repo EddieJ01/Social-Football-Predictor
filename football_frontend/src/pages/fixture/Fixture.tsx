@@ -8,7 +8,7 @@ import { createPrediction, getCurrentUserFixturePrediction, updatePrediction } f
 import { getFixture } from "../../api/fixtureService";
 
 import type { Prediction, predictionCreate } from "../../types/Predictions";
-import type { Fixture } from "../../types/Fixtures";
+import type { FixtureType } from "../../types/Fixtures";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 
@@ -17,7 +17,7 @@ function Fixture() {
     const { fixture_id } = useParams();
     const navigate = useNavigate();
 
-    const [fixture, setFixture] = useState<Fixture | null>(null);
+    const [fixture, setFixture] = useState<FixtureType | null>(null);
     const [prediction, setPrediction] = useState<Prediction | null>(null);
 
     const [homePrediction, setHomePrediction] = useState<number>(0);
