@@ -1,7 +1,11 @@
 import { StepBack, StepForward } from "lucide-react";
-import { useState } from "react";
 
-function MatchWeekControl({ matchweek, setMatchweek }) {
+interface MatchWeekControlProps {
+    matchweek: number
+    setMatchweek: React.Dispatch<React.SetStateAction<number>>
+}
+
+function MatchWeekControl({ matchweek, setMatchweek }: MatchWeekControlProps) {
 
     return (
 

@@ -129,7 +129,11 @@ export function TableHead({ headers }: tableHeadProps) {
     )
 }
 
-function TableData({ data, className = "" }) {
+interface TableDataProps {
+    data: string | string[] | number | null | undefined;
+    className?: string
+}
+function TableData({ data, className = "" }: TableDataProps) {
 
 
     if (typeof (data) == "object") {
@@ -144,7 +148,7 @@ function TableData({ data, className = "" }) {
                 ${className}
                 `}
             >
-                <img src={`/logos/${data[1]}`} className="inline h-7 w-6 md:h-12 md:w-10 mx-2" /> {data[0]}
+                <img src={`/logos/${data ? data[1] : ""}`} className="inline h-7 w-6 md:h-12 md:w-10 mx-2" /> {data ? data[0] : ""}
             </td>
         )
     }

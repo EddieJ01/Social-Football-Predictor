@@ -1,10 +1,9 @@
-import { Trophy } from "lucide-react";
 import type { User } from "../../types/User";
 import LoadingScreen from "../ux/LoadingScreen";
 
 
 interface ProfileSummaryProps {
-    user: User
+    user: User | null
 }
 
 function ProfileSummary({ user }: ProfileSummaryProps) {

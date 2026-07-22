@@ -1,12 +1,7 @@
 // 1. Imports
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
-import axios from "axios";
 
-import PredictionsList from "./PredictionsList";
-
-import Profile from '../../components/user/ProfileSummary'
-import LeaderboardRank from "../../components/leaderboard/LeaderboardRank";
 import UserStats from "../../components/user/stats/UserStats";
 
 
@@ -20,16 +15,16 @@ import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 // 3. Component function
 function UserProfile() {
     // 4. State declarations
-    const { user_id } = useParams<{ id: string }>();
+    const { id } = useParams<{ id: string }>();
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
-
+    const user_id = id ? parseInt(id) : 0;
 
     // 6. Effect hook to trigger the call
     useEffect(() => {
-        getSpecificUser(parseInt(user_id))
+        getSpecificUser(user_id)
             .then((user) => {
                 setUser(user)
             }).catch((err: Error) => {

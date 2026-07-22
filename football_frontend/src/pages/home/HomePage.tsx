@@ -1,7 +1,12 @@
 import { Link } from "react-router";
 import About from "./About";
+import type { User } from "../../types/User";
 
-function HomePage({ currentUser }) {
+interface HomepageProps {
+    currentUser: User | null;
+}
+
+function HomePage({ currentUser }: HomepageProps) {
     return (
         <div className="flex flex-col items-center justify-start ">
 

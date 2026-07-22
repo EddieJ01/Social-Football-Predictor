@@ -40,7 +40,7 @@ function MyGroups() {
 
     if (error) return <ErrorMessageCard message="You must be signed in to view your groups" />
 
-    const handleJoinSubmit = async (code) => {
+    const handleJoinSubmit = async (code: string) => {
         // call your join-group API here
         const request: JoinGroupRequest = { invite_code: code }
         const response = await joinGroup(request)
@@ -102,6 +102,9 @@ function MyGroups() {
                         onSubmit={handleJoinSubmit}
                     />
                 </Modal>
+            )}
+            {joined && (
+                <div className="">Joined Group</div >
             )}
 
         </>

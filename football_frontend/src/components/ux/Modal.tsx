@@ -1,4 +1,9 @@
-function Modal({ onClose, children }) {
+interface ModalProps {
+    onClose: (() => void);
+    children: React.ReactNode;
+}
+
+function Modal({ onClose, children }: ModalProps) {
     return (
         <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"

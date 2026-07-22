@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-import UserList from "../user/UserList";
-import AuthForm from "../auth/AuthForm";
 import FormInput from "../input/FormInput";
 
 import type { User } from "../../types/User";
@@ -65,12 +63,12 @@ function CreateGroup() {
                     <div className="mt-6 space-y-4">
                         <FormInput
                             placeholder="Group name"
-                            onChange={(e) => setName(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
                         />
 
                         <FormInput
                             placeholder="Description"
-                            onChange={(e) => setDescription(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDescription(e.target.value)}
                         />
                     </div>
 

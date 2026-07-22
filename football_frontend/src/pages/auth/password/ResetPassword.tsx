@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import AuthForm from "../../../components/auth/AuthForm";
-import FormInput from "../../../components/input/FormInput";
 import PasswordInput from "../../../components/input/PasswordInput";
+import ErrorMessageCard from "../../../components/error/ErrorMessageCard";
 
 function ResetPassword() {
     const [searchParams] = useSearchParams();
@@ -15,7 +15,7 @@ function ResetPassword() {
 
     const navigate = useNavigate();
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError(null);
 
@@ -40,6 +40,8 @@ function ResetPassword() {
             setError(data.detail || "Something went wrong.");
         }
     };
+
+    if (error) return <ErrorMessageCard message="Unexpected Error" />
 
     if (success) {
         return (

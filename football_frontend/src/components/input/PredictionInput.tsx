@@ -1,6 +1,9 @@
+interface PredictionInputProps {
+    prediction: number;
+    setPrediction: (React.Dispatch<React.SetStateAction<number>>);
+}
 
-
-function PredictionInput({ prediction, setPrediction }) {
+function PredictionInput({ prediction, setPrediction }: PredictionInputProps) {
     return (
         <input
             type="number"
@@ -10,7 +13,7 @@ function PredictionInput({ prediction, setPrediction }) {
             onChange={(e) => {
                 const value = e.target.value;
                 if (value === "" || Number(value) >= 0) {
-                    setPrediction(value);
+                    setPrediction(Number(value));
                 }
             }}
             className="

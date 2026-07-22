@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { EyeOff, Eye } from "lucide-react";
 
+interface PasswordInputProps {
+    value: string;
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    placeholder?: string
+}
+
 function PasswordInput({
     value,
     onChange,
     placeholder = "Password",
-}) {
+}: PasswordInputProps) {
     const [showPassword, setShowPassword] = useState(false);
 
     return (

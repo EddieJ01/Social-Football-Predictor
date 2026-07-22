@@ -1,19 +1,22 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router';
-import axios from 'axios';
 
 import AuthForm from '../../components/auth/AuthForm';
 import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
 import CountrySelect from '../../components/auth/CountrySelect';
 import { loginUser, registerUser } from '../../api/userService';
-import type { RegisterUser } from '../../types/User';
+import type { RegisterUser, User } from '../../types/User';
 import ErrorMessageCard from '../../components/error/ErrorMessageCard';
 import PasswordRequirements from '../../components/auth/Requirement';
 
 
+interface RegisterProps {
+    setCurrentUser: React.Dispatch<React.SetStateAction<User | null>>;
+}
 
-function Register({ setCurrentUser }) {
+
+function Register({ setCurrentUser }: RegisterProps) {
 
 
     const [name, setName] = useState("");
@@ -40,7 +43,7 @@ function Register({ setCurrentUser }) {
         }
         try {
 
-            const registerResponse = await registerUser(payload);
+            await registerUser(payload);
 
             // Sign up successful, log user in and redirect to profile page
             const formData = new URLSearchParams();
@@ -104,7 +107,7 @@ function Register({ setCurrentUser }) {
                 />
                 <PasswordInput
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
                 />
                 <PasswordRequirements password={password} />
                 <PasswordInput

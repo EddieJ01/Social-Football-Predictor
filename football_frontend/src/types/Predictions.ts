@@ -1,8 +1,8 @@
-import { Fixture } from "./Fixtures"
+import type { FixtureType } from "./Fixtures";
 
 export interface Prediction {
     id: number;
-    fixture: Fixture;
+    fixture: FixtureType;
     user_id: number;
     home_score_prediction: number;
     away_score_prediction: number;

@@ -56,7 +56,7 @@ function ProfilePage() {
                     <ProfileSummary user={user} />
                 </div>
                 <div className="flex flex-col w-full">
-                    <UserStats />
+                    <UserStats user={user} />
                     <PredictionsList predictions={predictions} />
                 </div>
             </div>

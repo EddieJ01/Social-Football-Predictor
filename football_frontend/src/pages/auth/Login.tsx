@@ -9,9 +9,13 @@ import AuthForm from '../../components/auth/AuthForm';
 import FormInput from '../../components/input/FormInput';
 import PasswordInput from '../../components/input/PasswordInput';
 import { loginUser } from '../../api/userService';
-import ErrorMessageCard from '../../components/error/ErrorMessageCard';
+import type { User } from '../../types/User';
 
-function Login({ setCurrentUser }) {
+interface LoginProps {
+    setCurrentUser: React.Dispatch<React.SetStateAction<User | null>>;
+}
+
+function Login({ setCurrentUser }: LoginProps) {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");

@@ -3,7 +3,12 @@ import { getGlobalPosition, getGroupPosition, getNationalPosition, type UserPosi
 import LoadingScreen from "../../ux/LoadingScreen";
 import ErrorMessageCard from "../../error/ErrorMessageCard";
 
-function PositionSummary({ scope, group_id }) {
+interface PositionSummaryProps {
+    scope: string | null;
+    group_id: number | null;
+}
+
+function PositionSummary({ scope, group_id }: PositionSummaryProps) {
 
     const [rank, setRank] = useState<number | null>(null)
 

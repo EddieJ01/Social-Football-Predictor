@@ -12,8 +12,15 @@ import { getGroupLeaderboard } from "../../api/leaderboardService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 import { getCurrentUser } from "../../api/userService";
+import type { User } from "../../types/User";
 
-function GroupDetail({ currentUser, setCurrentUser }) {
+
+interface GroupDetailProps {
+    currentUser: User | null;
+    setCurrentUser: React.Dispatch<React.SetStateAction<User | null>>
+}
+
+function GroupDetail({ currentUser, setCurrentUser }: GroupDetailProps) {
 
     const { id } = useParams<{ id: string }>()
     const [group, setGroup] = useState<Group | null>(null)
@@ -77,7 +84,7 @@ function GroupDetail({ currentUser, setCurrentUser }) {
     if (loading) return <LoadingScreen />
     if (error) return <ErrorMessageCard message={error} />
 
-    const isOwner = (group?.owner.id == currentUser.id);
+    const isOwner = (group?.owner.id == currentUser?.id);
 
     return (
         <>

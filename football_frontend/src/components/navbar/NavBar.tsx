@@ -1,11 +1,9 @@
 import { Link, useNavigate } from 'react-router';
-import { useEffect, useRef, useState } from 'react';
-
+import { useState } from 'react';
 
 import type { User } from '../../types/User';
 import { Menu, Volleyball } from 'lucide-react';
 import AuthLinks from './AuthLinks';
-import ErrorMessageCard from '../error/ErrorMessageCard';
 
 interface NavBarProps {
     currentUser: User | null,
@@ -16,7 +14,7 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
 
     const navigate = useNavigate();
     const [hamburgerOpen, setHamburgerOpen] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    // const [error, setError] = useState<string | null>(null);
 
     const handleLogout = () => {
         console.log("clicked")
@@ -26,7 +24,7 @@ function NavBar({ currentUser, setCurrentUser }: NavBarProps) {
     };
 
 
-    if (error) return <ErrorMessageCard message={error} />
+    // if (error) return <ErrorMessageCard message={error} />
 
     return (
         <>

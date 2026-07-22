@@ -4,7 +4,13 @@ const countryOptions = countries.getData(); // [{ code: "US", name: "United Stat
 
 import { useState, useMemo } from 'react';
 
-function CountrySelect({ value, onChange, required = false }) {
+interface CountrySelectProps {
+    value: string;
+    onChange: (e: React.SetStateAction<string>) => void;
+    required?: boolean
+}
+
+function CountrySelect({ value, onChange, required = false }: CountrySelectProps) {
     const [searchTerm, setSearchTerm] = useState('');
 
     const filteredOptions = useMemo(() => {

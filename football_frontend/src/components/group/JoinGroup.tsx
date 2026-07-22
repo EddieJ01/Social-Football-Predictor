@@ -1,9 +1,14 @@
 import { useState } from "react";
 
-function JoinGroup({ onClose, onSubmit }) {
+interface JoinGroupProps {
+    onClose: () => void
+    onSubmit: (code: string) => Promise<void>
+}
+
+function JoinGroup({ onClose, onSubmit }: JoinGroupProps) {
     const [code, setCode] = useState('');
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         onSubmit(code);
     };

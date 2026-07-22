@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { Group } from "../../pages/group/MyGroups";
+import type { Group } from "../../types/Groups";
 
 interface GroupSummaryProps {
     group: Group

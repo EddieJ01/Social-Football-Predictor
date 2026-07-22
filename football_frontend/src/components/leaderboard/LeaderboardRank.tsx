@@ -17,7 +17,7 @@ function LeaderboardRank() {
     const [scope, setScope] = useState<"global" | "national" | "group" | null>(null);
 
     const [userGroups, setUserGroups] = useState<Group[]>([]);
-    const [leaderboardData, setLeaderboardData] = useState<Leaderboard | null>(null);
+    const [leaderboardData, setLeaderboardData] = useState<Leaderboard[] | null>(null);
     const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -39,7 +39,7 @@ function LeaderboardRank() {
     }, []);
 
     useEffect(() => {
-        const fetchData = async (): Promise<Leaderboard | undefined> => {
+        const fetchData = async (): Promise<Leaderboard[] | undefined> => {
             switch (scope) {
                 case "global":
                     return await getGlobalLeaderboard();

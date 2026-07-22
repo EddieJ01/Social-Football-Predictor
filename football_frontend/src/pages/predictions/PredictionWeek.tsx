@@ -11,9 +11,12 @@ import { getmatchweekFixtures } from "../../api/fixtureService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 
+interface PredictionWeekProps {
+    matchweek: number
+    setMatchweek: React.Dispatch<React.SetStateAction<number>>
+}
 
-
-function PredictionWeek({ matchweek, setMatchweek }) {
+function PredictionWeek({ matchweek, setMatchweek }: PredictionWeekProps) {
 
     // Get all fixtures for matchweek 1
 

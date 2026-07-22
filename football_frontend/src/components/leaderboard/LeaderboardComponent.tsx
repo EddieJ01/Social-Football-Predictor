@@ -5,7 +5,7 @@ import { TableHead, TableRowLeaderboard } from '../table/Table';
 import type { Leaderboard } from '../../types/Leaderboard';
 
 interface LeaderboardProps {
-    leaderboardStats: Leaderboard[]
+    leaderboardStats: Leaderboard[] | null
 }
 
 function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
@@ -35,7 +35,7 @@ function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
             <table className="w-full border-collapse">
                 <TableHead headers={headers} />
                 <tbody>
-                    {leaderboardStats.map((row) => {
+                    {leaderboardStats?.map((row) => {
                         const user = row.user;
                         const stats = row.user_stats;
 
@@ -43,7 +43,7 @@ function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
                             <TableRowLeaderboard
                                 key={user.id}
                                 name={user.name}
-                                username={user.username}
+                                username={user.username ? user.username : "n/a"}
                                 points={user.points}
                                 numPredictions={stats?.number_predictions}
                                 accuracy={stats?.avg_accuracy}

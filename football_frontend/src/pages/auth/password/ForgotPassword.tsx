@@ -1,16 +1,14 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import AuthForm from "../../../components/auth/AuthForm";
 import FormInput from "../../../components/input/FormInput";
-import { useNavigate } from "react-router";
 
 
 
 function ForgotPassword() {
     const [email, setEmail] = useState("");
     const [submitted, setSubmitted] = useState(false);
-    const navigate = useNavigate();
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         await fetch("/api/users/forgot-password", {

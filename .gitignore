@@ -13,6 +13,8 @@ FEATURES.md
 football_frontend/.env.development
 football_frontend/.env.production
 
+football_frontend/dist
+
 # Logs
 football_frontend/logs
 football_frontend/*.log

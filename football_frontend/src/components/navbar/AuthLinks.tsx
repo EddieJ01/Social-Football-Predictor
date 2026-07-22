@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import type { User } from "../../types/User";
 
-function AuthLinks({ currentUser, setCurrentUser }) {
+interface AuthLinksProps {
+    currentUser: User | null;
+    setCurrentUser: React.Dispatch<React.SetStateAction<User | null>>;
+}
+
+
+function AuthLinks({ currentUser, setCurrentUser }: AuthLinksProps) {
 
     const [isOpen, setIsOpen] = useState(false);
     const navigate = useNavigate();
