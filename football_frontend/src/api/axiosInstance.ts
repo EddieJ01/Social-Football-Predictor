@@ -13,7 +13,7 @@ import axios from "axios";
 const MIN_LOADING_MS = 500;
 
 const axiosInstance = axios.create({
-    baseURL: "/",
+    baseURL: import.meta.env.VITE_API_URL,
     timeout: 5000,
     headers: {
         "Content-Type": "application/json"
