@@ -1,0 +1,22 @@
+FROM node:24-alpine AS build
+
+WORKDIR /app
+
+COPY football_frontend/package*.json .
+
+RUN npm install
+
+COPY football_frontend/ . 
+
+
+# Actually use vite build to package are site into a /dist directory, this will be served by a web server later as static js, html and css
+RUN npm run build
+
+
+# Starts a clean caddy image, we will only use the /dist files, not node, npm or source code.
+FROM caddy:2-alpine
+
+# Copy the /dist directory from the build stage and then place it inside of caddy/srv 
+COPY --from=build /app/dist /srv
+
+COPY Caddyfile /etc/caddy/Caddyfile

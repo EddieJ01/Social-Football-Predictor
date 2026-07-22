@@ -1,3 +1,13 @@
+import "axios";
+
+declare module "axios" {
+    interface InternalAxiosRequestConfig {
+        metadata?: {
+            startTime: number;
+        };
+    }
+}
+
 import axios from "axios";
 
 const MIN_LOADING_MS = 500;
@@ -21,12 +31,16 @@ axiosInstance.interceptors.request.use((config) => {
 });
 
 axiosInstance.interceptors.response.use(async (response) => {
-    const elapsed = Date.now() - response.config.metadata.startTime;
-    const remaining = MIN_LOADING_MS - elapsed;
-    if (remaining > 0) {
-        await new Promise((resolve) => setTimeout(resolve, remaining));
+    const startTime = response.config.metadata?.startTime;
+    if (startTime) {
+        const elapsed = Date.now() - startTime;
+        const remaining = MIN_LOADING_MS - elapsed;
+        if (remaining > 0) {
+            await new Promise((resolve) => setTimeout(resolve, remaining));
+        }
+        return response;
     }
-    return response;
+    return response
 });
 
 

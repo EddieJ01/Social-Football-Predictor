@@ -2,9 +2,9 @@ import axiosInstance from "./axiosInstance";
 
 import type { TeamStats } from "../types/Team";
 
-export const getLivePLTableStandings = async (): Promise<TeamStats> => {
+export const getLivePLTableStandings = async (): Promise<TeamStats[]> => {
     try {
-        const response = await axiosInstance.get<TeamStats>(
+        const response = await axiosInstance.get<TeamStats[]>(
             "/api/teams/teams"
         );
 
