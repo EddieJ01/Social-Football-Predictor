@@ -15,16 +15,25 @@ load_dotenv()
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-database_url = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-if not database_url:
+# same overwrite as in database.py
+# this overwrrites that so that sqlalchemy uses psycopg3 .
+if DATABASE_URL and DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg://",
+        1,
+    )
+
+if not DATABASE_URL:
     raise RuntimeError(
         "DATABASE_URL environment variable is not set"
     )
 
 config.set_main_option(
     "sqlalchemy.url",
-    database_url
+    DATABASE_URL
 )
 
 # Interpret the config file for Python logging.
