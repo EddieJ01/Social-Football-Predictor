@@ -75,7 +75,7 @@ Docs Link:
 ## Deployment
 
 - Containerised via Docker.
-- Hosted on AWS.
+- Hosted using Railway.
 - PostgreSQL for storage.
 - Environment variables for configuration and keys.
 
