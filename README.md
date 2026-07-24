@@ -8,8 +8,7 @@ This project is a web application that allows users to predict premier league ma
 >
 > This project is actively developed as a personal portfolio and learning project. The repository is public so that employers and recruiters can review the implementation, but I am not currently accepting code contributions. This project is currently under active development (as of July 2026).
 
-Site Link: 
-Docs Link: 
+Site Link: https://www.scoreclub.uk/
 
 ## Features
 
