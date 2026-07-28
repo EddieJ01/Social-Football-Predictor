@@ -8,7 +8,7 @@ import { getCurrentUserGroups, joinGroup } from "../../api/groupService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import { useNavigate } from "react-router";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
-import Modal from "../../components/ux/Modal";
+import { Modal } from "../../components/ux/Modal";
 import JoinGroup from "../../components/group/JoinGroup";
 
 export interface JoinGroupRequest {

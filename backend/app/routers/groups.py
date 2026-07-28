@@ -206,8 +206,8 @@ def join_group(join_request: JoinGroupRequest,
     return response
 
 
-@router.delete("/{id}/leave", response_model=RemoveMember)
-def remove_member(remove_member_data: RemoveMember,
+@router.delete("/{user_id}/leave", status_code=status.HTTP_200_OK)
+def remove_member(user_id: int,
                   group_id: int,
                   db: Session = Depends(get_db),
                   current_user: User = Depends(get_current_user)):
@@ -241,10 +241,9 @@ def remove_member(remove_member_data: RemoveMember,
     # choosing to leave the group
     leave_group = False
 
-    logger.info(remove_member_data)
 
     member = db.query(GroupMembership).filter(
-        GroupMembership.user_id == remove_member_data.user_id).first()
+        GroupMembership.user_id == user_id).first()
 
     if member is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Member not found in group")
@@ -259,24 +258,24 @@ def remove_member(remove_member_data: RemoveMember,
     logger.info(f'current user ID: {current_user.id}')
     
 
-    if remove_member_data.user_id == current_user.id:
+    if user_id == current_user.id:
         leave_group = True
 
     if leave_group:
         db.delete(member)
         db.commit()
-        return member
+        return {'member_id': member.user_id}
     else: 
         if group.owner_id != current_user.id:
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the group owner can remove members")
 
         db.delete(member)
         db.commit()
-        return member
+        return {'member_id': member.user_id}
 
 
 
-@router.delete("/delete/{id}", status_code=status.HTTP_200_OK)
+@router.delete("/delete/{group_id}", status_code=status.HTTP_200_OK)
 def delete_group(group_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     """
     Deletes a group from the database.
@@ -289,7 +288,7 @@ def delete_group(group_id: int, db: Session = Depends(get_db), current_user: Use
         current_user: The currently authenticated user, resolved via dependency injection.
 
     Returns:
-        GroupResponse: The updated group with its new invite code.
+        HTTPMessage: 202 Success Message
 
     Raises:
         HTTPException: 404 if the group does not exist.

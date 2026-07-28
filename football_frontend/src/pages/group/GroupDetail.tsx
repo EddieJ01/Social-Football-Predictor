@@ -13,6 +13,8 @@ import LoadingScreen from "../../components/ux/LoadingScreen";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 import { getCurrentUser } from "../../api/userService";
 import type { User } from "../../types/User";
+import DeleteGroupButton from "../../components/buttons/DeleteGroupButton";
+import LeaveGroupButton from "../../components/buttons/LeaveGroupButton";
 
 
 interface GroupDetailProps {
@@ -110,16 +112,25 @@ function GroupDetail({ currentUser, setCurrentUser }: GroupDetailProps) {
 
                         </div>
                         <div className="flex flex-col justify-center">
+                            {!isOwner && id && currentUser && (
+                                <LeaveGroupButton userId={currentUser.id} groupId={parseInt(id)} />
+                            )}
+                            {isOwner && id && (
+                                <DeleteGroupButton groupId={parseInt(id)} />
+                            )}
                             <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Number of Members:</span><span className="text-secondary text-sm md:text-3xl">{group.members.length}</span></div>
                             <div className="my-1 md:my-4"><span className=" text-lg md:text-3xl mr-2">1st Place</span><span className="text-secondary text-md md:text-3xl"> {leader?.username ?? "No members yet"} ({leader?.points} pts)</span></div>
                         </div>
                     </div>
                     <LeaderboardComponent leaderboardStats={leaderboardData} />
-                </div>
-            )}
-            {!loading && !group && (
-                <div className="">Group not found.</div>
-            )}
+                </div >
+            )
+            }
+            {
+                !loading && !group && (
+                    <div className="">Group not found.</div>
+                )
+            }
         </>
     )
 }

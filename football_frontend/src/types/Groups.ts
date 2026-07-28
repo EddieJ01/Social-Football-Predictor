@@ -19,3 +19,15 @@ export interface GroupCreate {
     description: string;
     initial_members: GroupMemberInput[];
 }
+
+export interface DeleteGroupResponse {
+    group_id: number
+}
+
+export interface DeleteMemberResponse {
+    user_id: number
+}
+
+export interface RemoveMember {
+    user_id: number
+}

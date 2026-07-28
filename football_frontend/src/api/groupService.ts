@@ -1,5 +1,5 @@
 import type { JoinGroupRequest } from "../pages/group/MyGroups";
-import type { Group, GroupCreate } from "../types/Groups";
+import type { DeleteGroupResponse, DeleteMemberResponse, Group, GroupCreate } from "../types/Groups";
 import axiosInstance from "./axiosInstance";
 
 
@@ -41,10 +41,8 @@ export const getGroup = async (group_id: number): Promise<Group> => {
     }
 }
 
-
-
 export const joinGroup = async (payload: JoinGroupRequest): Promise<Group> => {
-    console.log(payload)
+
     try {
         const response = await axiosInstance.post<Group>(
             `/api/groups/join`,
@@ -56,3 +54,33 @@ export const joinGroup = async (payload: JoinGroupRequest): Promise<Group> => {
         throw new Error('Error joining group');
     }
 }
+
+export const deleteGroup = async (group_id: number): Promise<DeleteGroupResponse> => {
+
+    try {
+        const response = await axiosInstance.delete<DeleteGroupResponse>(
+            `/api/groups/delete/${group_id}`
+        );
+
+        return response.data;
+    } catch (error) {
+        throw new Error('Error joining group');
+    }
+}
+
+export const leaveGroup = async (user_id: number, group_id: number): Promise<DeleteMemberResponse> => {
+
+    try {
+        const response = await axiosInstance.delete<DeleteMemberResponse>(
+            `/api/groups/${user_id}/leave`,
+            {
+                params: { group_id }
+            }
+        );
+
+        return response.data;
+    } catch (error) {
+        throw new Error('Error joining group');
+    }
+}
+
