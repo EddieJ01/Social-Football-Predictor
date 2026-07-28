@@ -15,16 +15,16 @@ import ErrorMessageCard from "../../components/error/ErrorMessageCard";
 // 3. Component function
 function UserProfile() {
     // 4. State declarations
-    const { id } = useParams<{ id: string }>();
+    const { user_id } = useParams<{ user_id: string }>();
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
-    const user_id = id ? parseInt(id) : 0;
+    const id = user_id ? parseInt(user_id) : 0;
 
     // 6. Effect hook to trigger the call
     useEffect(() => {
-        getSpecificUser(user_id)
+        getSpecificUser(id)
             .then((user) => {
                 setUser(user)
             }).catch((err: Error) => {
