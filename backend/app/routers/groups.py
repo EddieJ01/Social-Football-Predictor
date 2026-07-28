@@ -10,6 +10,9 @@ from app.utils.dependancies import get_current_user, generate_invite_code
 from app.data_validation.group_val import GroupCreate, GroupResponse, AddMember, JoinGroupRequest, RemoveMember
 from app.data_validation.user_val import UserResponse
 
+import logging
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/api/groups", tags=['Groups'])
 
 
@@ -210,9 +213,14 @@ def remove_member(remove_member_data: RemoveMember,
                   current_user: User = Depends(get_current_user)):
     """Remove a member from an existing group.
 
-    Removes a specified user from the given group. Only the group owner can
-    perform this action.
+    Removes a specified user from the given group. 
+    
+    This route is called in 2 specific contexts
+        - A member of the group willingly leaves the group
+        - The owner of the group removes a member
 
+    This route handles both.
+    
     Args:
         remove_member_data: The payload containing the ID of the user to remove.
         group_id: The ID of the group from which the user should be removed.
@@ -227,13 +235,13 @@ def remove_member(remove_member_data: RemoveMember,
         HTTPException: 404 if the group or membership does not exist.
         HTTPException: 401 if the user is not authenticated.
     """
-    group = db.query(Group).filter(Group.id == group_id).first()
 
-    if group is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+    # this flag is false if the owner of the group is removing the member
+    # the flag is true if this route is called in teh context that the current user is 
+    # choosing to leave the group
+    leave_group = False
 
-    if group.owner_id != current_user.id:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the group owner can add members")
+    logger.info(remove_member_data)
 
     member = db.query(GroupMembership).filter(
         GroupMembership.user_id == remove_member_data.user_id).first()
@@ -241,10 +249,71 @@ def remove_member(remove_member_data: RemoveMember,
     if member is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Member not found in group")
 
-    db.delete(member)
-    db.commit()
-    return member
+    group = db.query(Group).filter(Group.id == group_id).first()
 
+    if group is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+
+
+    logger.info(f'Member ID: {member.id}')
+    logger.info(f'current user ID: {current_user.id}')
+    
+
+    if remove_member_data.user_id == current_user.id:
+        leave_group = True
+
+    if leave_group:
+        db.delete(member)
+        db.commit()
+        return member
+    else: 
+        if group.owner_id != current_user.id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the group owner can remove members")
+
+        db.delete(member)
+        db.commit()
+        return member
+
+
+
+@router.delete("/delete/{id}", status_code=status.HTTP_200_OK)
+def delete_group(group_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """
+    Deletes a group from the database.
+
+    Only the owner of the group can delete the group.
+    
+    Args:
+        group_id: The ID of the group whose invite code should be updated.
+        db: Database session used to update the group.
+        current_user: The currently authenticated user, resolved via dependency injection.
+
+    Returns:
+        GroupResponse: The updated group with its new invite code.
+
+    Raises:
+        HTTPException: 404 if the group does not exist.
+        HTTPException: 401 if user is not authenticated or user is not the owner of the group.
+    """
+
+
+    # get group for deletion and check 
+    group = db.query(Group).filter(Group.id == group_id).first()
+
+    if group is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+
+    if group.owner_id != current_user.id:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Only the owner can delete this group")
+
+    # get all group memberships associated with group to be deleted
+    group_memberships = db.query(GroupMembership).filter(GroupMembership.group_id == group_id).all()
+
+    for membership in group_memberships:
+        db.delete(membership)
+    db.delete(group)
+    db.commit()
+    return {"group_id": group.id}
 
 @router.patch("/{id}/invite_code", response_model=GroupResponse)
 def update_invite_code(group_id: int,
