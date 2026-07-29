@@ -84,3 +84,15 @@ export const leaveGroup = async (user_id: number, group_id: number): Promise<Del
     }
 }
 
+export const updateInviteCode = async (group_id: number): Promise<Group> => {
+    try {
+        const response = await axiosInstance.patch<Group>(
+            `/api/groups/${group_id}/invite_code`
+        );
+
+        return response.data;
+    } catch (error) {
+        throw new Error("Error Changing Invite code");
+    }
+}
+

@@ -314,7 +314,7 @@ def delete_group(group_id: int, db: Session = Depends(get_db), current_user: Use
     db.commit()
     return {"group_id": group.id}
 
-@router.patch("/{id}/invite_code", response_model=GroupResponse)
+@router.patch("/{group_id}/invite_code", response_model=GroupResponse)
 def update_invite_code(group_id: int,
                        db: Session = Depends(get_db),
                        current_user: User = Depends(get_current_user)):

@@ -7,7 +7,7 @@ import type { Leaderboard } from "../../types/Leaderboard";
 import LeaderboardComponent from "../../components/leaderboard/LeaderboardComponent";
 
 import { sortByPoints } from "../../utils/leaderboard";
-import { getGroup } from "../../api/groupService";
+import { getGroup, updateInviteCode } from "../../api/groupService";
 import { getGroupLeaderboard } from "../../api/leaderboardService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
@@ -15,6 +15,7 @@ import { getCurrentUser } from "../../api/userService";
 import type { User } from "../../types/User";
 import DeleteGroupButton from "../../components/buttons/DeleteGroupButton";
 import LeaveGroupButton from "../../components/buttons/LeaveGroupButton";
+import { RotateCw } from "lucide-react";
 
 
 interface GroupDetailProps {
@@ -30,6 +31,7 @@ function GroupDetail({ currentUser, setCurrentUser }: GroupDetailProps) {
     const [groupLoading, setGroupLoading] = useState(true);
     const [leaderboardLoading, setLeaderboardLoading] = useState(true);
     const [userLoading, setUserLoading] = useState(true);
+    const [inviteCode, setInviteCode] = useState<string | null>(null);
 
     const [leaderboardData, setLeaderboardData] = useState<Leaderboard[] | null>(null);
 
@@ -42,6 +44,7 @@ function GroupDetail({ currentUser, setCurrentUser }: GroupDetailProps) {
             getGroup(groupId)
                 .then((group) => {
                     setGroup(group)
+                    setInviteCode(group.invite_code)
                 }).catch((err: Error) => {
                     setError(err.message)
                 }).finally(() => {
@@ -76,7 +79,17 @@ function GroupDetail({ currentUser, setCurrentUser }: GroupDetailProps) {
         }
     }, [currentUser, setCurrentUser])
 
-
+    const handleUpdateInviteClick = async () => {
+        if (id) {
+            const groupId = parseInt(id);
+            updateInviteCode(groupId)
+                .then((code) => {
+                    setInviteCode(code.invite_code);
+                }).catch((err: Error) => {
+                    setError(err.message)
+                })
+        }
+    };
 
     const loading = groupLoading || leaderboardLoading || userLoading;
 
@@ -105,7 +118,13 @@ function GroupDetail({ currentUser, setCurrentUser }: GroupDetailProps) {
                     <div className="flex flex-col md:flex-row justify-evenly mb-8">
                         <div className="left flex flex-col">
                             {isOwner && (
-                                <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Invite Code:</span><span className="underline text-secondary text-sm md:text-xl">{group.invite_code}</span></div>
+                                <>
+                                    <div className="flex items-center my-1 md:my-4">
+                                        <span className="text-sm md:text-3xl mr-2">Invite Code:</span>
+                                        <span className="underline text-secondary text-sm md:text-xl">{inviteCode}</span>
+                                        <div className="ml-1 md:ml-4 my-1 md:my-4 cursor-pointer" onClick={handleUpdateInviteClick}><RotateCw /></div>
+                                    </div>
+                                </>
                             )}
                             <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Name:</span><span className="text-secondary text-sm md:text-base">{group.name}</span> </div>
                             <div className="my-1 md:my-4"><span className="text-sm md:text-3xl mr-2">Created by</span><span className="text-secondary"> {group.creator.username}</span></div>
