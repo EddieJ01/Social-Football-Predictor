@@ -50,7 +50,7 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                             SCORE CORRECT
                         </span>
                     )}
-                    {prediction?.is_correct_result && hasResult && (
+                    {prediction?.is_correct_result && !prediction?.is_correct_score && hasResult && (
                         <span className="rounded-full bg-yellow-500/15 text-amber-400 px-3 py-1 text-xs md:text-sm font-semibold">
                             RESULT CORRECT
                         </span>
@@ -158,17 +158,13 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                             + 5 Points
                         </span>
                     )}
-                    {prediction?.is_correct_result && (
+                    {prediction?.is_correct_result && !prediction?.is_correct_score && (
                         <span className="rounded-full bg-green-500/15 px-3 py-1 text-sm font-semibold text-amber-400">
                             + 3 Points
                         </span>
                     )}
 
-                    {!prediction?.is_correct_result && prediction?.is_submitted && (
-                        <span className="rounded-full bg-green-500/15 px-3 py-1 text-sm font-semibold text-red-400">
-                            + 0 Points
-                        </span>
-                    )}
+
                 </div>
             </div>
         </Link>
