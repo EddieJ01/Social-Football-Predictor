@@ -16,6 +16,7 @@ class UserStatsResponse(BaseModel):
     best_team: TeamResponse | None = None
     worst_team: TeamResponse | None = None
     best_rank: int
+    current_rank: int
 
     model_config = ConfigDict(from_attributes=True)
 

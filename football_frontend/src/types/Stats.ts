@@ -14,5 +14,6 @@ export interface UserStats {
     worst_week: number
     best_team: Team
     worst_team: Team
+    current_rank: number
 
 }

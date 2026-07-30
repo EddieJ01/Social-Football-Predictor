@@ -6,7 +6,7 @@ import type { Prediction } from "../../types/Predictions";
 
 
 interface TableRowLeaderboardProps {
-    name: string;
+    rank: number;
     username: string;
     numPredictions?: number;
     points: number | null;
@@ -18,7 +18,7 @@ interface TableRowLeaderboardProps {
 }
 
 export function TableRowLeaderboard({
-    name,
+    rank,
     username,
     numPredictions,
     points,
@@ -28,6 +28,7 @@ export function TableRowLeaderboard({
     currentStreak,
     onClick,
 }: TableRowLeaderboardProps) {
+
     return (
 
         <tr onClick={onClick} className="border-b 
@@ -36,7 +37,7 @@ export function TableRowLeaderboard({
         transition-colors 
         duration-150 
         cursor-pointer">
-            <TableData data={name} className="" />
+            <TableData data={rank} className="" />
             <TableData data={username} className="hidden md:table-cell text-xs " />
             <TableData data={points} className="" />
             <TableData data={numPredictions} className="hidden sm:table-cell text-xs" />

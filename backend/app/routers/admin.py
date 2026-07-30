@@ -13,13 +13,13 @@ from sqlalchemy.orm import Session
 from app.data_validation.fixture_val import FixtureResponse
 from app.utils.dependancies import get_db
 from app.services.simulation.scores import generate_score
-from app.models.models import Fixture, Team
+from app.models.models import Fixture, Prediction, Team, User
+from app.data_validation.prediction_val import PredictionResponse
 
 router = APIRouter(prefix="/api/admin", tags=['Admin'])
 
 @router.post("/simulate/reset")
 def reset_simulated_matches(db: Session = Depends(get_db)):
-    print("fifdafdasf")
     db.query(Fixture).update(
         {
             Fixture.home_score: None,
@@ -60,3 +60,36 @@ def simulate_matchweek(matchweek_id: int,
     return fixtures_to_sim
 
     
+@router.post("/simulate/predictions/all", response_model=List[PredictionResponse])
+def simulate_predictions_all_users(num_matchweeks: int, db:Session = Depends(get_db)):
+    """
+    Runs a randomised prediciton for each user in the database for a given number of matchweeks.
+    Used to test scoring and leaderboards.
+
+    
+    """
+
+    fixtures_by_matchweek = {
+        mw: db.query(Fixture).filter(Fixture.matchweek == mw).all()
+        for mw in range(num_matchweeks)
+    }
+
+    users = db.query(User).all()
+
+    predictions = []
+    for user in users:
+        for matchweek in range(num_matchweeks):
+            for fixture in fixtures_by_matchweek[matchweek]:
+                predictions.append(
+                    Prediction(
+                        home_score_prediction=generate_score(),
+                        away_score_prediction=generate_score(),
+                        user=user,
+                        fixture=fixture,
+                    )
+                )
+
+    db.add_all(predictions)
+    db.commit()
+                
+                

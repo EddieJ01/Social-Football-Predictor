@@ -14,7 +14,7 @@ function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
 
     // Including ClassName objects to allow for responsive mobile design
     const headers = [
-        { label: "Name", className: "" },
+        { label: "Rank", className: "" },
         { label: "Username", className: "hidden sm:table-cell" },
         { label: "Points", className: "" },
         { label: "Predictions", className: "hidden md:table-cell" },
@@ -42,7 +42,7 @@ function LeaderboardComponent({ leaderboardStats }: LeaderboardProps) {
                         return (
                             <TableRowLeaderboard
                                 key={user.id}
-                                name={user.name}
+                                rank={stats.current_rank}
                                 username={user.username ? user.username : "n/a"}
                                 points={user.points}
                                 numPredictions={stats?.number_predictions}

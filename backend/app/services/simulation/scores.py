@@ -1,6 +1,6 @@
 import random
 
-def generate_score():
+def generate_score() -> int:
     weights = {
         0: 20,
         1: 35,

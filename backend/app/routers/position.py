@@ -4,7 +4,9 @@ from sqlalchemy.orm import Session
 from app.utils.dependancies import get_current_user
 from app.data_validation.position_val import UserPositionResponse
 from app.database.database import get_db
-from app.models.models import Group, GroupMembership, User
+from app.models.models import User
+
+from app.utils.queries.position_queries import calculate_rank
 
 router = APIRouter(prefix="/api/position", tags=['Position'])
 
@@ -86,49 +88,3 @@ def get_global_position(
         "scope": "global"
     }
 
-
-def calculate_rank(
-    db: Session,
-    user: User,
-    scope: str,
-    group_id: int | None = None
-) -> int:
-    """
-    Calculate user rank.
-
-    scope:
-        - group
-        - national
-        - global
-    """
-
-    user_points = user.points or 0
-
-    query = db.query(User)
-
-    if scope == "group":
-        if group_id is None:
-            raise ValueError("group_id is required for group ranking")
-
-        query = (
-            query
-            .join(GroupMembership)
-            .filter(GroupMembership.group_id == group_id)
-        )
-
-    elif scope == "national":
-        query = query.filter(
-            User.country_code == user.country_code
-        )
-
-    elif scope == "global":
-        pass
-
-    else:
-        raise ValueError("Invalid ranking scope")
-
-    users_above = query.filter(
-        User.points > user_points
-    ).count()
-
-    return users_above + 1

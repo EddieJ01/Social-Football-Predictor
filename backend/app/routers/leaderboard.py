@@ -7,11 +7,14 @@ from sqlalchemy.orm import Session
 from app.data_validation.stats_val import UserStatsResponse
 from app.data_validation.team_val import TeamResponse
 from app.data_validation.user_val import UserResponse
-from app.models.models import GroupMembership, Prediction, Team, User
 from app.data_validation.leaderboard_val import LeaderboardResponse
 
+from app.models.models import GroupMembership, Prediction, Team, User
 from app.database.database import get_db
+
 from app.utils.dependancies import get_current_user
+from app.utils.queries.position_queries import get_nearby_users, calculate_rank
+from app.utils.queries.stats_queries import get_user_stats
 
 import logging
 
@@ -43,10 +46,17 @@ def get_global_leaderboard(
     Raises:
         HTTPException: 401 if the user is not authenticated.
     """
-    users = db.query(User).all()
-    stats_by_user = get_all_prediction_stats(db)
 
+    # Retrieves the nearest 50 users to the current_user
+
+    users = get_nearby_users(db, current_user)
+    # Retrieves all stats for each user in users
+    stats_by_user = get_user_stats(db, users)
     leaderboard: List[LeaderboardResponse] = []
+
+    best_team = db.query(Team).first()  # placeholder
+    best_rank = 0 #placeholder
+
     for user in users:
 
         stats = stats_by_user.get(user.id, {
@@ -65,8 +75,7 @@ def get_global_leaderboard(
             if number_predictions and user.points is not None else 0
         )
 
-        best_team = db.query(Team).first()  # placeholder
-        best_rank = 0 #placeholder
+        rank = calculate_rank(db, user, "global", None)
 
         leaderboard.append(
             LeaderboardResponse(
@@ -84,7 +93,8 @@ def get_global_leaderboard(
                     worst_week=1,
                     best_team=best_team,
                     worst_team=best_team,
-                    best_rank=best_rank
+                    best_rank=best_rank,
+                    current_rank=rank
                 ),
             )
         )
@@ -108,8 +118,8 @@ def get_national_leaderboard(current_user: User = Depends(get_current_user), db:
     Raises:
         HTTPException: 401 if the user is not authenticated.
     """
-    users = db.query(User).filter(User.country_code == current_user.country_code).all()
-    stats_by_user = get_national_prediction_stats(current_user, db)
+    users = get_nearby_users(db, current_user, national=True)
+    stats_by_user = get_user_stats(db, users)
 
     leaderboard: List[LeaderboardResponse] = []
     for user in users:
@@ -133,6 +143,8 @@ def get_national_leaderboard(current_user: User = Depends(get_current_user), db:
         best_team = db.query(Team).first()  # placeholder
         best_rank = 0 #placeholder
 
+        rank = calculate_rank(db, user, "national", None)
+        
         leaderboard.append(
             LeaderboardResponse(
                 user=UserResponse.model_validate(user),
@@ -149,7 +161,8 @@ def get_national_leaderboard(current_user: User = Depends(get_current_user), db:
                     worst_week=1,
                     best_team=best_team,
                     worst_team=best_team,
-                    best_rank=best_rank
+                    best_rank=best_rank,
+                    current_rank=rank
                 ),
             )
         )
@@ -178,9 +191,10 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
         GroupMembership, GroupMembership.user_id == User.id
     ).filter(
         GroupMembership.group_id == group_id
+    ).order_by(User.points.desc(), User.id.asc()
     ).all()
 
-    stats_by_user = get_group_prediction_stats(current_user, group_id, db)
+    stats_by_user = get_user_stats(db, users)
 
     leaderboard: List[LeaderboardResponse] = []
     for user in users:
@@ -204,12 +218,13 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
         best_team = db.query(Team).first()  # placeholder
         best_rank = 0 #placeholder
 
+        rank = calculate_rank(db, user, "group", group_id)
+        
         leaderboard.append(
             LeaderboardResponse(
                 user=UserResponse.model_validate(user),
                 user_stats=UserStatsResponse(
                     user_id=user.id,
-                    best_rank=best_rank,
                     number_predictions=number_predictions,
                     number_correct_result_predictions=stats["number_correct_result_predictions"],
                     number_correct_score_predictions=stats["number_correct_score_predictions"],
@@ -220,7 +235,9 @@ def get_group_leaderboard(group_id: int, current_user: User = Depends(get_curren
                     best_week=1,
                     worst_week=1,
                     best_team=best_team,
-                    worst_team=best_team
+                    worst_team=best_team,
+                    best_rank=best_rank,
+                    current_rank=rank
                 ),
             )
         )
