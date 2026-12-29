@@ -15,6 +15,8 @@ from app.utils.dependancies import get_db
 from app.services.simulation.scores import generate_score
 from app.models.models import Fixture, Prediction, Team, User
 from app.data_validation.prediction_val import PredictionResponse
+from app.services.rl_scores import sync_results
+from app.data_validation.results_val import ResultResponse
 
 router = APIRouter(prefix="/api/admin", tags=['Admin'])
 
@@ -92,4 +94,34 @@ def simulate_predictions_all_users(num_matchweeks: int, db:Session = Depends(get
     db.add_all(predictions)
     db.commit()
                 
-                
+@router.get("/sync", response_model=list[ResultResponse])
+def get_rl_scores_matchweek():
+    matches = sync_results()
+    response = []
+
+    for m in matches:
+        home_team_name = m["homeTeam"]['shortName']
+        away_team_name = m["awayTeam"]['shortName']
+
+        home_score = m["score"]["fullTime"]["home"]
+        away_score = m["score"]["fullTime"]["away"]
+
+        matchweek = m["matchday"]
+        kickoff_date = m["utcDate"]
+        location = "UNKNOWN"
+
+        response.append({
+            "home_team_name": home_team_name,
+            "away_team_name": away_team_name,
+            "home_score": home_score,
+            "away_score": away_score,
+            "matchweek": matchweek,
+            "kickoff_date": kickoff_date,
+            "location": location,
+        })
+
+    print(type(response))
+    print(response[0])
+
+
+    return response
