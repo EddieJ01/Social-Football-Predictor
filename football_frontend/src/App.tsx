@@ -52,10 +52,10 @@ function App() {
         setError(err.message)
       }).finally(() => {
         setUserLoading(false)
-      })
+      });
   }, [])
 
-  if (error) return <ErrorMessageCard message="Error" />
+  if (error) return <ErrorMessageCard message={error} />
   if (userLoading && currentUser) return <LoadingScreen />
 
 

@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.routers import admin, fixtures, groups, leaderboard, points, position, predictions, stats, teams
+from app.routers import utils, admin, fixtures, groups, leaderboard, points, position, predictions, stats, teams
 from app.routers import users
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -52,6 +52,7 @@ app.include_router(groups.router)
 app.include_router(leaderboard.router)
 app.include_router(position.router)
 app.include_router(admin.router)
+app.include_router(utils.router)
 
 
 
