@@ -1,4 +1,5 @@
 import { StepBack, StepForward } from "lucide-react";
+import MatchweekInput from "../input/MatchweekInput";
 
 interface MatchWeekControlProps {
     matchweek: number
@@ -37,7 +38,11 @@ function MatchWeekControl({ matchweek, setMatchweek }: MatchWeekControlProps) {
                         setMatchweek(matchweek => matchweek - 1)
                     }
                 }} />
-            <div className="mx-4 w-[50%]">Matchweek {matchweek}</div>
+            <div className="mx-4 w-[50%]">
+                Matchweek 
+                <MatchweekInput matchweek={matchweek} setMatchweek={setMatchweek} />
+            </div>
+            
             <StepForward
 
                 className="
