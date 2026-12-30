@@ -23,6 +23,7 @@ import { getCurrentUser } from "./api/userService"
 
 import type { User } from "./types/User"
 import ErrorMessageCard from "./components/error/ErrorMessageCard"
+import { getCurrentMatchweek } from "./api/utilsService"
 
 
 function App() {
@@ -52,10 +53,18 @@ function App() {
         setError(err.message)
       }).finally(() => {
         setUserLoading(false)
-      })
+      });
+
+    getCurrentMatchweek()
+        .then((matchweek) => {
+            setMatchweek(matchweek)
+    }).catch((err: Error) => {
+        console.log(err.message)
+        setError(err.message)
+    });
   }, [])
 
-  if (error) return <ErrorMessageCard message="Error" />
+  if (error) return <ErrorMessageCard message={error} />
   if (userLoading && currentUser) return <LoadingScreen />
 
 
