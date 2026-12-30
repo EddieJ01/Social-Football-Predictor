@@ -13,10 +13,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy everything from backend into /app
 COPY . .
 
-# application listens on port 8000
-EXPOSE 8000
+# application listens on port 8001
+EXPOSE 8001
 
 # command to be run when the container starts
-CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8000","--reload"]
+CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8001","--reload"]
 
 

@@ -55,7 +55,8 @@ def get_current_user_stats(
         worst_week=stats.worst_week(),
         best_team=stats.best_team(),
         worst_team=stats.worst_team(),
-        best_rank = best_rank
+        best_rank = best_rank,
+        current_rank = 0
     )
 
 
@@ -101,7 +102,8 @@ def get_user_stats(user_id: int, db: Session = Depends(get_db)):
         worst_week=1,
         best_team=best_team,
         worst_team=best_team,
-        best_rank = best_rank
+        best_rank = best_rank,
+        current_rank = 0
     )
 
 @router.get("/group/{group_id}", response_model=List[UserStatsResponse])
@@ -160,7 +162,8 @@ def get_group_stats(group_id: int,
             worst_week=1,
             best_team=best_team,
             worst_team=best_team,
-            best_rank=get_best_rank(db, member)
+            best_rank=get_best_rank(db, member),
+            current_rank = 0
         ))
 
     return member_stats

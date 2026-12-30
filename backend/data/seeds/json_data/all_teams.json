@@ -16,7 +16,7 @@
         "logo_url": "brentford.svg"
     },
     {
-        "name": "Brighton",
+        "name": "Brighton Hove",
         "logo_url": "brighton.svg"
     },
     {
@@ -36,7 +36,7 @@
         "logo_url": "fulham.svg"
     },
     {
-        "name": "Leeds",
+        "name": "Leeds United",
         "logo_url": "leeds.svg"
     },
     {
@@ -48,7 +48,7 @@
         "logo_url": "man_city.svg"
     },
     {
-        "name": "Man Utd",
+        "name": "Man United",
         "logo_url": "man_utd.svg"
     },
     {
@@ -56,7 +56,7 @@
         "logo_url": "newcastle.svg"
     },
     {
-        "name": "Nottingham Forest",
+        "name": "Nottingham",
         "logo_url": "nottingham_forest.svg"
     },
     {
@@ -64,19 +64,19 @@
         "logo_url": "sunderland.svg"
     },
     {
-        "name": "Spurs",
+        "name": "Tottenham",
         "logo_url": "spurs.svg"
     },
     {
-        "name": "Coventry",
+        "name": "Coventry City",
         "logo_url": "coventry.svg"
     },
     {
-        "name": "Ipswich",
+        "name": "Ipswich Town",
         "logo_url": "ipswich.svg"
     },
     {
-        "name": "Hull",
+        "name": "Hull City",
         "logo_url": "hull.svg"
     }
 ]
