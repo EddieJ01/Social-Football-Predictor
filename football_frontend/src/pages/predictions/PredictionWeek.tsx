@@ -10,6 +10,7 @@ import { getCurrentUserMatchweekPredictions } from "../../api/predictionService"
 import { getmatchweekFixtures } from "../../api/fixtureService";
 import LoadingScreen from "../../components/ux/LoadingScreen";
 import ErrorMessageCard from "../../components/error/ErrorMessageCard";
+import { getCurrentMatchweek } from "../../api/utilsService";
 
 interface PredictionWeekProps {
     matchweek: number
@@ -29,23 +30,25 @@ function PredictionWeek({ matchweek, setMatchweek }: PredictionWeekProps) {
 
 
     useEffect(() => {
+        getCurrentMatchweek()
+            .then(setMatchweek)
+            .catch((err: Error) => setError(err.message));
+    }, [setMatchweek]);
+
+    useEffect(() => {
+        let ignore = false;
+
         getCurrentUserMatchweekPredictions(matchweek)
-            .then((predictions) => {
-                setPredictions(predictions)
-            }).catch((err: Error) => {
-                setError(err.message)
-            }).finally(() => {
-                setPredictionsLoading(false)
-            })
+            .then((data) => { if (!ignore) setPredictions(data); })
+            .catch((err: Error) => { if (!ignore) setError(err.message); })
+            .finally(() => { if (!ignore) setPredictionsLoading(false); });
 
         getmatchweekFixtures(matchweek)
-            .then((fixtures) => {
-                setFixtures(fixtures)
-            }).catch((err: Error) => {
-                setError(err.message)
-            }).finally(() => {
-                setFixturesLoading(false)
-            })
+            .then((data) => { if (!ignore) setFixtures(data); })
+            .catch((err: Error) => { if (!ignore) setError(err.message); })
+            .finally(() => { if (!ignore) setFixturesLoading(false); });
+
+        return () => { ignore = true; };
     }, [matchweek]);
 
     const loading = fixturesLoading || predictionsLoading;
