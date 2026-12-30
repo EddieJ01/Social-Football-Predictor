@@ -107,7 +107,7 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                             Your Prediction
                         </p>
 
-                        <p className="text-lg md:text-5xl font-black text-white">
+                        <div className="text-lg md:text-5xl font-black text-white">
                             {prediction && (
                                 <div>
                                     {prediction?.home_score_prediction} - {prediction?.away_score_prediction}
@@ -124,7 +124,7 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                                     No Prediction yet
                                 </span>
                             )}
-                        </p>
+                        </div>
                     </div>
 
                     <div className="rounded-xl border border-border bg-card p-4 text-center">
@@ -139,9 +139,9 @@ function PredictionCard({ fixture, prediction }: FixtureProps) {
                                 </span>
                             )}
                             {hasResult && (
-                                <div>
+                                <span>
                                     {fixture?.home_score} - {fixture?.away_score}
-                                </div>
+                                </span>
                             )}
                         </p>
                     </div>
