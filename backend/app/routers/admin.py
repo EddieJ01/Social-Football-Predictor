@@ -15,7 +15,7 @@ from app.utils.dependancies import get_db
 from app.services.simulation.scores import generate_score
 from app.models.models import Fixture, Prediction, Team, User
 from app.data_validation.prediction_val import PredictionResponse
-from app.services.rl_scores import sync_results
+from app.services.rl_scores import get_all_results
 from app.data_validation.results_val import ResultResponse
 
 router = APIRouter(prefix="/api/admin", tags=['Admin'])
@@ -94,34 +94,32 @@ def simulate_predictions_all_users(num_matchweeks: int, db:Session = Depends(get
     db.add_all(predictions)
     db.commit()
                 
-@router.get("/sync", response_model=list[ResultResponse])
-def get_rl_scores_matchweek():
-    matches = sync_results()
-    response = []
+@router.post("/sync")
+def get_rl_scores_matchweek(db:Session = Depends(get_db)):
+    """
+    Updates all fixtures that are empty int the local database
+    but are filled in the api call to sync.
+    """
+
+    matches = get_all_results()
+    empty_fixtures = db.query(Fixture).filter(Fixture.home_score.is_(None)).all()
+
+    fixtures_by_teams = {
+        (f.home_team.name, f.away_team.name): f
+        for f in empty_fixtures
+    }
+
+
 
     for m in matches:
-        home_team_name = m["homeTeam"]['shortName']
-        away_team_name = m["awayTeam"]['shortName']
+        key = (m["homeTeam"]["shortName"], m["awayTeam"]["shortName"])
+        print(f'api name {key}')
+        score = m["score"]["fullTime"]
 
-        home_score = m["score"]["fullTime"]["home"]
-        away_score = m["score"]["fullTime"]["away"]
+        fixture = fixtures_by_teams.get(key)
+        if fixture and score["home"] is not None:
+            fixture.home_score = score["home"]
+            fixture.away_score = score["away"]
 
-        matchweek = m["matchday"]
-        kickoff_date = m["utcDate"]
-        location = "UNKNOWN"
-
-        response.append({
-            "home_team_name": home_team_name,
-            "away_team_name": away_team_name,
-            "home_score": home_score,
-            "away_score": away_score,
-            "matchweek": matchweek,
-            "kickoff_date": kickoff_date,
-            "location": location,
-        })
-
-    print(type(response))
-    print(response[0])
-
-
-    return response
+    db.commit()  # outside the loop
+    return {"message": "Fixtures Synced"}

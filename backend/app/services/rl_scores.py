@@ -2,8 +2,7 @@ import os
 import requests
 
 
-def sync_results():
-
+def get_all_results():
     
     res = requests.get(
         "https://api.football-data.org/v4/competitions/PL/matches",
